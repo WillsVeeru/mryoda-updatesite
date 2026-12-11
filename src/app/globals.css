@@ -1799,10 +1799,19 @@ html[data-nav] .route-loader {
 @media (min-width: 1001px) and (max-height: 800px) { .lg-hero-photo img.lg-hero-model { object-position: 78% 20%; } }
 /* Fit navigation to its available space, including browser zoom and page gutters. */
 .site-header-container { container: site-header / inline-size; }
-@container site-header (max-width: 1399px) {
+@container site-header (max-width: 1099px) {
   .site-header-links { display: none; }
+}
+@container site-header (min-width: 1100px) and (max-width: 1399px) {
+  .site-header-pill { gap: 10px; padding-inline: 16px; }
+  .site-header-links { gap: 0; margin-left: 0; }
+  .site-header-links a { padding-inline: 6px; font-size: 13px; }
+  .site-header-actions { gap: 4px; }
 }
 @container site-header (min-width: 1480px) {
   .site-header-search-bar { display: flex; }
   .site-header-search-icon { display: none; }
+}
+@container site-header (max-width: 1250px) {
+  .site-header-links:not([hidden]) ~ .site-header-actions .site-header-location { display: none; }
 }

@@ -187,7 +187,7 @@ function LocationSwitcher({ clear, compact = false }: { clear: boolean; compact?
   const dim = clear ? "text-white/70" : "text-[#586159]";
 
   return (
-    <div ref={ref} className={`relative ${compact ? "max-[768px]:hidden" : "max-[1280px]:hidden"}`}>
+    <div ref={ref} className={`site-header-location relative ${compact ? "max-[768px]:hidden" : "max-[1280px]:hidden"}`}>
       {/* trigger: pin + flag + city name + chevron */}
       <button
         type="button"
@@ -711,7 +711,7 @@ export function Header() {
         ) : (
         <>
         <div
-          className={`relative flex h-16 min-w-0 flex-1 items-center gap-5 rounded-[32px] border px-5 transition-[background-color,border-color,box-shadow] duration-300 ease-out max-w-[calc(var(--page-max)-2*var(--gutter))] max-[1024px]:gap-4 max-[600px]:px-4 max-[380px]:gap-2 max-[380px]:px-3 backdrop-blur-xl backdrop-saturate-[1.25] ${
+          className={`site-header-pill relative flex h-16 min-w-0 flex-1 items-center gap-5 rounded-[32px] border px-5 transition-[background-color,border-color,box-shadow] duration-300 ease-out max-w-[calc(var(--page-max)-2*var(--gutter))] max-[1024px]:gap-4 max-[600px]:px-4 max-[380px]:gap-2 max-[380px]:px-3 backdrop-blur-xl backdrop-saturate-[1.25] ${
             clear
               ? "border-white/12 bg-[#0a1712]/[.24] shadow-[0_18px_44px_-30px_rgba(10,23,18,.35)]"
               : "border-[#e7e8e4] bg-white/92 shadow-[0_12px_34px_-16px_rgba(10,23,18,.22)]"
@@ -742,7 +742,7 @@ export function Header() {
                 })}
               </nav>
               <div className="flex-1" />
-              <div className="flex shrink-0 items-center gap-2 max-[380px]:gap-0.5">
+              <div className="site-header-actions flex shrink-0 items-center gap-2 max-[380px]:gap-0.5">
                 {showNavLoc && <LocationSwitcher clear={clear} />}
                 {country !== "USA" && <>
                 {/* search reads as a bar (user, 2026-09-18: "like a bar instead of icon"); it opens the site
