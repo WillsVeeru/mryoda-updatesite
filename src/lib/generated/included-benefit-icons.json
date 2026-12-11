@@ -1,0 +1,56 @@
+{
+  "myhealth": {
+    "hash": "ico_llaGkkhViByi5AVI",
+    "name": "Health Metrics",
+    "family": "flex-line",
+    "viewBox": "0 0 14 14",
+    "body": "<g><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M.5625 6.99988h4.54521l1.0472-1.85926 1.54702 3.7189 1.33281-1.85964h4.27776\"></path><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M4.47534 11.7648c.02406.8475.57463 1.5779 1.33948 1.6661.79782.0921 1.57263.0921 2.37045 0 .76484-.0882 1.31542-.8186 1.33947-1.666.01844-.6497.03318-1.293.0442-1.93245l0-.26359.263 0c.63956-.01102 1.28306-.02575 1.93296-.0442.8474-.02406 1.5778-.57463 1.666-1.33948.0921-.79781.0921-1.57263 0-2.37045-.0882-.76484-.8186-1.31542-1.666-1.33947-.6501-.01846-1.2938-.0332-1.93366-.04422l-.26228 0 0-.26228c-.01102-.63984-.02576-1.28352-.04422-1.93361C9.50069 1.38773 8.95011.657327 8.18527.569057c-.79782-.092076-1.57263-.092076-2.37045 0-.76485.088269-1.31542.818673-1.33948 1.666093-.01845.64986-.03318 1.2933-.0442 1.93291l0 .263-.26359 0c-.63945.01102-1.28272.02576-1.9324.0442-.84742.02405-1.577824.57463-1.666094 1.33947-.092074.79782-.092075 1.57263 0 2.37045.08827.76485.818674 1.31542 1.666094 1.33948.64945.01843 1.29249.03316 1.9317.04418l.26431 0 0 .26431c.01102.63925.02575 1.28225.04418 1.93165Z\"></path></g>",
+    "webUrl": "https://www.streamlinehq.com/icons/download/health-metrics--24367",
+    "source": "{\"family\":\"flex-line\",\"style\":\"line\",\"queries\":[\"health metrics\",\"online medical app checkup service\"],\"hash\":null}"
+  },
+  "discount": {
+    "hash": "ico_WwWqr7MdELOiyqoi",
+    "name": "Discount Percent",
+    "family": "flex-line",
+    "viewBox": "0 0 14 14",
+    "body": "<g><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M2.5 4.25c1.12 0 1.75-.63 1.75-1.75S3.62.75 2.5.75.75 1.38.75 2.5s.63 1.75 1.75 1.75Z\"></path><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M11.5 13.25c1.12 0 1.75-.63 1.75-1.75s-.63-1.75-1.75-1.75-1.75.63-1.75 1.75.63 1.75 1.75 1.75Z\"></path><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5.65685 5.65685c1.97218-1.97218 3.73387-3.48129 4.83225-4.3764.6683-.544672 1.6292-.475891 2.2388.13376.6097.60965.6785 1.5705.1338 2.23884-.8951 1.09836-2.4042 2.86005-4.37642 4.83223C6.5131 10.4575 4.75141 11.9666 3.65305 12.8617c-.66834.5446-1.62919.4759-2.23884-.1338-.60965-.6096-.678433-1.5705-.13376-2.2388.8951-1.09838 2.40422-2.86007 4.3764-4.83225Z\"></path></g>",
+    "webUrl": "https://www.streamlinehq.com/icons/download/discount-percent--24456",
+    "source": "{\"family\":\"flex-line\",\"style\":\"line\",\"queries\":[\"discount percent\"],\"hash\":null}"
+  },
+  "family": {
+    "hash": "ico_3D6nukmfMzFZvo11",
+    "name": "User Multiple Group",
+    "family": "flex-line",
+    "viewBox": "0 0 14 14",
+    "body": "<g><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M11.4308 12.5009h.4053c1.4686 0 2.294-1.5702 1.0717-2.3843-.4906-.3267-1.0252-.59242-1.5931-.78634\"></path><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8.68872 7.2929c.25459.06691.53727.10111.84656.10111 1.57312 0 2.45802-.8849 2.45802-2.45805 0-1.57316-.8849-2.45805-2.45802-2.45805-.01833 0-.03657.00012-.05471.00036\"></path><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9.44032 9.91726c1.32458.88224.43015 2.58364-1.1613 2.58364H2.30266c-1.59145 0-2.485856-1.7014-1.1613-2.58364 1.18809-.7913 2.61493-1.25247 4.14948-1.25247 1.53455 0 2.96139.46117 4.14948 1.25247Z\"></path><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5.29282 6.91461c1.73303 0 2.70785-.97482 2.70785-2.70785S7.02585 1.4989 5.29282 1.4989s-2.70786.97483-2.70786 2.70786c0 1.73303.97483 2.70785 2.70786 2.70785Z\"></path></g>",
+    "webUrl": "https://www.streamlinehq.com/icons/download/user-multiple-group--24470",
+    "source": "{\"family\":\"flex-line\",\"style\":\"line\",\"queries\":[\"user multiple group\",\"user group\"],\"hash\":null}"
+  },
+  "counsellor": {
+    "hash": "ico_JfMFN1VZ0Zmj8OlP",
+    "name": "Chat Bubble Oval",
+    "family": "flex-line",
+    "viewBox": "0 0 14 14",
+    "body": "<g><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7.22357 13.0619c4.01693 0 6.27643-2.2612 6.27643-6.28097C13.5 2.76113 11.2405.5 7.22357.5 3.20666.5.947143 2.76113.947143 6.78093c0 1.22718.210587 2.29047.617467 3.17554L.532523 12.7968c-.149527.4115.241855.8138.656947.6754l2.95528-.9858c.86531.3794 1.89586.5755 3.07882.5755Z\"></path></g>",
+    "webUrl": "https://www.streamlinehq.com/icons/download/chat-bubble-oval--24405",
+    "source": "{\"family\":\"flex-line\",\"style\":\"line\",\"queries\":[\"chat bubble oval\",\"customer support 1\"],\"hash\":null}"
+  },
+  "home": {
+    "hash": "ico_emhhKs7VrrSzJSCn",
+    "name": "Home 1",
+    "family": "flex-line",
+    "viewBox": "0 0 14 14",
+    "body": "<g><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M.801409 11.1485.75 7.0067C2.3396 4.38099 3.63714 2.87706 6.45216.921986c.33017-.229315.76551-.229315 1.09569 0C10.3629 2.87706 11.6604 4.38099 13.25 7.0067l-.0514 4.1418c-.1078.9703-.8733 1.7437-1.8328 1.8561-2.79238.3272-5.93922.3272-8.7316 0-.95949-.1124-1.725026-.8858-1.832791-1.8561Z\"></path></g>",
+    "webUrl": "https://www.streamlinehq.com/icons/download/home-1--24494",
+    "source": "{\"family\":\"flex-line\",\"style\":\"line\",\"queries\":[\"home 1\",\"home\"],\"hash\":null}"
+  },
+  "ticket": {
+    "hash": "ico_BjQ5gO4OxzEHO9p3",
+    "name": "Receipt 1",
+    "family": "flex-line",
+    "viewBox": "0 0 14 14",
+    "body": "<g><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10.2978.5H3.71678c-.93983 0-1.77057.64646-1.91803 1.59359-.48444 3.11157-.32403 6.88095.07307 10.28011.09618.8234 1.0513 1.1871 1.66724.6462l1.29497-1.1373.99451 1.1057c.61644.6853 1.67675.6818 2.28885-.0076l.975-1.0981 1.34131 1.166c.6133.5332 1.5582.1762 1.6597-.6395.4181-3.36292.6181-7.31362.0879-10.38476C12.0232 1.10853 11.2091.5 10.2978.5\"></path><path stroke=\"currentColor\" stroke-linecap=\"round\" d=\"M4.04651 9.04199h3.30432\"></path><path stroke=\"currentColor\" stroke-linecap=\"round\" d=\"M9.67383 9.04199h.27942\"></path><path stroke=\"currentColor\" stroke-linecap=\"round\" d=\"M4.04651 6.45093h3.30432\"></path><path stroke=\"currentColor\" stroke-linecap=\"round\" d=\"M9.67383 6.45093h.27942\"></path><path stroke=\"currentColor\" stroke-linecap=\"round\" d=\"M4.04651 3.85889h3.30432\"></path><path stroke=\"currentColor\" stroke-linecap=\"round\" d=\"M9.67383 3.85889h.27942\"></path></g>",
+    "webUrl": "https://www.streamlinehq.com/icons/download/receipt-1--24452",
+    "source": "{\"family\":\"flex-line\",\"style\":\"line\",\"queries\":[\"receipt 1\",\"receipt\"],\"hash\":null}"
+  }
+}

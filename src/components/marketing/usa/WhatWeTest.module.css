@@ -1,0 +1,168 @@
+/* What we test (USA). Type follows the site scale in globals.css (user, 9 Nov 2026: "fix font hierarchy and
+   sizes"): section heads 500, list and card titles 600, body 400, captions 500 in --ink-3; nothing under 13px,
+   form fields at 16px so iPhone does not zoom; colours from the --ink tokens only. No eyebrow labels. */
+.panel { background: #fff; padding: clamp(64px, 7vw, 104px) 0; scroll-margin-top: 110px; }
+.panelHeader { display: flex; align-items: end; justify-content: space-between; gap: 32px; }
+.subtitle { margin-top: 16px; color: var(--ink-2); font-size: clamp(17px, 1.25vw, 19px); line-height: 1.55; } /* = .t-lead */
+.controls { display: flex; gap: 12px; align-items: center; }
+.search { display: flex; align-items: center; gap: 10px; height: 48px; width: 300px; border: 1px solid var(--hair-strong); border-radius: 999px; padding: 0 18px; background: #fff; transition: border-color .2s; }
+.search:focus-within { border-color: var(--brand); }
+.search input { width: 100%; min-width: 0; outline: none; font-size: 16px; color: var(--ink); background: transparent; }
+.search input::placeholder { color: var(--ink-3); }
+.search input::-webkit-search-cancel-button { display: none; }
+.search button { display: grid; place-items: center; min-width: 30px; min-height: 36px; color: var(--ink-2); }
+
+
+.resultCount { color: var(--ink-2); font-size: 15px; margin-bottom: 24px; }
+.categoryHeader { display: flex; align-items: center; gap: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--hair-strong); }
+.categoryHeader img { width: 88px; height: 88px; border-radius: 20px; object-fit: cover; flex-shrink: 0; background: #eef3ef; }
+.categoryHeader h3 { font-size: clamp(22px, 1.8vw, 26px); font-weight: 600; line-height: 1.2; letter-spacing: -.015em; color: var(--ink); }
+.categoryHeader p { color: var(--ink-2); font-size: 15px; line-height: 1.55; margin-top: 6px; }
+.categoryHeader .categoryCount { font-size: 13px; font-weight: 500; line-height: 1.4; margin: 8px 0 0; color: var(--ink-3); }
+
+.test { border-bottom: 1px solid var(--hair); scroll-margin-top: 110px; }
+.test summary { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 18px 0; cursor: pointer; list-style: none; color: var(--ink); font-size: 16px; font-weight: 400; line-height: 1.5; }
+.test summary::-webkit-details-marker { display: none; }
+.test summary:hover { color: var(--accentink); }
+.test[open] summary { color: var(--accentink); font-weight: 600; }
+.chevron { width: 16px; height: 16px; flex-shrink: 0; color: var(--ink-3); transition: transform .2s; }
+.test[open] .chevron { transform: rotate(180deg); }
+.testBody { padding: 0 28px 24px; margin-bottom: 16px; background: #f7f9f5; border-radius: 16px; }
+.testType { padding-top: 20px; font-size: 13px; font-weight: 500; color: var(--ink-3); }
+.tabs { display: flex; gap: 24px; margin-top: 10px; border-bottom: 1px solid var(--hair-strong); }
+.tabs button { padding: 12px 0; border-bottom: 2px solid transparent; margin-bottom: -1px; color: var(--ink-2); font-size: 14px; font-weight: 500; line-height: 1.3; text-align: left; }
+.tabs button[aria-selected=true] { border-bottom-color: var(--brand); color: var(--ink); font-weight: 600; }
+.explanation { max-width: 68ch; padding-top: 18px; font-size: 15px; line-height: 1.7; color: var(--ink-2); }
+.conditions { padding-top: 16px; font-size: 15px; color: var(--ink-2); }
+.conditions span { display: block; color: var(--ink); margin-bottom: 4px; font-size: 13px; font-weight: 600; }
+.resultNote { margin-top: 18px; font-size: 13px; font-weight: 500; line-height: 1.5; color: var(--ink-3); }
+
+.empty { padding: 48px 24px; background: #f7f9f5; border-radius: 20px; text-align: center; color: var(--ink-2); font-size: 15px; }
+.empty button { display: block; margin: 16px auto 0; text-decoration: underline; text-underline-offset: 4px; color: var(--accentink); font-size: 15px; font-weight: 500; }
+
+
+/* test cards (search and filter results on the main page); a card opens a sheet. The area pages have their own WhatWeTestArea.module.css */
+.testGrid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; margin-top: 20px; list-style: none; }
+.testCard { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; width: 100%; height: 100%; padding: 20px 20px 18px; border-radius: 20px; background: #f5f7f3; text-align: left; color: var(--ink); transition: background .2s; }
+.testCard:hover { background: #edf3e9; }
+.testTag { padding: 4px 10px; border-radius: 999px; background: #fff; font-size: 13px; font-weight: 500; color: var(--ink-2); }
+.testName { font-size: 18px; font-weight: 600; line-height: 1.3; letter-spacing: -.01em; }
+.testSummary { font-size: 15px; line-height: 1.55; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.testMore { display: inline-flex; align-items: center; gap: 4px; margin-top: auto; padding-top: 4px; font-size: 14px; font-weight: 500; color: var(--accentink); }
+.testCard:hover .testMore svg { transform: translateX(2px); }
+.testMore svg { transition: transform .2s; }
+.resultGroup + .resultGroup { margin-top: 48px; }
+.resultGroup h3 { display: flex; align-items: baseline; gap: 10px; font-size: clamp(22px, 1.8vw, 26px); font-weight: 600; letter-spacing: -.015em; color: var(--ink); } /* = .t-title-lg */
+.resultGroup h3 span { font-size: 14px; font-weight: 500; color: var(--ink-3); }
+.sheetDetail { padding: 0 var(--gutter) 24px; }
+.sheetDetail .testType, .sheetDetail > p:first-child { padding-top: 16px; }
+@media (max-width: 1100px) { .testGrid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 600px) { .testGrid { grid-template-columns: 1fr; gap: 10px; } .testCard { padding: 18px; } }
+
+/* the areas as picture tiles, then one area at a time (Charan, 10 Nov 2026: the long page was "clumsy") */
+.body { margin-top: 48px; }
+.pills { display: flex; gap: 8px; margin-top: 28px; overflow-x: auto; scrollbar-width: none; }
+.pills::-webkit-scrollbar { display: none; }
+.pills button { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--hair-strong); background: #fff; color: var(--ink-2); font-size: 15px; font-weight: 500; transition: background .2s, color .2s; }
+.pills button span { font-size: 13px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.pills button:hover { background: #ecf7ee; color: var(--ink); }
+.pills button[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.pills button[aria-pressed=true] span { color: #ffffffb3; }
+.rail { position: relative; }
+.railArrows { position: absolute; top: -92px; right: 0; display: flex; gap: 8px; }
+.railArrows button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--hair-strong); background: #fff; color: var(--ink); transition: background .2s; }
+.railArrows button:hover { background: #ecf7ee; }
+.cards { display: flex; gap: 16px; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; overscroll-behavior-x: contain; margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter) 8px; }
+.cards::-webkit-scrollbar { display: none; }
+.cards li { flex: 0 0 clamp(260px, 24vw, 340px); scroll-snap-align: start; }
+.card { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: 24px; overflow: hidden; background: #e7ece4; color: #fff; isolation: isolate; }
+.card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10,23,18,0) 50%, rgba(10,23,18,.42) 100%); }
+/* frosted glass under the name (user, 11 Nov 2026): a blurred band at the foot that fades in from clear, no hard edge */
+.cardFrost { position: absolute; left: 0; right: 0; bottom: 0; height: 38%; z-index: -1; background: rgba(12,28,22,.12); -webkit-backdrop-filter: blur(18px) saturate(1.15); backdrop-filter: blur(18px) saturate(1.15); -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 45%); mask-image: linear-gradient(180deg, transparent 0%, #000 45%); }
+.card:hover img { transform: scale(1.04); }
+/* hover: Google's rounded arrow_outward in a white circle, top right (user, 11 Nov 2026); always shown on touch screens */
+.cardArrow { position: absolute; top: 16px; right: 16px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fff; color: var(--ink); opacity: 0; transform: translate(-6px, 6px) scale(.85); transition: opacity .3s, transform .4s cubic-bezier(.2,.7,.2,1); }
+.card:hover .cardArrow, .card:focus-visible .cardArrow { opacity: 1; transform: none; }
+@media (hover: none) { .cardArrow { opacity: 1; transform: none; width: 40px; height: 40px; } }
+.cardText { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 4px; padding: 22px 22px 24px; }
+.cardName { font-size: 22px; font-weight: 600; line-height: 1.2; letter-spacing: -.01em; }
+.cardCount { font-size: 14px; font-weight: 500; color: #ffffffd9; }
+.areaView { max-width: 860px; margin-inline: auto; }
+.category { margin-bottom: 72px; }
+.category:last-child { margin-bottom: 0; }
+@media (max-width: 900px) { .body { margin-top: 28px; } .railArrows { display: none; } }
+
+.panel :is(a,button,select,summary):focus-visible { outline: 2px solid var(--brand); outline-offset: 4px; border-radius: 4px; }
+@media (max-width: 1100px) { .panelHeader { align-items: stretch; flex-direction: column; } .controls { width: 100%; } .search { flex: none; width: 100%; } }
+@media (max-width: 900px) {
+  .controls { width: 100%; }
+  .search { flex: none; width: 100%; }
+}
+@media (max-width: 600px) {
+  .controls { flex-wrap: wrap; gap: 10px; }
+  .categoryHeader { gap: 16px; }
+  .categoryHeader img { width: 64px; height: 64px; border-radius: 16px; }
+  .categoryHeader h3 { font-size: 22px; }
+  .category { margin-bottom: 56px; }
+  .cards { gap: 12px; }
+  .cards li { flex-basis: 74vw; }
+  .card { border-radius: 20px; }
+  .cardName { font-size: 20px; }
+  .pills { margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); margin-top: 20px; }
+  .test summary { font-size: 16px; gap: 16px; padding: 16px 0; }
+  .testBody { padding: 0 18px 20px; }
+  .tabs { gap: 18px; overflow-x: auto; scrollbar-width: none; }
+  .tabs button { font-size: 14px; min-height: 44px; white-space: nowrap; }
+}
+/* plan card + closing call (user, 11 Nov 2026, after Function Health's idea) */
+.planSection { background: var(--bg); padding: clamp(64px, 8vw, 112px) 0; }
+.planHead { max-width: 720px; }
+.planCard { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); margin-top: 40px; padding: 14px; border-radius: 28px; background: #fff; }
+.planPhoto { position: relative; min-height: 420px; border-radius: 20px; overflow: hidden; }
+.planPhoto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.planBody { padding: clamp(20px, 3vw, 40px) clamp(8px, 2vw, 32px) clamp(20px, 3vw, 36px) 0; }
+.planName { font-size: 16px; font-weight: 600; color: var(--ink); }
+.planPrice { display: flex; align-items: baseline; gap: 8px; margin-top: 10px; font-variant-numeric: tabular-nums; }
+.planPrice > span { font-size: clamp(44px, 4.4vw, 60px); font-weight: 500; line-height: 1; letter-spacing: -.03em; color: var(--ink); }
+.planPrice small { font-size: 16px; color: var(--ink-2); }
+.planPrice s { font-size: 18px; color: var(--ink-3); margin-left: 4px; }
+.planTagline { margin-top: 12px; font-size: 16px; line-height: 1.55; color: var(--ink-2); }
+.planList { margin-top: 28px; list-style: none; display: grid; gap: 14px; }
+.planList li { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.5; color: var(--ink); }
+.planList li svg { flex-shrink: 0; margin-top: 1px; color: var(--accentink); }
+.finalCta { background: #fff; padding: clamp(72px, 9vw, 120px) 0 clamp(24px, 3vw, 40px); text-align: center; }
+.finalCta h2 { max-width: 18ch; margin-inline: auto; }
+.finalCta p { margin-top: 16px; font-size: clamp(17px, 1.25vw, 19px); line-height: 1.55; color: var(--ink-2); }
+.finalButtons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
+@media (max-width: 900px) {
+  .planCard { grid-template-columns: 1fr; }
+  .planPhoto { min-height: 0; aspect-ratio: 3 / 2; }
+  .planBody { padding: 8px 10px 18px; }
+}
+@media (max-width: 600px) { .finalButtons > * { width: 100%; justify-content: center; } }
+
+/* the join pill (after the Yodaara booking pill): fixed at the foot, centred, rises once the hero is gone */
+.joinFloat { position: fixed; z-index: 65; left: 0; right: 0; bottom: 24px; width: max-content; max-width: calc(100% - 32px); margin-inline: auto; display: flex; align-items: center; gap: 20px; padding: 6px 6px 6px 24px; border-radius: 999px; background: #fff; box-shadow: 0 10px 36px rgba(10, 23, 18, .16); opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .3s, transform .3s, visibility .3s; }
+.joinFloat[data-visible="true"] { opacity: 1; visibility: visible; transform: none; }
+.joinPrice { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.joinPrice > span { font-size: 20px; font-weight: 600; letter-spacing: -.02em; color: var(--ink); }
+.joinPrice small { font-size: 14px; font-weight: 400; color: var(--ink-2); letter-spacing: 0; }
+.joinPrice s { font-size: 14px; color: var(--ink-3); }
+/* the footer's last links stay clear of the pill */
+:global(body):has(.joinFloat) :global(footer) { padding-bottom: calc(var(--footer-gap, 24px) + 88px + env(safe-area-inset-bottom, 0px)); }
+@media (max-width: 600px) {
+  .joinFloat { left: 16px; right: 16px; width: auto; max-width: none; margin: 0; justify-content: space-between; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); gap: 12px; padding: 5px 5px 5px 20px; }
+  .joinPrice > span { font-size: 18px; }
+}
+@media (max-width: 420px) {
+  .joinPrice s { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .chevron, .card img, .cardArrow, .pills button, .joinFloat { transition: none; } }
+
+/* What we test + the area pages (user, 13 Nov 2026: "reduce margins of the page little bit instead of wide"):
+   a narrower page gutter, set on :root so the nav pill keeps lining up with the content; phones keep 16px */
+:global(:root:has([data-wwt-page])) { --gutter: clamp(16px, 3vw, 44px); }
+
+/* the test explanation in the desktop side drawer: fixed 32px sides instead of the page gutter */
+@media (min-width: 900px) { .sheetDetail { padding: 0 32px 32px; } }

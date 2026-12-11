@@ -1,0 +1,13 @@
+# Netlify config for the Mr Yoda Health static export.
+# Drag-and-drop deploy: just upload the out/ folder (already built).
+# Git-based deploy: Netlify runs the build below and publishes out/.
+[build]
+  command = "next build"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# next.config.ts sets trailingSlash:true, so routes export as folder/index.html
+# and Netlify serves pretty URLs (/shop-tests/) with the generated 404.html as
+# the not-found page automatically. No extra redirects needed.

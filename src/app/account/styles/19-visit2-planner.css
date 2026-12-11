@@ -1,0 +1,82 @@
+/* =========================================================
+   PREMIUM VISIT 2 PLANNER (.v2p-*), 22 Oct 2026: abnormal
+   parameters by body area, the test each one books, other
+   tests, and the ₹1,000 benefit summary. Scoped under .mh.
+   Cards keep the account's flat set-card (no strokes, no
+   shadows); rows inside are divider rows, not nested cards.
+   ========================================================= */
+.mh .v2p { display: flex; flex-direction: column; gap: 22px; }
+.mh .v2p-eyebrow { font-size: 11.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #15692F; margin-bottom: 6px; }
+.mh .v2p-back { font-size: 14px; font-weight: 500; color: #15692F; white-space: nowrap; }
+.mh .v2p-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 22px; align-items: start; }
+.mh .v2p-main { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.mh .v2p-aside { position: sticky; top: 96px; }
+
+.mh .v2p-ghead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px; }
+.mh .v2p-gtitle { font-size: 18px; font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
+.mh .v2p-gcount { font-size: 13px; color: var(--ink-2); }
+
+.mh .v2p-params { margin-top: 12px; }
+.mh .v2p-param { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto auto; grid-template-areas: "box name val flag" "box range range range"; column-gap: 12px; row-gap: 2px; align-items: center; padding: 12px 0; border-top: 1px solid var(--hair); cursor: pointer; }
+.mh .v2p-param input { grid-area: box; width: 18px; height: 18px; accent-color: #15692F; cursor: pointer; }
+.mh .v2p-pname { grid-area: name; font-size: 14.5px; font-weight: 500; color: var(--ink); }
+.mh .v2p-pval { grid-area: val; font-size: 14px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.mh .v2p-pval small { font-size: 12px; font-weight: 500; color: var(--ink-2); }
+.mh .v2p-pflag { grid-area: flag; font-size: 11.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; background: #FBEAE6; color: #B23E22; }
+.mh .v2p-pflag[data-flag="low"] { background: #FFF3DC; color: #8A6414; }
+.mh .v2p-prange { grid-area: range; font-size: 12.5px; color: var(--ink-2); }
+.mh .v2p-param[data-off] .v2p-pname, .mh .v2p-param[data-off] .v2p-pval { color: var(--muted); }
+.mh .v2p-param[data-off] .v2p-pflag { opacity: .45; }
+
+.mh .v2p-tests, .mh .v2p-results, .mh .v2p-added { margin-top: 12px; }
+.mh .v2p-test { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 16px; border-radius: 14px; background: #F1F6F1; }
+.mh .v2p-test + .v2p-test { margin-top: 8px; }
+.mh .v2p-test[data-removed] { background: var(--card-2); }
+.mh .v2p-test[data-removed] .v2p-tname { color: var(--muted); text-decoration: line-through; }
+.mh .v2p-test[data-added] { background: #E7F3E9; }
+.mh .v2p-results .v2p-test, .mh .v2p-added .v2p-test { background: var(--card-2); }
+.mh .v2p-tname { font-size: 15px; font-weight: 600; color: var(--ink); }
+.mh .v2p-tsub { font-size: 13px; color: var(--ink-2); margin-top: 2px; }
+.mh .v2p-tbtn { flex-shrink: 0; min-height: 38px; padding: 0 16px; font-size: 13.5px; }
+.mh .v2p-none { font-size: 13.5px; color: var(--ink-2); padding: 4px 0; }
+.mh .v2p-label { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin: 8px 0; }
+.mh .v2p-search { width: 100%; margin-top: 12px; min-height: 46px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--hair-strong); background: #fff; font: inherit; font-size: 14.5px; color: var(--ink); }
+
+.mh .v2p-meter { height: 8px; border-radius: 999px; background: var(--card-2); overflow: hidden; margin-top: 14px; }
+.mh .v2p-meter span { display: block; height: 100%; border-radius: inherit; background: #35B34A; transition: width .3s ease; }
+.mh .v2p-meter span[data-over] { background: #D9A422; }
+.mh .v2p-status { font-size: 15px; font-weight: 600; color: #15692F; margin-top: 10px; }
+.mh .v2p-status[data-over] { color: #8A6414; }
+.mh .v2p-rows { margin-top: 12px; }
+.mh .v2p-rows > div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--hair); font-size: 13.5px; color: var(--ink-2); }
+.mh .v2p-rows dd { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mh .v2p-rows .is-good dt, .mh .v2p-rows .is-good dd { color: #15692F; }
+.mh .v2p-rows .is-warn dt, .mh .v2p-rows .is-warn dd { color: #8A6414; }
+.mh .v2p-note { font-size: 12.5px; line-height: 1.5; color: var(--ink-2); margin-top: 10px; }
+.mh .v2p-cta { width: 100%; margin-top: 16px; }
+.mh .v2p-cta:disabled { opacity: .45; cursor: not-allowed; }
+.mh .v2p-reset { margin-top: 12px; }
+.mh .v2p-small { font-size: 12px; color: var(--muted); margin-top: 10px; }
+
+.mh .v2p-bar { display: none; }
+@media (max-width: 1000px) {
+  .mh .v2p-grid { grid-template-columns: minmax(0, 1fr); }
+  .mh .v2p-aside { position: static; }
+  .mh .v2p { padding-bottom: 88px; }
+  .mh .v2p-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 40; padding: 12px 12px 12px 18px; border-radius: 18px; background: rgba(255,255,255,.96); backdrop-filter: blur(12px); box-shadow: 0 10px 30px -14px rgba(10,23,18,.35); }
+  .mh .v2p-bar .pg-btn { flex-shrink: 0; min-height: 44px; }
+  .mh .v2p-bar .pg-btn:disabled { opacity: .45; }
+  .mh .v2p-bar-t { font-size: 14px; font-weight: 600; color: #15692F; }
+  .mh .v2p-bar-t[data-over] { color: #8A6414; }
+  .mh .v2p-bar-s { font-size: 12.5px; color: var(--ink-2); margin-top: 2px; }
+}
+@media (max-width: 520px) {
+  .mh .v2p-param { grid-template-columns: 22px minmax(0, 1fr) auto; grid-template-areas: "box name flag" "box val val" "box range range"; }
+  .mh .v2p-test { padding: 12px 14px; }
+  .mh .v2p-tbtn { padding: 0 14px; }
+}
+
+/* the account chat (peek bubble and pop) moves up above the phone total bar, like it does for the reports tabs */
+@media (max-width: 1000px) {
+  .mh:has(.v2p-bar) .chat-peek-wrap, .mh:has(.v2p-bar) .chat-pop { bottom: calc(100px + env(safe-area-inset-bottom)); }
+}

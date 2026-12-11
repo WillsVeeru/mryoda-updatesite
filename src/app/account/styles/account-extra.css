@@ -1,0 +1,260 @@
+/* =========================================================
+   ACCOUNT EXTRAS — the few slices pulled from my-health files we
+   did not import wholesale (btn-primary), plus nav
+   tweaks for Material-Symbol icons and styles for the three new
+   screens (Orders, Transactions, Addresses). Everything lives
+   inside the account subtree, so class names never touch marketing.
+   ========================================================= */
+
+/* ---- primary button (from styles/02-home.css) ---- */
+/* .mh button resets background: none, so the primary button needs the same weight to keep its green */
+.mh .btn-primary,
+.btn-primary {
+  width: 100%; padding: 14px; border-radius: var(--r-pill); border: 0; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  font-size: 15px; font-weight: 500; color: #fff;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--brand) 78%, #fff), var(--brand));
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--brand) 32%, transparent), inset 0 1px 0 rgba(255,255,255,.25);
+  transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+}
+.mh .btn-primary:hover, .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 12px 26px color-mix(in srgb, var(--brand) 42%, transparent), inset 0 1px 0 rgba(255,255,255,.25); filter: brightness(1.04); }
+.btn-primary svg { width: 17px; height: 17px; }
+
+/* =========================================================
+   Account chrome: a left sidebar nav (light card, matching the
+   profile section-nav look) + a content column. --site-nav-h is
+   measured live in AccountShell (fallback 76px).
+   ========================================================= */
+.mh { min-height: calc(100vh - var(--site-nav-h, 76px)); }
+.mh .acc-shell { max-width: var(--page-max); margin: 0 auto; padding: clamp(18px, 2.4vw, 28px) var(--gutter) 56px; /* side gutters match the marketing pages */ display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 28px; align-items: start; }
+/* every board is a flex column with the shared 22px block rhythm (fragment-rooted boards included) */
+.mh .acc-content { min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+
+/* left sidebar nav */
+.mh .acc-nav { position: sticky; top: calc(var(--site-nav-h, 76px) + 16px); display: flex; flex-direction: column; gap: 3px; padding: 10px; background: var(--card); border: 1px solid var(--hair); border-radius: var(--r-lg); box-shadow: var(--elev-1); transition: top .32s cubic-bezier(.22, .7, .3, 1); }
+.mh .acc-nav-link { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 12px; font-size: 15px; font-weight: 500; color: var(--ink-2); transition: background .15s ease, color .15s ease; }
+.mh .acc-nav-link .sl-ic { font-size: 21px; }
+.mh .acc-nav-link svg { width: 19px; height: 19px; flex-shrink: 0; }
+.mh .acc-nav-link:hover { background: color-mix(in srgb, var(--brand) 12%, transparent); color: var(--ink); }
+.mh .acc-nav-link.is-on { background: color-mix(in srgb, var(--brand) 13%, transparent); color: #15692F; }
+/* "My Health" = the highlighted way into the My Health portal (the account page was retired
+   2026-09-30): the Initial membership card's emerald, white type, an out-arrow */
+.mh .acc-nav-link.acc-nav-portal { margin-bottom: 8px; background: linear-gradient(135deg, #165642, #0D382B); color: #FFFFFF; font-weight: 600; box-shadow: 0 12px 26px -16px rgba(13, 56, 43, .75), inset 0 0 0 1px rgba(143, 211, 154, .35); }
+.mh .acc-nav-link.acc-nav-portal:hover { background: linear-gradient(135deg, #1B6A52, #104536); color: #FFFFFF; }
+.mh .acc-nav-portal .acc-nav-ext { width: 15px; height: 15px; margin-left: auto; opacity: .9; }
+
+/* the site header stays put on account pages (the old hide-on-scroll body class is gone) */
+
+/* mobile: sidebar becomes a horizontal scroll row pinned under the navbar */
+@media (max-width: 900px) {
+  .mh .acc-shell { grid-template-columns: 1fr; gap: 0; }
+  .mh .acc-nav { top: calc(var(--site-nav-h, 76px) + 8px); z-index: 15; flex-direction: row; gap: 4px; overflow-x: auto; scrollbar-width: none; margin-bottom: 20px; padding: 6px; border-radius: var(--r-pill); }
+  .mh .acc-nav::-webkit-scrollbar { display: none; }
+  .mh .acc-nav-link { white-space: nowrap; flex-shrink: 0; font-size: 15px; font-weight: 500; color: var(--ink-2); }
+  .mh .acc-nav-link.acc-nav-portal { margin-bottom: 0; color: #FFFFFF; font-weight: 600; }
+  .mh .acc-nav-portal .acc-nav-ext { margin-left: 2px; }
+}
+@media (max-width: 600px) { .mh .acc-shell { padding-left: 16px; padding-right: 16px; } }
+
+/* =========================================================
+   SHARED PAGE HEADER for the new screens
+   ========================================================= */
+.mh .pg-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 0; }
+.mh .pg-title { font-size: clamp(26px, 2.4vw, 32px); font-weight: 500; line-height: 1.1; letter-spacing: -.02em; color: var(--ink); }
+.mh .pg-sub { font-size: 15px; font-weight: 400; line-height: 1.6; color: var(--ink-2); margin-top: 4px; max-width: 64ch; }
+.mh .pg-actions { display: flex; gap: 10px; flex-shrink: 0; }
+.mh .pg-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-family: inherit; font-size: 14px; font-weight: 500; min-height: 46px; padding: 0 18px; border-radius: var(--r-pill); cursor: pointer; white-space: nowrap; border: 1px solid var(--hair-strong); background: var(--card); color: var(--ink); transition: border-color .15s ease, color .15s ease, filter .15s ease; }
+.mh .pg-btn:hover { border-color: var(--brand-bright); color: var(--brand-bright); }
+.mh .pg-btn svg { width: 17px; height: 17px; }
+.mh .pg-btn .sl-ic { font-size: 18px; line-height: 1; }
+.mh .pg-btn.is-primary { background: linear-gradient(180deg, color-mix(in srgb, var(--brand) 82%, #fff), var(--brand)); border-color: transparent; color: #fff; box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--brand) 55%, transparent); }
+.mh .pg-btn.is-primary:hover { filter: brightness(1.04); color: #fff; }
+@media (max-width: 560px) { .mh .pg-head { flex-wrap: wrap; } .mh .pg-actions { width: 100%; } .mh .pg-btn { flex: 1; font-size: 14px; font-weight: 500; color: var(--ink); } }
+
+/* summary stat strip (Orders / Transactions) */
+.mh .stat-row { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; }
+.mh .stat-card { padding: 18px 20px; border-radius: var(--r-lg); background: var(--card); border: 1px solid var(--hair); box-shadow: var(--elev-1); }
+.mh .stat-k { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.mh .stat-v { font-size: clamp(20px, 2vw, 26px); font-weight: 600; letter-spacing: -.02em; color: var(--ink); margin-top: 6px; }
+.mh .stat-v small { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+@media (max-width: 760px) { .mh .stat-row { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+
+/* status pills, driven by --pc */
+.mh .pill { --pc: var(--muted); display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; padding: 5px 11px; border-radius: var(--r-pill); color: color-mix(in srgb, var(--pc) 62%, #000); background: color-mix(in srgb, var(--pc) 14%, transparent); border: 1px solid color-mix(in srgb, var(--pc) 26%, transparent); white-space: nowrap; }
+.mh .pill .sl-ic { font-size: 15px; }
+.mh .pill.s-done { --pc: var(--st-optimal); }
+.mh .pill.s-progress { --pc: var(--st-range); }
+.mh .pill.s-pending { --pc: var(--st-fine); }
+.mh .pill.s-cancel { --pc: var(--st-attention); }
+.mh .pill.s-refund { --pc: #5B8DEF; }
+.mh .pill.s-dot::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--pc); }
+
+/* =========================================================
+   ORDERS
+   ========================================================= */
+/* filter bar: status segmented control + family-member select */
+.mh .ord-filters { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 0; }
+.mh .ord-fgroup { display: inline-flex; gap: 3px; padding: 2px; background: var(--card); border: 1px solid var(--hair); border-radius: var(--r-pill); box-shadow: var(--elev-1); overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+.mh .ord-fgroup::-webkit-scrollbar { display: none; }
+.mh .ord-fbtn { display: inline-flex; align-items: center; font-family: inherit; font-size: 14px; font-weight: 500; color: var(--ink-2); min-height: 34px; padding: 0 16px; border-radius: var(--r-pill); border: none; background: none; cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: background .15s ease, color .15s ease; }
+.mh .ord-fbtn:hover { color: var(--ink); }
+.mh .ord-fbtn.is-on { color: #fff; background: linear-gradient(180deg, #164a37, var(--emerald)); box-shadow: 0 6px 14px -7px rgba(13,56,43,.55); }
+.mh .ord-member { position: relative; margin-left: auto; display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding-left: 13px; background: var(--card); border: 1px solid var(--hair-strong); border-radius: var(--r-pill); box-shadow: var(--elev-1); }
+.mh .ord-member-ic { font-size: 18px; color: var(--muted); }
+.mh .ord-member select { appearance: none; -webkit-appearance: none; font-family: inherit; font-size: 14px; font-weight: 500; color: var(--ink-2); background: transparent; border: none; padding: 0 32px 0 4px; align-self: stretch; cursor: pointer; outline: none; }
+.mh .ord-member-chev { position: absolute; right: 10px; font-size: 18px; color: var(--muted); pointer-events: none; }
+.mh .ord-none { padding: 40px 24px; text-align: center; font-size: 14px; font-weight: 500; color: var(--muted); background: var(--card); border: 1px solid var(--hair); border-radius: var(--r-lg); box-shadow: var(--elev-1); }
+@media (max-width: 560px) { .mh .ord-member { margin-left: 0; width: 100%; } .mh .ord-member select { flex: 1; font-size: 14px; font-weight: 500; } }
+
+.mh .ord-list { display: flex; flex-direction: column; gap: 18px; }
+.mh .ord-card { --sc: var(--brand); position: relative; border-radius: var(--r-lg); background: var(--card); border: 1px solid var(--hair); box-shadow: var(--elev-2); overflow: hidden; }
+
+/* card rows: hairline-divided sections (id/status, booked-for, tests, amount) */
+.mh .oc { padding: 6px clamp(16px, 2.4vw, 26px); }
+.mh .oc-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 17px 0; border-top: 1px solid var(--hair); }
+.mh .oc-row:first-child { border-top: none; }
+.mh .oc-col { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.mh .oc-id { font-size: 17px; font-weight: 600; letter-spacing: .01em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.mh .oc-muted { font-size: 13.5px; font-weight: 500; color: var(--ink-2); }
+.mh .oc-label { font-size: 13.5px; font-weight: 500; color: var(--ink-2); }
+.mh .oc-status { flex-shrink: 0; display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: color-mix(in srgb, var(--sc) 62%, #000); background: color-mix(in srgb, var(--sc) 14%, transparent); padding: 7px 14px; border-radius: 12px; }
+.mh .oc-live { width: 8px; height: 8px; border-radius: 50%; background: var(--sc); animation: oc-pulse 1.6s ease-out infinite; }
+@keyframes oc-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--sc) 45%, transparent); }
+  100% { box-shadow: 0 0 0 8px transparent; }
+}
+.mh .oc-dot { width: 8px; height: 8px; border-radius: 50%; background: color-mix(in srgb, var(--sc) 80%, #000); }
+.mh .oc-status-ic { font-size: 17px; margin: -2px -1px -2px -3px; }
+@media (prefers-reduced-motion: reduce) { .mh .oc-live { animation: none; } }
+.mh .oc-pill-review { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 20px; padding: 16px; border-radius: var(--r-lg); background: var(--card); border: 1px dashed var(--hair-strong); }
+.mh .oc-name { font-size: 17px; font-weight: 600; color: var(--ink); }
+.mh .oc-coll-chip { flex-shrink: 0; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); border: 1px solid var(--hair-strong); padding: 8px 15px; border-radius: var(--r-pill); }
+.mh .oc-test { justify-content: flex-start; }
+.mh .oc-thumb { flex-shrink: 0; width: 58px; height: 58px; border-radius: 16px; background-size: cover; background-position: center; }
+.mh .oc-thumb.t-completed { background-image: url("/orders/thumb-pink.svg"); }
+.mh .oc-thumb.t-pending { background-image: url("/orders/thumb-green.svg"); }
+.mh .oc-thumb.t-cancelled { background-image: url("/orders/thumb-blue.svg"); }
+.mh .oc-test-t { font-size: 17px; font-weight: 600; color: var(--ink); }
+.mh .oc-amt { font-size: 20px; font-weight: 600; color: var(--ink); }
+.mh .oc-detail { flex-direction: column; align-items: stretch; }
+.mh .oc-actions { display: flex; gap: 10px; flex-shrink: 0; }
+.mh .oc-btn { display: inline-flex; align-items: center; justify-content: center; font-family: inherit; font-size: 14px; font-weight: 500; min-height: 40px; padding: 0 20px; border-radius: var(--r-pill); background: var(--card-2); border: 1px solid var(--hair-strong); color: var(--ink-2); cursor: pointer; white-space: nowrap; transition: border-color .15s ease, color .15s ease, background .15s ease, filter .15s ease; }
+.mh .oc-btn:hover { border-color: var(--brand-bright); color: var(--brand-ink); }
+.mh .oc-btn.is-primary { background: var(--brand-bright); border-color: transparent; color: var(--emerald); }
+.mh .oc-btn.is-primary:hover { filter: brightness(1.06); color: var(--emerald); }
+@media (max-width: 560px) {
+  .mh .oc-foot { flex-wrap: wrap; }
+  .mh .oc-actions { margin-left: auto; }
+}
+
+/* expanded View detail hosts the shared track-details panels (Tailwind-styled) */
+
+/* =========================================================
+   TRANSACTIONS
+   ========================================================= */
+.mh .txn-wrap { position: relative; border-radius: var(--r-lg); background: var(--card); border: 1px solid var(--hair); box-shadow: var(--elev-1); overflow: hidden; }
+.mh .txn-scroll { overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--hair-strong) transparent; }
+/* narrow screens: the table is wider than the card, so a right-edge fade says "more to the right" */
+@media (max-width: 900px) {
+  .mh .txn-wrap::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 28px; pointer-events: none; background: linear-gradient(90deg, transparent, var(--card)); }
+}
+.mh .txn-table { width: 100%; border-collapse: collapse; min-width: 880px; }
+.mh .txn-table th { text-align: left; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); padding: 14px 18px; border-bottom: 1px solid var(--hair); background: var(--card-2); }
+.mh .txn-table td { padding: 15px 18px; border-bottom: 1px solid var(--hair); font-size: 14px; color: var(--ink-2); vertical-align: middle; }
+.mh .txn-table tr:last-child td { border-bottom: none; }
+.mh .txn-table tbody tr { transition: background .12s ease; }
+.mh .txn-table tbody tr:hover { background: color-mix(in srgb, var(--brand) 12%, transparent); }
+.mh .txn-id { font-weight: 600; color: var(--ink); }
+.mh .txn-amt { font-weight: 600; color: var(--ink); text-align: right; white-space: nowrap; }
+.mh .txn-method { display: inline-flex; align-items: center; gap: 8px; }
+.mh .txn-method-ic { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; color: var(--ink-2); background: var(--card-2); border: 1px solid var(--hair); }
+.mh .txn-method-ic .sl-ic { font-size: 17px; }
+.mh .txn-th-right, .mh .txn-td-right { text-align: right; }
+.mh .txn-details-btn { display: inline-flex; align-items: center; gap: 6px; font-family: inherit; font-size: 14px; font-weight: 600; color: var(--brand-ink); background: color-mix(in srgb, var(--brand) 12%, transparent); border: 1px solid color-mix(in srgb, var(--brand) 26%, transparent); border-radius: var(--r-pill); min-height: 40px; padding: 0 14px; cursor: pointer; transition: background .15s ease; white-space: nowrap; }
+.mh .txn-details-btn:hover { background: color-mix(in srgb, var(--brand) 20%, transparent); }
+.mh .txn-details-btn .sl-ic { font-size: 16px; }
+@media (max-width: 560px) { .mh .txn-table { min-width: 760px; } }
+
+/* =========================================================
+   RECEIPT — narrow, monospace payment-details modal
+   ========================================================= */
+.mh .rcpt-overlay { position: fixed; inset: 0; z-index: 1200; display: grid; place-items: center; padding: 16px; }
+.mh .rcpt-scrim { position: absolute; inset: 0; background: rgba(10,20,15,.5); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.mh .rcpt {
+  position: relative; z-index: 1; width: min(420px, calc(100vw - 32px)); max-height: 88vh; overflow-y: auto;
+  background: #fff; color: #1c211e;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  border-radius: 14px; padding: 26px 26px 22px;
+  box-shadow: 0 32px 80px -20px rgba(0,0,0,.5);
+  animation: rcpt-in .18s ease;
+}
+@keyframes rcpt-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .mh .rcpt { animation: none; } }
+.mh .rcpt-close { position: absolute; top: 12px; right: 12px; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 8px; color: #6b726d; background: #f2f4f1; border: none; cursor: pointer; }
+.mh .rcpt-close:hover { background: color-mix(in srgb, var(--brand) 12%, transparent); color: #1c211e; }
+.mh .rcpt-brand { text-align: center; font-size: 15px; font-weight: 600; letter-spacing: .12em; color: #133024; }
+.mh .rcpt-title { text-align: center; font-size: 13px; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); margin-top: 5px; }
+.mh .rcpt-hr { border: none; border-top: 1px dashed #cdd3ce; margin: 15px 0; }
+.mh .rcpt-row { display: flex; justify-content: space-between; gap: 14px; font-size: 13.5px; line-height: 1.95; }
+.mh .rcpt-row .k { color: #7b827c; white-space: nowrap; }
+.mh .rcpt-row .v { color: #1c211e; font-weight: 600; text-align: right; word-break: break-word; }
+.mh .rcpt-sec { font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.mh .rcpt-item { margin-bottom: 13px; }
+.mh .rcpt-item:last-child { margin-bottom: 0; }
+.mh .rcpt-item-name { font-size: 14px; font-weight: 600; color: #133024; margin-bottom: 3px; }
+.mh .rcpt-status { color: #133024; }
+.mh .rcpt-total { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 600; color: #133024; letter-spacing: .02em; }
+.mh .rcpt-foot { text-align: center; font-size: 13px; color: var(--muted); line-height: 1.7; margin-top: 14px; }
+
+/* =========================================================
+   ADDRESSES
+   ========================================================= */
+.mh .adr-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; align-items: stretch; }
+@media (max-width: 720px) { .mh .adr-grid { grid-template-columns: 1fr; } }
+/* map-style card: faux street map + location pin, text/actions overlaid */
+.mh .adr-card { position: relative; overflow: hidden; min-height: 210px; padding: clamp(18px, 2.2vw, 24px); border-radius: var(--r-lg); background: var(--card); border: 1px solid var(--hair); box-shadow: var(--elev-1); display: flex; flex-direction: column; }
+.mh .adr-card.is-default { border-color: color-mix(in srgb, var(--brand) 42%, var(--hair-strong)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand) 22%, transparent), var(--elev-1); }
+.mh .adr-map { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+.mh .adr-gmap { background: #edf0eb; } /* interactive Google map container */
+.mh .adr-gmap img { max-width: none; } /* don't let the global img reset squash map tiles */
+/* readability veil: white from the left + bottom so text/buttons stay legible */
+.mh .adr-veil { position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: linear-gradient(102deg, #fff 20%, rgba(255,255,255,.86) 42%, rgba(255,255,255,.3) 66%, rgba(255,255,255,0) 100%),
+              linear-gradient(0deg, #fff 3%, rgba(255,255,255,0) 40%); }
+.mh .adr-pin { position: absolute; right: clamp(20px, 6%, 40px); top: 40%; z-index: 0; filter: drop-shadow(0 8px 12px rgba(10,23,18,.26)); }
+.mh .adr-pin svg { display: block; width: 34px; height: auto; }
+
+.mh .adr-head, .mh .adr-body, .mh .adr-actions { position: relative; z-index: 1; }
+.mh .adr-head { display: flex; align-items: center; gap: 10px; }
+.mh .adr-label { font-size: 17px; font-weight: 600; letter-spacing: -.02em; color: var(--ink); }
+.mh .adr-tag { font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--brand-ink); padding: 4px 10px; border-radius: var(--r-pill); background: color-mix(in srgb, var(--brand) 14%, #fff); border: 1px solid color-mix(in srgb, var(--brand) 28%, transparent); }
+/* address text — readable, kept clear of the pin on the right */
+.mh .adr-body { margin-top: 8px; display: flex; flex-direction: column; gap: 2px; max-width: 66%; }
+.mh .adr-body p { font-size: 14.5px; font-weight: 500; color: var(--ink-2); line-height: 1.55; }
+/* actions overlaid at the bottom-left (pin sits bottom-right); solid white buttons stay legible over the map */
+.mh .adr-actions { display: flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 16px; }
+.mh .adr-btn { display: inline-flex; align-items: center; gap: 6px; font-family: inherit; font-size: 14px; font-weight: 500; min-height: 40px; padding: 0 14px; border-radius: var(--r-pill); border: 1px solid var(--hair-strong); background: #fff; color: var(--ink); cursor: pointer; box-shadow: 0 1px 2px rgba(10,23,18,.05); transition: border-color .15s ease, color .15s ease, background .15s ease; }
+.mh .adr-btn:hover { border-color: var(--brand-bright); color: var(--brand-bright); }
+.mh .adr-btn .sl-ic { font-size: 16px; }
+.mh .adr-remove { padding: 0 11px; }
+.mh .adr-remove:hover { border-color: color-mix(in srgb, var(--st-attention) 45%, transparent); background: var(--st-attention-tint); color: var(--st-attention); }
+/* add-address dashed tile */
+.mh .adr-add { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 160px; border-radius: var(--r-lg); border: 1.5px dashed color-mix(in srgb, var(--brand) 38%, var(--hair-strong)); background: color-mix(in srgb, var(--brand) 5%, transparent); color: var(--brand-ink); font-size: 15px; font-weight: 600; cursor: pointer; transition: background .15s ease, border-color .15s ease; }
+.mh .adr-add:hover { background: color-mix(in srgb, var(--brand) 11%, transparent); border-color: var(--brand-bright); }
+.mh .adr-add-ic { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: color-mix(in srgb, var(--brand) 14%, transparent); }
+.mh .adr-add-ic .sl-ic { font-size: 24px; }
+
+/* generic empty-state (used by all new screens when there is no data) */
+.mh .empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: clamp(36px, 6vw, 64px) 24px; border-radius: var(--r-lg); background: var(--card); border: 1px solid var(--hair); box-shadow: var(--elev-1); }
+.mh .empty-ic { width: 60px; height: 60px; border-radius: 18px; display: grid; place-items: center; color: var(--brand-bright); background: color-mix(in srgb, var(--brand) 12%, var(--card-2)); }
+.mh .empty-ic .sl-ic { font-size: 30px; }
+.mh .empty-t { font-size: 17px; font-weight: 600; letter-spacing: -.02em; color: var(--ink); }
+.mh .empty-s { font-size: 14px; font-weight: 500; color: var(--ink-2); max-width: 42ch; }
+.mh .empty .btn-primary { width: auto; min-height: 46px; padding: 0 22px; margin-top: 6px; }
+
+/* small inline form (add address / add member) reuses .fam-field/.fam-input */
+.mh .form-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0 16px; }
+@media (max-width: 560px) { .mh .form-grid-2 { grid-template-columns: 1fr; } }
+
+/* Yoda Longevity bookings (9 Dec 2026): its buttons size to their words, like the rest of the booking flow */
+.mh .yl-acc .btn-primary { width: auto; display: inline-flex; padding: 0 22px; font-size: 14px; }

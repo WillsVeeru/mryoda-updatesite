@@ -1,0 +1,140 @@
+.showcase {
+  --feature: var(--brand);
+  color: #173c29;
+  border-top: 1px solid #d4dfd3;
+  padding-top: 30px;
+}
+.heading {
+  /* the home cards' h3 voice (font-22/26 semibold ink), not a second headline */
+  font-size: clamp(22px, 1.8vw, 26px);
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -.02em;
+  color: var(--ink);
+  margin-bottom: 24px;
+}
+.stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+  gap: 5%;
+  padding: 28px 5% 28px 0;
+  min-height: 610px;
+  background: radial-gradient(ellipse at 25% 46%, #dfe8de, #f2f6ef 48%, #f8faf5 80%);
+  border: 1px solid #dce5d8;
+  border-radius: 24px;
+  isolation: isolate;
+}
+.modelBackdrop { position: absolute; inset: 0 50% 0 0; overflow: hidden; pointer-events: none; z-index: -1; }
+.orbit, .orbitInner {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 330px;
+  height: 330px;
+  border: 1px solid #a9bfa24d;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.orbit::after { content: ""; position: absolute; inset: 22px; border: 1px dashed #a9bfa257; border-radius: 50%; }
+.orbitInner { width: 225px; height: 465px; border-color: #a9bfa23d; }
+.model { position: relative; width: 100%; height: 550px; min-width: 0; }
+.marker {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--feature);
+  border-radius: 50%;
+  background: #f4f8ef;
+  box-shadow: 0 0 0 6px #ffffff80;
+}
+.marker i { position: absolute; inset: 4px; background: var(--feature); border-radius: 50%; }
+.pointer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; color: var(--feature); opacity: .9; stroke-linecap: round; stroke-linejoin: round; }
+.card {
+  position: relative;
+  min-width: 0;
+  padding: 32px;
+  background: #ffffffed;
+  border: 1px solid #d8e3d5;
+  border-radius: 20px;
+  box-shadow: 0 16px 48px -30px #24492b30;
+  overflow: hidden;
+}
+.card::before { content: ""; position: absolute; left: 0; top: 32px; width: 3px; height: 32px; background: var(--feature); }
+.card h4 { font-size: clamp(28px, 2.8vw, 38px); font-weight: 600; line-height: 1.18; letter-spacing: -.03em; color: #173c29; }
+.card p { margin-top: 18px; font-size: 18px; line-height: 1.75; color: #344c40; min-height: 126px; }
+.infographic {
+  height: 190px;
+  margin-top: 24px;
+  padding: 12px 0 0;
+  color: var(--feature);
+  border-top: 1px solid #e3ebe0;
+}
+.illustration { display: block; width: 100%; height: 100%; overflow: visible; }
+.guide { stroke: color-mix(in srgb, var(--brand) 20%, #c9d7c7); }
+.connector { stroke: color-mix(in srgb, var(--brand) 48%, #d7e6d1); }
+.softFill { fill: color-mix(in srgb, var(--brand) 5%, white); stroke: none; }
+.areaFill { fill: color-mix(in srgb, var(--brand) 7%, transparent); stroke: none; }
+.solidFill { fill: var(--brand); stroke: none; }
+.halo { fill: color-mix(in srgb, var(--brand) 12%, transparent); stroke: none; }
+.node { fill: white; stroke: var(--brand); }
+.tile { fill: #fcfefb; stroke: color-mix(in srgb, var(--brand) 22%, #d9e4d5); }
+.number, .secondaryNumber, .smallText { text-anchor: middle; stroke: none; font-family: inherit; font-variant-numeric: tabular-nums; }
+.number { fill: var(--accentink); font-size: 39px; font-weight: 500; letter-spacing: -.04em; }
+.secondaryNumber { fill: #526b59; font-size: 34px; font-weight: 500; letter-spacing: -.04em; }
+.smallText { fill: #344c40; font-size: 14px; font-weight: 500; }
+.controls { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; }
+.navigation { display: flex; align-items: center; }
+.navigation button { display: grid; place-items: center; width: 36px; height: 44px; cursor: pointer; border-radius: 8px; }
+.navigation button span { width: 7px; height: 7px; background: #8b9e85; border-radius: 10px; transition: width .25s, background .25s; }
+.navigation .selected span { width: 23px; background: var(--feature); }
+.pause { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #d8e3d5; border-radius: 50%; color: var(--accentink); cursor: pointer; transition: background .2s, border-color .2s; }
+.pause:hover { background: color-mix(in srgb, var(--brand) 6%, white); border-color: var(--brand); }
+.pause svg { width: 20px; height: 20px; }
+.progress { position: absolute; bottom: 0; left: 0; width: 100%; height: 3px; background: var(--brand); transform: scaleX(0); transform-origin: left; }
+.explore { display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; font-size: 17px; font-weight: 600; color: var(--accentink); }
+.showcase button:focus-visible, .explore:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+@media (min-width: 901px) and (max-width: 1100px) {
+  .stage { gap: 3%; padding-right: 3%; }
+  .card { padding: 26px; }
+  .card h4 { font-size: 30px; }
+}
+@media (max-width: 900px) {
+  .stage { grid-template-columns: 1fr; gap: 22px; padding: 0 24px 24px; }
+  .model { height: 420px; }
+  .modelBackdrop { inset: 0 0 auto; height: 420px; }
+  .orbit { width: 290px; height: 290px; }
+  .orbitInner { width: 195px; height: 360px; }
+  .card { width: 100%; padding: 28px; }
+  .card p { min-height: 0; }
+  .infographic { max-width: 420px; }
+}
+@media (max-width: 600px) {
+  .showcase { padding-top: 24px; }
+  .heading { margin-bottom: 22px; }
+  .stage { padding: 0 16px 16px; border-radius: 18px; }
+  .model { height: 360px; }
+  .modelBackdrop { height: 360px; }
+  .orbit { width: 245px; height: 245px; }
+  .orbitInner { width: 165px; height: 315px; }
+  .card { padding: 24px 20px 18px; }
+  .card h4 { font-size: 28px; }
+  .card p { font-size: 17px; line-height: 1.7; }
+  .infographic { height: 155px; }
+  .controls { margin-top: 16px; }
+  .navigation button { width: 26px; }
+  .pause { width: 40px; height: 40px; flex-shrink: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .showcase * { transition: none !important; }
+  .progress { display: none; }
+}
+
+/* the tour does not run under reduced motion, so its pause control is hidden here in CSS:
+   rendering it conditionally on the JS preference would mismatch the server markup */
+@media (prefers-reduced-motion: reduce) {
+  .pause { display: none; }
+}

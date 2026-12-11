@@ -1,0 +1,69 @@
+/* =========================================================
+   MY HEALTH OVERVIEW (.mho-*), the launch bridge (2026-10-07):
+   the membership strip, the one "Now" card and the two visit
+   rows. Scoped under .mh like every other account style.
+   ========================================================= */
+.mh .mho { display: flex; flex-direction: column; gap: 22px; }
+
+/* ---- membership strip: the tier card's surface, one row tall ---- */
+.mh .mho-strip { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; border-radius: var(--r-lg); color: #FEFEFA; }
+.mh .mho-strip > .mho-strip-l, .mh .mho-strip > .mho-strip-r { position: relative; }
+.mh .mho-strip-l { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.mh .mho-coin { flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.25); }
+.mh .mho-coin img { height: 16px; width: auto; }
+.mh .mho-strip-t { font-size: 16px; font-weight: 600; letter-spacing: -.01em; color: #FEFEFA; }
+.mh .mho-strip-s { font-size: 13px; color: rgba(254,254,250,.85); margin-top: 2px; }
+.mh .mho-strip-r { text-align: right; flex-shrink: 0; }
+.mh .mho-strip-k { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: rgba(254,254,250,.8); }
+.mh .mho-strip-v { font-size: 15px; font-weight: 600; margin-top: 2px; color: #FEFEFA; }
+@media (max-width: 520px) { .mh .mho-strip { flex-direction: column; align-items: flex-start; } .mh .mho-strip-r { text-align: left; } }
+
+/* ---- the Now card ---- */
+.mh .mho-now[data-tone="good"] { background: linear-gradient(180deg, #EAF5EB, #FFFFFF); border-color: #CFE3D1; }
+.mh .mho-eyebrow { display: block; font-size: 11.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #15692F; margin-bottom: 8px; }
+.mh .mho-title { font-size: clamp(19px, 2vw, 23px); font-weight: 600; letter-spacing: -.02em; line-height: 1.2; color: var(--ink); text-wrap: balance; }
+.mh .mho-body { font-size: 14.5px; line-height: 1.6; color: var(--ink-2); margin-top: 6px; max-width: 60ch; }
+.mh .mho-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 16px; }
+.mh .mho-link { display: inline-flex; align-items: center; gap: 6px; font-family: inherit; font-size: 14px; font-weight: 500; color: #15692F; background: none; border: 0; padding: 0; cursor: pointer; }
+.mh .mho-link::after { content: ""; width: 6px; height: 6px; border-right: 1.6px solid currentColor; border-top: 1.6px solid currentColor; transform: rotate(45deg); }
+.mh .mho-link:hover { color: var(--brand); }
+.mh .pg-btn.mho-gold { background: linear-gradient(135deg, #71451D, #382C14); border-color: transparent; color: #FEFEFA; }
+.mh .pg-btn.mho-gold:hover { filter: brightness(1.1); color: #FEFEFA; border-color: transparent; }
+
+/* ---- the visits card: one row per visit, divider rows (no nested cards) ---- */
+.mh .mho-vhead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 18px; }
+.mh .mho-vtitle { font-size: 18px; font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
+.mh .mho-vsub { font-size: 13.5px; color: var(--ink-2); }
+.mh .mho-rows { margin-top: 16px; }
+.mh .mho-row { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto auto; gap: 14px; align-items: center; padding: 16px 0; border-top: 1px solid var(--hair); }
+.mh .mho-row:last-child { padding-bottom: 4px; }
+.mh .mho-n { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 600; background: var(--card-2); color: var(--ink-2); }
+.mh .mho-n svg { width: 16px; height: 16px; }
+.mh .mho-row[data-state="available"] .mho-n, .mh .mho-row[data-state="booked"] .mho-n, .mh .mho-row[data-state="progress"] .mho-n { background: #ECF7EE; color: #15692F; }
+.mh .mho-row[data-state="ready"] .mho-n { background: #E4F3E8; color: #2F7443; }
+.mh .mho-vt { font-size: 15px; font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
+.mh .mho-vs { font-size: 13px; color: var(--ink-2); margin-top: 2px; }
+.mh .mho-row[data-state="locked"] .mho-vt, .mh .mho-row[data-state="locked"] .mho-vs { color: var(--muted); }
+.mh .mho-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; padding: 5px 10px; border-radius: var(--r-pill); border: 1px solid var(--hair-strong); color: var(--ink-2); background: var(--card); white-space: nowrap; }
+.mh .mho-pill[data-tone="live"] { color: #15692F; border-color: rgba(53,179,74,.4); background: #ECF7EE; }
+.mh .mho-pill[data-tone="live"]::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--brand-bright); animation: mho-pulse 1.6s ease-out infinite; }
+.mh .mho-pill[data-tone="done"] { color: #2F7443; background: #E4F3E8; border-color: transparent; }
+.mh .mho-pill[data-tone="muted"] { color: var(--muted); background: var(--card-2); border-color: transparent; }
+.mh .mho-pill[data-tone="gold"] { color: #8A6A2E; background: #F3EAD8; border-color: transparent; }
+@keyframes mho-pulse { 0% { box-shadow: 0 0 0 0 rgba(87,196,110,.5); } 100% { box-shadow: 0 0 0 8px rgba(87,196,110,0); } }
+.mh .mho-row .pg-btn { min-height: 38px; padding: 0 16px; font-size: 13.5px; }
+.mh .mho-row .mho-noact { width: 0; }
+@media (max-width: 640px) {
+  .mh .mho-row { grid-template-columns: 34px minmax(0, 1fr); }
+  .mh .mho-row .mho-pill, .mh .mho-row .pg-btn { grid-column: 2; justify-self: start; }
+  .mh .mho-row .mho-noact { display: none; }
+}
+
+/* ---- loading skeletons, the preview note ---- */
+.mh .mho-sk { display: block; height: 14px; border-radius: 8px; background: linear-gradient(90deg, #E9EEEA, #F3F6F3, #E9EEEA); background-size: 200% 100%; animation: mho-sk 1.4s linear infinite; }
+.mh .mho-strip.is-loading { background: #E9EEEA; }
+.mh .mho-strip.is-loading .mho-sk { background: linear-gradient(90deg, #DCE3DE, #EEF2EF, #DCE3DE); background-size: 200% 100%; }
+@keyframes mho-sk { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.mh .mho-preview { font-size: 13px; color: var(--ink-2); padding: 10px 14px; border-radius: 12px; background: var(--card-2); border: 1px dashed var(--hair-strong); }
+.mh .mho-preview a { color: #15692F; font-weight: 500; }
+@media (prefers-reduced-motion: reduce) { .mh .mho-pill[data-tone="live"]::before, .mh .mho-sk { animation: none; } }

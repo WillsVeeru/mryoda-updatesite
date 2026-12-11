@@ -1,0 +1,81 @@
+/* =========================================================
+   LIGHT THEME  (data-theme="light" on <html>)
+   Surfaces/text flip to light; sidebar, hero, detail panel and the
+   3D stage stay dark "command" surfaces (premium, like the original).
+   ========================================================= */
+.mh[data-theme="light"] {
+  --bg: #F4F7F4;          /* soft off-white page */
+  --card: #FFFFFF;        /* White — cards */
+  --card-2: #F3F3F3;      /* Off White — recessed surfaces */
+  --ink: #2D2D2D;         /* Dark Grey — body text */
+  --ink-2: #45504A;
+  --muted: #5B655F;
+  --muted-2: #6E756F;
+  --hair: rgba(13,56,43,.08);
+  --hair-strong: rgba(13,56,43,.14);
+  --yo-accent-text: #B23E22;   /* deeper Yodaara coral for AA text on light */
+  --brand-ink: #15692F;        /* deeper brand green for AA text on light */
+}
+/* page background → warm off-white with faint mesh (painted on the account root) */
+.mh[data-theme="light"] {
+  background:
+    radial-gradient(58% 48% at 100% 0%, rgba(52,199,89,.07), transparent 60%),
+    radial-gradient(48% 42% at 0% 100%, rgba(245,166,35,.05), transparent 60%),
+    var(--bg);
+}
+/* Yodaara space → warm cream palette to match the coral accent. Scoped to the
+   Yodaara board root (.yo[data-entrance]) — NOT the sidebar's .space-opt.yo
+   switcher link — so the My Health (green) pages stay cool. Cards keep pure
+   white so they lift off the cream; recessed surfaces + hairlines warm up. */
+.mh[data-theme="light"] body:has(.yo[data-entrance="children"]) {
+  --bg: #FFFAF5;
+  --card-2: #FBF4EC;       /* warm off-white — inputs / recessed surfaces */
+  --hair: rgba(120,72,45,.09);
+  --hair-strong: rgba(120,72,45,.16);
+  background:
+    radial-gradient(60% 50% at 100% 0%, rgba(234,100,71,.06), transparent 60%),
+    radial-gradient(46% 40% at 0% 100%, rgba(245,166,35,.05), transparent 62%),
+    #FFFAF5;
+}
+/* top bar → light frosted with dark text/icons */
+.mh[data-theme="light"] .topbar { background: rgba(244,247,244,.72); border-bottom-color: var(--hair); }
+.mh[data-theme="light"] .greeting { color: var(--ink); }
+.mh[data-theme="light"] .greeting span { color: var(--muted); }
+.mh[data-theme="light"] .menu-btn,
+.mh[data-theme="light"] .icon-btn { color: var(--ink-2); }
+.mh[data-theme="light"] .menu-btn:hover,
+.mh[data-theme="light"] .icon-btn:hover { background: rgba(0,0,0,.05); }
+.mh[data-theme="light"] .icon-btn .dot { box-shadow: 0 0 0 2px var(--bg), 0 0 8px var(--st-attention); }
+/* pills / tabs that used white-on-dark overlays */
+.mh[data-theme="light"] .all-systems { background: rgba(16,27,20,.04); border-color: var(--hair-strong); color: var(--ink); }
+.mh[data-theme="light"] .sys-tab { background: rgba(16,27,20,.035); border-color: var(--hair); color: var(--muted); }
+.mh[data-theme="light"] .sys-tab:hover { background: color-mix(in srgb, var(--brand) 12%, transparent); color: var(--ink); }
+/* behind-cards green stat needs full saturation on light backgrounds */
+.mh[data-theme="light"] .behind-stat { color: var(--brand); }
+/* track dots on light cards must be dark; detail panel stays dark so keep light there */
+.mh[data-theme="light"] .dot-dim { fill: rgba(16,27,20,.14); }
+.mh[data-theme="light"] .detail-panel .dot-dim { fill: rgba(255,255,255,.16); }
+
+/* 3D viewer → light studio (background, vignette) so it matches the theme */
+.mh[data-theme="light"] .anatomy-stage {
+  background: radial-gradient(95% 80% at 50% 32%, #FCFEFC 0%, #EFF4F0 50%, #DBE5DD 100%);
+  border-color: var(--hair);
+}
+.mh[data-theme="light"] .anatomy-stage::after {
+  background: radial-gradient(120% 92% at 50% 42%, transparent 56%, rgba(20,40,28,.10) 100%);
+}
+/* hotspot tooltip → light glass with dark text */
+.mh[data-theme="light"] .anatomy-dot-label {
+  background: rgba(255,255,255,.92); border-color: var(--hair-strong); color: var(--ink);
+  box-shadow: 0 6px 18px rgba(16,27,20,.18);
+}
+.mh[data-theme="light"] .anatomy-dot-label::after { border-top-color: rgba(255,255,255,.92); }
+/* dots need a crisp dark outline to stay visible on the light stage/model */
+.mh[data-theme="light"] .anatomy-dot-core {
+  box-shadow: 0 0 0 1.5px rgba(16,27,20,.30), 0 1px 5px rgba(16,27,20,.35);
+}
+.mh[data-theme="light"] .anatomy-dot.active .anatomy-dot-core {
+  box-shadow: 0 0 0 2px rgba(16,27,20,.38),
+              0 0 16px color-mix(in srgb, var(--anatomy-accent) 75%, transparent);
+}
+.mh[data-theme="light"] .anatomy-dot::after { border-color: rgba(16,27,20,.35); }  /* active pulse ring visible on light */

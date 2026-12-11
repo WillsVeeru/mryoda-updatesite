@@ -1,0 +1,223 @@
+/* =========================================================
+   TOUCH TAP TARGETS  (kept last so these win over the base
+   width/height rules defined earlier in the file)
+   Enlarge the smallest hit areas to ≈40px on touch devices only,
+   leaving the desktop/precise-pointer look unchanged.
+   ========================================================= */
+@media (pointer: coarse) {
+  .lr-action-cta { padding-block: 10px; margin-top: 0; }   /* "Start now →" links (~19px tall) */
+  .chat-peek-x { width: 32px; height: 32px; }              /* proactive-peek dismiss × */
+  .chat-peek-x svg { width: 15px; height: 15px; }
+  .tk-undo { width: 38px; height: 38px; }                  /* logged-dose undo circle */
+}
+
+/* =========================================================
+   SPACE SWITCHER (sidebar) — My Health ⇄ Yodaara
+   (.yo-* child-hub styles live in components/YodaaraBoard.css)
+   ========================================================= */
+.space-switch { display: flex; gap: 3px; padding: 4px; margin-bottom: 12px; border-radius: var(--r-pill); background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1); }
+.space-opt { flex: 1; text-align: center; font-size: 13px; font-weight: 600; color: rgba(255,255,255,.85); padding: 8px 6px; border-radius: var(--r-pill); transition: color .15s ease, background .15s ease; white-space: nowrap; }
+.space-opt:hover { color: rgba(255,255,255,.9); }
+.space-opt.on { color: #fff; background: linear-gradient(180deg, var(--brand-bright), var(--brand)); box-shadow: 0 4px 12px -6px color-mix(in srgb, var(--brand) 60%, transparent); }
+.space-opt.yo.on { background: url('/images/buttongradient.png') center / cover, var(--yo-grad); box-shadow: 0 4px 12px -6px rgba(91,81,216,.55); }
+.space-opt:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+/* per-space glyph — hidden while expanded (text pills), revealed in the rail */
+.space-opt { display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 13px; color: rgba(255,255,255,.85); }
+.space-ic { display: none; }
+.space-ic svg { display: block; width: 20px; height: 20px; }
+
+/* collapsed rail → the two pills merge into a clean vertical icon toggle */
+.app.rail .space-switch { flex-direction: column; gap: 4px; padding: 4px; border-radius: var(--r-lg); margin-bottom: 10px; }
+.app.rail .space-opt { flex: none; width: 38px; height: 38px; padding: 0; margin: 0 auto; border-radius: 50%; }
+.app.rail .space-lbl { display: none; }
+.app.rail .space-ic { display: grid; place-items: center; }
+
+/* =========================================================
+   YODAARA friendly shell — mascot, wordmark, giraffe, page decor.
+   ART SLOTS (drop files in /public/images/yodaara/, then they appear):
+     mascot.png   → sidebar logo      giraffe.png → sidebar bottom
+     decor-top.png → page top-right    kids/<id>.png → child avatars
+   ========================================================= */
+.yo-brand { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; }
+.yo-mascot { width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; background: color-mix(in srgb, var(--brand) 12%, transparent) url('/images/yodaara/mascot.png') center / cover no-repeat; }
+.yo-wordmark { font-size: 18px; font-weight: 600; letter-spacing: -.02em; color: var(--ink); }
+.yo-giraffe, .yo-decor { display: none; }
+
+/* light Yodaara only: flex column rail (pins giraffe to the bottom) + decorations */
+.mh[data-theme="light"] body:has(.yo[data-entrance="children"]) .sidebar { display: flex; flex-direction: column; overflow-x: hidden; }
+/* giraffe scene at the rail bottom — edge-to-edge (bleeds past the sidebar padding), top faded into the white */
+.mh[data-theme="light"] body:has(.yo[data-entrance="children"]) .yo-giraffe {
+  display: block; flex-shrink: 0; margin: auto -16px -22px; height: 168px;
+  background: url('/images/giraffe.png') bottom left / cover no-repeat;
+  -webkit-mask-image: linear-gradient(to top, #000 56%, transparent 100%);
+          mask-image: linear-gradient(to top, #000 56%, transparent 100%);
+}
+/* collapsed rail → still show the giraffe, zoomed onto the animal */
+.mh[data-theme="light"] body:has(.yo[data-entrance="children"]) .app.rail .yo-giraffe {
+  margin-left: -14px; margin-right: -14px; height: 120px;
+  background-position: bottom left 30%;
+}
+/* hills/sun scene — edge-to-edge top-right of the main column (no content padding/centering),
+   faded toward the title (left) and down into the page */
+.mh[data-theme="light"] body:has(.yo[data-entrance="children"]) .main { position: relative; }
+.mh[data-theme="light"] body:has(.yo[data-entrance="children"]) .yo-decor {
+  display: block; position: absolute; top: 0; right: 0; width: min(720px, 52%); height: 430px; z-index: 0; pointer-events: none;
+  background: url('/images/decor-top.png') top right / cover no-repeat;
+  -webkit-mask-image: radial-gradient(140% 122% at 100% 0%, #000 42%, transparent 82%);
+          mask-image: radial-gradient(140% 122% at 100% 0%, #000 42%, transparent 82%);
+}
+.mh[data-theme="light"] body:has(.yo[data-entrance="children"]) .topbar { position: sticky; z-index: 20; }
+.mh[data-theme="light"] body:has(.yo[data-entrance="children"]) .content { position: relative; z-index: 1; }
+
+/* collapsed rail → mascot only */
+.app.rail .yo-wordmark { display: none; }
+.mh[data-theme="light"] body:has(.yo[data-entrance="children"]) .app.rail .yo-brand { display: flex; justify-content: center; }
+
+/* =========================================================
+   NOTIFICATIONS dropdown (topbar bell → panel; built in script.js).
+   Theme-aware via tokens — works on My Health and Yodaara.
+   ========================================================= */
+.notif-pop { position: fixed; z-index: 1000; width: min(360px, calc(100vw - 24px)); max-height: 72vh; overflow-y: auto;
+  background: var(--card); border: 1px solid var(--hair-strong); border-radius: var(--r-lg); box-shadow: var(--elev-3); padding: 6px; animation: notif-pop .14s ease; }
+@keyframes notif-pop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .notif-pop { animation: none; } }
+.notif-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px 8px; }
+.notif-title { display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
+.notif-count { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: var(--r-pill); font-size: 12px; font-weight: 600; color: #fff; background: var(--st-attention); }
+.notif-readall { font-family: inherit; font-size: 13px; font-weight: 600; color: var(--brand-ink); background: transparent; border: none; cursor: pointer; padding: 2px; }
+.notif-readall:hover { text-decoration: underline; }
+.notif-list { display: flex; flex-direction: column; }
+.notif-item { display: flex; align-items: flex-start; gap: 11px; width: 100%; padding: 11px 12px; border-radius: var(--r-md); background: transparent; border: none; cursor: pointer; text-align: left; text-decoration: none; color: inherit; font-family: inherit; transition: background .12s ease; }
+.notif-item:hover { background: color-mix(in srgb, var(--brand) 12%, transparent); }
+.notif-item.is-unread { background: color-mix(in srgb, var(--brand) 6%, transparent); }
+.notif-ic { flex-shrink: 0; width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; color: var(--tone); background: color-mix(in srgb, var(--tone) 15%, transparent); }
+.notif-ic svg { width: 19px; height: 19px; }
+.notif-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.notif-it-title { font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.4; }
+.notif-it-time { font-size: 13px; font-weight: 500; color: var(--ink-2); }
+.notif-unread { flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--st-attention); margin-top: 6px; }
+.notif-empty { padding: 26px 12px; text-align: center; font-size: 14px; font-weight: 500; color: var(--ink-2); }
+.notif-foot { display: block; text-align: center; padding: 11px; margin-top: 4px; border-top: 1px solid var(--hair); font-size: 13px; font-weight: 600; color: var(--brand-ink); }
+.notif-foot:hover { background: color-mix(in srgb, var(--brand) 12%, transparent); }
+
+/* =========================================================
+   PROFILE PANEL (topbar avatar → right-edge slide-over; built in script.js).
+   Mirrors the Settings data in a condensed, sidebar-fit layout. Theme-aware.
+   ========================================================= */
+.topbar [aria-label="Profile"] { cursor: pointer; }
+.pp-root { position: fixed; inset: 0; z-index: 1100; }
+.pp-scrim { position: absolute; inset: 0; background: rgba(15, 20, 17, .46); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); opacity: 0; transition: opacity .28s ease; }
+.pp-root.is-open .pp-scrim { opacity: 1; }
+.pp-drawer { position: absolute; top: 0; right: 0; height: 100%; width: min(420px, 100vw); display: flex; flex-direction: column;
+  background: var(--card); border-left: 1px solid var(--hair-strong); box-shadow: var(--elev-3);
+  transform: translateX(100%); transition: transform .32s cubic-bezier(.22,.9,.3,1); overflow: hidden; }
+.pp-root.is-open .pp-drawer { transform: none; }
+@media (prefers-reduced-motion: reduce) { .pp-scrim, .pp-drawer { transition: none; } }
+
+/* ---- identity "Obsidian Masthead" card — one inset, rounded, fixed deep
+   green-tinted surface that reads premium on both light & dark drawers ---- */
+.pp-card { position: relative; flex-shrink: 0; margin: 16px 16px 8px; padding: 18px 18px 16px; border-radius: var(--r-lg);
+  overflow: hidden; isolation: isolate;
+  background: linear-gradient(158deg, #1b2620 0%, #141d18 60%, #10211a 100%);
+  border: 1px solid rgba(255,255,255,.08);
+  box-shadow: 0 1px 2px rgba(0,0,0,.28), 0 16px 40px -20px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.07); }
+/* lone flourish — faint brand radial glow, top-right, clipped behind content */
+.pp-card-glow { position: absolute; z-index: -1; top: -55%; right: -25%; width: 75%; height: 150%; pointer-events: none;
+  opacity: .5; background: radial-gradient(closest-side, color-mix(in srgb, var(--brand) 28%, transparent), transparent 72%); }
+
+/* identity row — reserve top-right space so the close never collides */
+.pp-id { display: flex; align-items: center; gap: 14px; padding-right: 34px; }
+.pp-ava { flex-shrink: 0; width: 54px; height: 54px; border-radius: 50%; padding: 2px;
+  background: linear-gradient(150deg, var(--brand-bright), var(--brand)); box-shadow: 0 6px 18px -8px rgba(0,0,0,.8); }
+.pp-ava img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; border: 2px solid #141d18; }
+.pp-id-meta { min-width: 0; }
+.pp-eyebrow { display: block; font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: rgba(244,247,245,.85); }
+.pp-name { display: flex; align-items: center; gap: 6px; margin: 3px 0; font-size: 20px; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; color: #F4F7F5; }
+.pp-verified { display: inline-flex; line-height: 0; }
+.pp-verified .sl-ic { font-size: 17px; color: var(--brand-bright); }
+.pp-mail { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 500; color: rgba(244,247,245,.85); overflow-wrap: anywhere; }
+.pp-mail .sl-ic { font-size: 14px; opacity: .72; }
+
+/* masthead meta line — hairline-separated statuses, no pills (compact, no wrap) */
+.pp-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 15px; padding-top: 13px; border-top: 1px solid rgba(255,255,255,.09); }
+.pp-meta-i { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: rgba(244,247,245,.92); white-space: nowrap; }
+.pp-meta-i .sl-ic { font-size: 14px; color: rgba(244,247,245,.55); }
+.pp-meta-i + .pp-meta-i { padding-left: 10px; border-left: 1px solid rgba(255,255,255,.12); }
+.pp-meta-i.is-active { color: color-mix(in srgb, var(--brand-bright) 70%, #fff); }
+.pp-meta-i.is-premium { color: #F4D89A; }
+.pp-meta-i.is-premium .sl-ic { color: #E8C173; }
+.pp-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--brand-bright);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand-bright) 55%, transparent); animation: pp-pulse 2.4s ease-out infinite; }
+@keyframes pp-pulse {
+  0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand-bright) 55%, transparent); }
+  70%  { box-shadow: 0 0 0 5px color-mix(in srgb, var(--brand-bright) 0%, transparent); }
+  100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand-bright) 0%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) { .pp-dot { animation: none; } }
+
+/* close — re-anchored into the card's top-right, white icon on a translucent disc (legible on both themes) */
+.pp-close { position: absolute; top: 22px; right: 22px; z-index: 3; width: 30px; height: 30px; display: grid; place-items: center;
+  border: 1px solid rgba(255,255,255,.14); border-radius: 50%; background: rgba(255,255,255,.08); color: #F4F7F5; cursor: pointer;
+  transition: background .15s ease, border-color .15s ease; }
+.pp-close:hover { background: rgba(255,255,255,.18); border-color: rgba(255,255,255,.24); }
+.pp-close .sl-ic { font-size: 18px; }
+
+/* scrollable body */
+.pp-body { flex: 1; overflow-y: auto; padding: 18px 20px 6px; display: flex; flex-direction: column; gap: 22px; }
+.pp-sec-hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.pp-sec-t { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.pp-edit { display: inline-flex; align-items: center; gap: 3px; font-size: 13px; font-weight: 600; color: var(--brand-ink); }
+.pp-edit .sl-ic { font-size: 15px; }
+
+.pp-info { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+.pp-info-cell { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.pp-info-l { font-size: 13px; font-weight: 500; color: var(--ink-2); }
+.pp-info-v { font-size: 14.5px; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+
+.pp-emg { display: flex; align-items: center; gap: 12px; padding: 13px 14px; border-radius: var(--r-md); background: var(--card-2); border: 1px solid var(--hair); }
+.pp-emg-ic { flex-shrink: 0; width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center;
+  color: var(--st-attention); background: var(--st-attention-tint); }
+.pp-emg-ic .sl-ic { font-size: 20px; }
+.pp-emg-tx { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pp-emg-name { font-size: 14.5px; font-weight: 600; color: var(--ink); }
+.pp-emg-sub { font-size: 13.5px; font-weight: 500; color: var(--ink-2); overflow-wrap: anywhere; }
+
+.pp-members { list-style: none; display: flex; flex-direction: column; }
+.pp-member { display: flex; align-items: center; gap: 12px; padding: 10px 2px; border-top: 1px solid var(--hair); }
+.pp-member:first-child { border-top: none; }
+.pp-mava { flex-shrink: 0; width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; overflow: hidden;
+  font-size: 12px; font-weight: 600; color: var(--tone, var(--brand)); background: color-mix(in srgb, var(--tone, var(--brand)) 18%, var(--card-2)); }
+.pp-mava img { width: 100%; height: 100%; object-fit: cover; }
+.pp-mtx { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.pp-mname { font-size: 14px; font-weight: 600; color: var(--ink); }
+.pp-mrel { font-size: 13px; font-weight: 500; color: var(--ink-2); }
+
+.pp-consents { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+.pp-consent { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 9px 0; }
+.pp-consent-t { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.pp-switch { flex-shrink: 0; position: relative; width: 42px; height: 25px; border-radius: var(--r-pill); cursor: pointer;
+  background: color-mix(in srgb, var(--ink) 18%, transparent); border: 1px solid var(--hair-strong); transition: background .2s ease, border-color .2s ease; }
+.pp-switch-knob { position: absolute; top: 50%; left: 3px; width: 19px; height: 19px; border-radius: 50%; background: #fff;
+  transform: translateY(-50%); box-shadow: 0 2px 5px rgba(0,0,0,.3); transition: left .2s cubic-bezier(.4,0,.2,1); }
+.pp-switch.is-on { background: linear-gradient(180deg, var(--brand-bright), var(--brand)); border-color: transparent; }
+.pp-switch.is-on .pp-switch-knob { left: 20px; }
+.pp-switch:focus-visible { outline: 2px solid var(--brand-bright); outline-offset: 2px; }
+
+.pp-links { display: flex; flex-direction: column; }
+.pp-link { display: flex; align-items: center; gap: 12px; padding: 12px 2px; border-top: 1px solid var(--hair); }
+.pp-link:first-child { border-top: none; }
+.pp-link-ic { flex-shrink: 0; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+  color: var(--ink-2); background: var(--card-2); }
+.pp-link-ic .sl-ic { font-size: 19px; }
+.pp-link-l { flex: 1; min-width: 0; font-size: 14px; font-weight: 600; color: var(--ink); }
+.pp-link-go { color: var(--muted); display: grid; place-items: center; }
+.pp-link-go .sl-ic { font-size: 20px; }
+.pp-link:hover .pp-link-l { color: var(--brand); }
+
+/* footer actions */
+.pp-foot { flex-shrink: 0; display: flex; flex-direction: column; gap: 8px; padding: 14px 20px; border-top: 1px solid var(--hair); background: var(--card); }
+.pp-manage { width: 100%; }
+.pp-signout { display: inline-flex; align-items: center; justify-content: center; gap: 7px; width: 100%; padding: 10px;
+  font-family: inherit; font-size: 13.5px; font-weight: 600; color: var(--st-attention); background: transparent; border: none; cursor: pointer; border-radius: var(--r-md); transition: background .15s ease; }
+.pp-signout:hover { background: var(--st-attention-tint); }
+.pp-signout .sl-ic { font-size: 18px; }

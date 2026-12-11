@@ -1,0 +1,122 @@
+{
+  "$comment": "Lottie animated icons for the site's card grids, pulled from IconScout by scripts/iconscout-lottie.mjs (npm run lottie). Each set names the source list its cards render from (`array`: a string-array const; `field`: every `field: \"...\"` in the file; or a fixed `list`), the folder its files go to (one <slug>.json per card, slug = the card name) and the index JSON the components read. Per card: `query` (an exact name match wins, else the first result) or a pinned `uuid`; `price` free | premium | all. Search needs ICONSCOUT_CLIENT_ID in .env.local; downloading also needs ICONSCOUT_CLIENT_SECRET (premium items spend API credits). A file dropped into the folder by hand (or via the IconScout MCP) is adopted into the index when its card has a pinned uuid.",
+  "price": "all",
+  "sort": "relevant",
+  "sets": {
+    "what-we-test-cards": {
+      "$comment": "India membership page, 'What we test': one animated icon per catalog category (CATS in shop-data.ts), played while the card is hovered.",
+      "names": {
+        "file": "src/lib/shop-data.ts",
+        "array": "CATS"
+      },
+      "output": "public/lottie/iconscout/what-we-test",
+      "index": "src/lib/generated/what-we-test-lottie.json",
+      "items": {
+        "Foundational health": {
+          "query": "health checkup"
+        },
+        "Hormones & thyroid": {
+          "query": "thyroid"
+        },
+        "Heart & metabolic": {
+          "query": "heartbeat"
+        },
+        "Nutrients & vitamins": {
+          "query": "vitamins"
+        },
+        "Energy & fatigue": {
+          "query": "energy"
+        },
+        "Immunity & inflammation": {
+          "query": "immunity"
+        },
+        "Liver & kidney": {
+          "query": "kidney"
+        },
+        "Women's health": {
+          "query": "women health"
+        },
+        "Men's health": {
+          "query": "men health"
+        },
+        "Allergy & sensitivity": {
+          "query": "allergy"
+        },
+        "Bone & joint": {
+          "query": "bone"
+        },
+        "Sexual health": {
+          "query": "sexual health"
+        },
+        "Radiology & imaging": {
+          "query": "x-ray"
+        }
+      }
+    },
+    "usa-test-package-cards": {
+      "$comment": "USA membership page, 'What we test': one animated icon per package in usa-test-packages.ts.",
+      "names": {
+        "file": "src/lib/usa-test-packages.ts",
+        "field": "name"
+      },
+      "output": "public/lottie/iconscout/usa-test-packages",
+      "index": "src/lib/generated/usa-test-package-lottie.json",
+      "items": {
+        "Basic Health Screen": {
+          "query": "health checkup"
+        },
+        "Heart & Cholesterol": {
+          "query": "cholesterol"
+        },
+        "Blood Sugar & Diabetes": {
+          "query": "blood sugar"
+        },
+        "Iron Overload": {
+          "query": "blood test tube"
+        },
+        "Liver Health": {
+          "query": "liver"
+        },
+        "Kidney Health": {
+          "query": "kidney"
+        },
+        "Thyroid": {
+          "query": "thyroid"
+        },
+        "Anemia & Blood": {
+          "query": "blood drop"
+        },
+        "Nutrition & B-Vitamins": {
+          "query": "vitamins"
+        },
+        "Bone & Vitamin D": {
+          "query": "bone"
+        },
+        "Hormones & Adrenal": {
+          "query": "hormones"
+        },
+        "Hereditary Cancer Risk": {
+          "query": "cancer ribbon"
+        },
+        "Heart Rhythm & Muscle": {
+          "query": "ecg"
+        },
+        "Brain & Memory": {
+          "query": "brain"
+        },
+        "Blood Clotting": {
+          "query": "blood clot"
+        },
+        "Eye Health": {
+          "query": "eye"
+        },
+        "Gut & Immune / IBD": {
+          "query": "intestine"
+        },
+        "Reproductive Carrier Screening": {
+          "query": "dna"
+        }
+      }
+    }
+  }
+}

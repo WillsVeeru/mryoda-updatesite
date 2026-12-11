@@ -1,0 +1,2209 @@
+{
+  "source": "/Users/shali/Downloads/Final_Panel_Test_Content_by_Category.docx",
+  "sourceSha256": "3bff0348222f944b20b73323f408a799b37880221921929c96ea94822045f0ef",
+  "sourceStatus": "Draft for review; source requests lab director and compliance review before publication; Praveen revisions pending per WhatsApp6Nov10:46AM. Not approved clinical copy.",
+  "totalBiomarkers": 164,
+  "totalCategories": 17,
+  "membershipFrequency": "2X - twice per year, per meeting and CharanWhatsApp",
+  "categories": [
+    {
+      "name": "Heart & cholesterol",
+      "sourceCount": 21,
+      "tests": [
+        {
+          "sourceNumber": 1,
+          "name": "Apolipoprotein A1 (ApoA1)",
+          "measurementType": "Measured",
+          "whatItMeasures": "ApoA1 is the main protein in HDL, the lipoprotein often called good cholesterol. It helps carry cholesterol away from the arteries. This test measures how much ApoA1 is in your blood, which reflects HDL particle content.",
+          "whyYouMightNeedIt": "Doctors may order ApoA1 as an additional test to better understand heart and blood vessel risk, especially when standard cholesterol results are unclear. It is often used alongside ApoB for a more complete picture.",
+          "resultMeaningAndLimits": "Lower ApoA1 is associated with higher cardiovascular risk, while higher levels are generally more protective. The result is read with the full lipid panel, family history, and other risk factors. It is not a standalone diagnosis, and a result outside the expected range should be discussed with a doctor.",
+          "possibleConditions": [
+            "Heart disease",
+            "Low HDL cholesterol",
+            "Metabolic syndrome"
+          ]
+        },
+        {
+          "sourceNumber": 2,
+          "name": "Apolipoprotein B (ApoB)",
+          "measurementType": "Measured",
+          "whatItMeasures": "ApoB is a protein found on each atherogenic lipoprotein particle, including LDL. Because each particle carries one ApoB molecule, this test reflects how many of these particles are circulating in the blood. It gives a different view from LDL cholesterol alone.",
+          "whyYouMightNeedIt": "Doctors order ApoB to assess cardiovascular risk, especially when LDL cholesterol and triglycerides seem to give different pictures. It is also used to evaluate people with diabetes, metabolic syndrome, or a family history of heart disease.",
+          "resultMeaningAndLimits": "Higher ApoB is associated with greater cardiovascular risk because it reflects the total number of atherogenic particles. ApoB can be raised even when LDL cholesterol looks normal. A result outside the expected range is discussed with a doctor, who considers other risk factors and treatment options.",
+          "possibleConditions": [
+            "Heart disease",
+            "Stroke",
+            "High cholesterol",
+            "Familial hypercholesterolemia"
+          ]
+        },
+        {
+          "sourceNumber": 3,
+          "name": "HDL / total cholesterol ratio",
+          "measurementType": "Calculated",
+          "whatItMeasures": "This ratio is calculated by dividing HDL cholesterol by total cholesterol. It is a derived value rather than a separate measurement, and it is based on the standard lipid panel. It shows what proportion of total cholesterol is carried by HDL.",
+          "whyYouMightNeedIt": "Some clinicians use this ratio as one of several indicators in cardiovascular risk assessment. It can help give a quick sense of the balance between protective and less protective cholesterol.",
+          "resultMeaningAndLimits": "A higher ratio is generally considered more favorable, while a lower ratio can indicate higher risk. The ratio is most meaningful when reviewed with the individual HDL and total cholesterol values, along with other risk factors. It is not a diagnosis on its own.",
+          "possibleConditions": [
+            "Heart disease",
+            "Stroke",
+            "High cholesterol"
+          ]
+        },
+        {
+          "sourceNumber": 4,
+          "name": "HDL cholesterol",
+          "measurementType": "Measured",
+          "whatItMeasures": "HDL cholesterol is a type of cholesterol that helps carry excess cholesterol from the arteries back to the liver for removal. This test measures how much HDL cholesterol is in your blood. It is a standard part of a lipid panel.",
+          "whyYouMightNeedIt": "Doctors order HDL cholesterol as part of a lipid panel to assess heart and blood vessel health. It helps guide decisions about lifestyle changes and other risk-reduction steps, especially alongside LDL and triglyceride results.",
+          "resultMeaningAndLimits": "Low HDL cholesterol is associated with higher cardiovascular risk, while very high levels are not always protective. HDL is influenced by genetics, exercise, smoking, body weight, and some medications. A result outside the expected range should be discussed with a doctor alongside the rest of the lipid profile.",
+          "possibleConditions": [
+            "Heart disease",
+            "Metabolic syndrome",
+            "Type 2 diabetes"
+          ]
+        },
+        {
+          "sourceNumber": 5,
+          "name": "LDL cholesterol",
+          "measurementType": "Calculated",
+          "whatItMeasures": "LDL cholesterol is a type of cholesterol that carries cholesterol into the arteries and tissues. It is often called bad cholesterol because high levels contribute to plaque buildup. This test measures LDL cholesterol either directly or by calculation, depending on the laboratory.",
+          "whyYouMightNeedIt": "LDL cholesterol is a core part of a lipid panel and is used to estimate cardiovascular risk. Doctors use it to guide decisions about diet, exercise, and medication, and to track progress over time.",
+          "resultMeaningAndLimits": "Higher LDL cholesterol is linked to a greater risk of heart attack and stroke, especially with other risk factors. Results can differ depending on the method used and whether you were fasting. A result outside the expected range should be discussed with a doctor, who will review your overall risk.",
+          "possibleConditions": [
+            "Heart disease",
+            "Stroke",
+            "Familial hypercholesterolemia"
+          ]
+        },
+        {
+          "sourceNumber": 6,
+          "name": "LDL Cholesterol / Total Cholesterol (Mass Ratio)",
+          "measurementType": "Calculated",
+          "whatItMeasures": "This ratio is calculated by dividing LDL cholesterol by total cholesterol, both measured in mass units. It is a derived value rather than a direct measurement. It shows what share of total cholesterol is carried by LDL.",
+          "whyYouMightNeedIt": "Some clinicians use this ratio as a supplementary measure within a lipid assessment. It can help show whether LDL makes up a large part of total cholesterol.",
+          "resultMeaningAndLimits": "Because it is calculated from two other results, this ratio has limited value on its own. It is most useful when read alongside the individual LDL and total cholesterol values and other risk factors. It is not a diagnosis.",
+          "possibleConditions": [
+            "Heart disease",
+            "Stroke",
+            "High cholesterol"
+          ]
+        },
+        {
+          "sourceNumber": 7,
+          "name": "Lipoprotein(a)",
+          "measurementType": "Measured",
+          "whatItMeasures": "Lipoprotein(a), often written Lp(a), is a cholesterol-carrying particle whose level is determined largely by genetics. It is similar to LDL but has an additional protein attached. This test measures how much Lp(a) is in your blood.",
+          "whyYouMightNeedIt": "Doctors may order this test when there is a family history of early heart disease or stroke, or when cardiovascular risk remains unclear despite standard tests. Because levels are inherited, one measurement is often enough for lifetime risk assessment.",
+          "resultMeaningAndLimits": "High Lp(a) is an independent risk factor for heart disease and stroke, and it is largely unaffected by diet and exercise. Levels remain fairly stable over time. A high result is a signal to discuss with a doctor, who will consider overall cardiovascular risk and management options.",
+          "possibleConditions": [
+            "Heart attack",
+            "Stroke",
+            "Aortic valve stenosis",
+            "Inherited heart risk"
+          ]
+        },
+        {
+          "sourceNumber": 8,
+          "name": "Non-HDL cholesterol",
+          "measurementType": "Calculated",
+          "whatItMeasures": "Non-HDL cholesterol is calculated by subtracting HDL cholesterol from total cholesterol. It reflects all the cholesterol carried by atherogenic particles, including LDL, rather than LDL alone. It is calculated from the standard lipid panel.",
+          "whyYouMightNeedIt": "Doctors use non-HDL cholesterol as an additional measure of cardiovascular risk, especially when triglycerides are elevated. It can give a more complete picture than LDL cholesterol in some people.",
+          "resultMeaningAndLimits": "This is a calculated value, and higher levels are associated with greater cardiovascular risk. It is best interpreted with the full lipid panel and other risk factors. A result outside the expected range is a signal to discuss with a doctor.",
+          "possibleConditions": [
+            "Heart disease",
+            "Stroke",
+            "High cholesterol"
+          ]
+        },
+        {
+          "sourceNumber": 9,
+          "name": "Total cholesterol",
+          "measurementType": "Measured",
+          "whatItMeasures": "Total cholesterol measures all the cholesterol in your blood, including LDL, HDL, and other lipoprotein particles. It is part of the standard lipid panel. The result reflects the combined cholesterol from diet and the liver.",
+          "whyYouMightNeedIt": "Doctors order total cholesterol as part of a lipid panel to screen for cardiovascular risk. It is often checked during routine health assessments and when managing cholesterol-lowering treatment.",
+          "resultMeaningAndLimits": "Total cholesterol is most useful when read alongside its components, including HDL, LDL, and triglycerides, rather than on its own. Diet, fasting status, genetics, and medications can all influence the value. A result outside the expected range should be discussed with a doctor.",
+          "possibleConditions": [
+            "Heart disease",
+            "Stroke",
+            "Hypothyroidism"
+          ]
+        },
+        {
+          "sourceNumber": 10,
+          "name": "Total cholesterol / HDL ratio",
+          "measurementType": "Calculated",
+          "whatItMeasures": "This ratio is calculated by dividing total cholesterol by HDL cholesterol. It is a derived value rather than a separate measurement. It gives a sense of how much total cholesterol is balanced by protective HDL.",
+          "whyYouMightNeedIt": "Some clinicians use this ratio as an additional indicator of cardiovascular risk. It is sometimes used as a simple summary of the lipid profile during risk assessment.",
+          "resultMeaningAndLimits": "A lower ratio is generally considered more favorable, while a higher ratio suggests a less favorable balance. The ratio is most meaningful when reviewed with the individual cholesterol values and other risk factors. It is not a diagnosis on its own.",
+          "possibleConditions": [
+            "Heart disease",
+            "Stroke",
+            "High cholesterol"
+          ]
+        },
+        {
+          "sourceNumber": 11,
+          "name": "Triglycerides",
+          "measurementType": "Measured",
+          "whatItMeasures": "Triglycerides are a type of fat carried in the blood and used by the body for energy. They are stored in fat tissue when not needed. This test measures how much triglyceride is circulating in your blood, and it is part of the lipid panel.",
+          "whyYouMightNeedIt": "Doctors order triglyceride tests to assess heart and metabolic risk and to screen for metabolic syndrome. Very high triglycerides can also cause pancreatitis, so they are checked when someone has unexplained abdominal pain.",
+          "resultMeaningAndLimits": "Elevated triglycerides increase cardiovascular and pancreatitis risk, especially when levels are very high. Food intake, alcohol, diabetes control, and some medications can raise them, and fasting status affects the result. A result outside the expected range should be discussed with a doctor.",
+          "possibleConditions": [
+            "Heart disease",
+            "Pancreatitis",
+            "Fatty liver",
+            "Insulin resistance"
+          ]
+        },
+        {
+          "sourceNumber": 12,
+          "name": "Triglycerides / HDL ratio",
+          "measurementType": "Calculated",
+          "whatItMeasures": "This ratio is calculated by dividing triglycerides by HDL cholesterol. It is a derived value rather than a separate measurement. It reflects the balance between circulating fat and protective cholesterol.",
+          "whyYouMightNeedIt": "Some clinicians use this ratio as a marker of insulin resistance and cardiometabolic risk. It is sometimes used as a simple indicator when metabolic health is being assessed.",
+          "resultMeaningAndLimits": "A higher ratio is generally associated with insulin resistance and higher cardiovascular risk. The ratio is most useful when read alongside the individual lipid values, glucose, and other metabolic markers. It is not a diagnosis on its own.",
+          "possibleConditions": [
+            "Insulin resistance",
+            "Heart disease",
+            "Metabolic syndrome"
+          ]
+        },
+        {
+          "sourceNumber": 13,
+          "name": "Homocysteine",
+          "measurementType": "Measured",
+          "whatItMeasures": "Homocysteine is an amino acid produced during normal protein metabolism. Its level is controlled by vitamins B6, B12, and folate, which the body uses to break it down. This test measures homocysteine in your blood.",
+          "whyYouMightNeedIt": "Doctors order homocysteine to look for vitamin B deficiencies and to assess cardiovascular risk. It is sometimes ordered when someone has unexplained blood clots, neurological symptoms, or a family history of early heart disease.",
+          "resultMeaningAndLimits": "Elevated homocysteine can indicate deficiency of B vitamins, reduced kidney clearance, or certain genetic factors. Its role as a direct cause of heart disease is debated, so the result is read as one marker rather than a diagnosis. A result outside the expected range should be discussed with a doctor, who may check B12 and folate.",
+          "possibleConditions": [
+            "Heart disease",
+            "Stroke",
+            "B12 or folate deficiency",
+            "Blood clots"
+          ]
+        },
+        {
+          "sourceNumber": 14,
+          "name": "ApoB / ApoA1 ratio",
+          "measurementType": "Calculated",
+          "whatItMeasures": "This ratio is calculated by dividing ApoB by ApoA1. It is a derived value rather than a separate measurement. It compares the number of atherogenic particles with the level of protective HDL particles.",
+          "whyYouMightNeedIt": "Some clinicians use this ratio as an additional marker of cardiovascular risk. It can help show whether the balance between harmful and protective lipoproteins is unfavorable.",
+          "resultMeaningAndLimits": "A higher ratio generally indicates a less favorable balance and higher cardiovascular risk. The result is read with the individual ApoB and ApoA1 values, the lipid panel, and other risk factors. It is not a diagnosis on its own.",
+          "possibleConditions": [
+            "Heart attack",
+            "Stroke",
+            "Atherosclerosis"
+          ]
+        },
+        {
+          "sourceNumber": 15,
+          "name": "Atherogenic Coefficient",
+          "measurementType": "Calculated",
+          "whatItMeasures": "The atherogenic coefficient is calculated by subtracting HDL cholesterol from total cholesterol and dividing the result by HDL cholesterol. It is a derived value rather than a separate measurement. It estimates how much cholesterol is carried by atherogenic particles relative to protective HDL.",
+          "whyYouMightNeedIt": "Some clinicians use this coefficient as an additional indicator of cardiovascular risk. It can help summarize the lipid profile in a single number.",
+          "resultMeaningAndLimits": "A higher coefficient indicates a less favorable lipid balance and higher cardiovascular risk. The result is read with the full lipid panel and other risk factors. It is not a diagnosis on its own.",
+          "possibleConditions": [
+            "Atherosclerosis",
+            "Heart disease"
+          ]
+        },
+        {
+          "sourceNumber": 16,
+          "name": "Atherogenic Index of Plasma",
+          "measurementType": "Calculated",
+          "whatItMeasures": "The atherogenic index of plasma is calculated from triglycerides and HDL cholesterol. It is a derived value rather than a separate measurement. It reflects the balance between atherogenic and protective lipids in the blood.",
+          "whyYouMightNeedIt": "Some researchers and clinicians use this index as a marker of cardiovascular risk. It can help show whether triglycerides and HDL are together indicating a less favorable lipid profile.",
+          "resultMeaningAndLimits": "A higher index suggests a greater atherogenic lipid burden and higher cardiovascular risk. It is interpreted with the individual lipid values and other risk factors. It is not a diagnosis on its own.",
+          "possibleConditions": [
+            "Atherosclerosis",
+            "Heart disease",
+            "Insulin resistance"
+          ]
+        },
+        {
+          "sourceNumber": 17,
+          "name": "LDL / HDL ratio",
+          "measurementType": "Calculated",
+          "whatItMeasures": "This ratio is calculated by dividing LDL cholesterol by HDL cholesterol. It is a derived value rather than a separate measurement. It compares the harmful and protective cholesterol fractions.",
+          "whyYouMightNeedIt": "Some clinicians use this ratio as an additional indicator of cardiovascular risk. It can help show the balance between cholesterol that deposits in arteries and cholesterol that is removed from them.",
+          "resultMeaningAndLimits": "A higher ratio suggests a less favorable balance and higher cardiovascular risk. The result is read with the individual LDL and HDL values and other risk factors. It is not a diagnosis on its own.",
+          "possibleConditions": [
+            "Heart disease",
+            "Atherosclerosis"
+          ]
+        },
+        {
+          "sourceNumber": 18,
+          "name": "LDL-C / ApoB ratio",
+          "measurementType": "Calculated",
+          "whatItMeasures": "This ratio is calculated by dividing LDL cholesterol by ApoB. It is a derived value rather than a separate measurement. It compares how much cholesterol is carried in LDL particles with how many atherogenic particles are present.",
+          "whyYouMightNeedIt": "Some clinicians use this ratio to understand whether particle number or cholesterol content is contributing more to a person’s cardiovascular risk. It can be considered when LDL and ApoB results seem to disagree.",
+          "resultMeaningAndLimits": "A lower ratio suggests that particles are smaller or carry less cholesterol each, while a higher ratio suggests larger particles with more cholesterol. The result is interpreted with the full lipid panel and risk factors. It is not a diagnosis on its own.",
+          "possibleConditions": [
+            "Small dense LDL",
+            "Heart disease",
+            "Insulin resistance"
+          ]
+        },
+        {
+          "sourceNumber": 19,
+          "name": "Non-HDL Cholesterol-to-Apolipoprotein B Ratio (Non-HDL-C/ApoB)",
+          "measurementType": "Calculated",
+          "whatItMeasures": "This ratio is calculated by dividing non-HDL cholesterol by ApoB. It is a derived value rather than a separate measurement. It relates the cholesterol carried by all atherogenic particles to the number of those particles.",
+          "whyYouMightNeedIt": "Some clinicians use this ratio as an additional marker of cardiovascular risk, especially when triglycerides are elevated. It can help show how much cholesterol each atherogenic particle is carrying.",
+          "resultMeaningAndLimits": "A higher ratio suggests that particles carry more cholesterol than usual, which is generally associated with higher cardiovascular risk. The result is read with the individual non-HDL and ApoB values and other risk factors. It is not a diagnosis.",
+          "possibleConditions": [
+            "Heart disease",
+            "Insulin resistance"
+          ]
+        },
+        {
+          "sourceNumber": 20,
+          "name": "Non-HDL / total cholesterol ratio",
+          "measurementType": "Calculated",
+          "whatItMeasures": "This ratio is calculated by dividing non-HDL cholesterol by total cholesterol. It is a derived value rather than a separate measurement. It shows what share of total cholesterol is carried by atherogenic particles.",
+          "whyYouMightNeedIt": "Some clinicians use this ratio as a supplementary measure within lipid assessment. It helps show how much of the total cholesterol burden is linked to harmful particles.",
+          "resultMeaningAndLimits": "A higher ratio means a larger share of cholesterol is in atherogenic particles, which is associated with higher cardiovascular risk. The result is reviewed with the individual lipid values and clinical context. It is not a diagnosis on its own.",
+          "possibleConditions": [
+            "Heart disease",
+            "Stroke",
+            "High cholesterol"
+          ]
+        },
+        {
+          "sourceNumber": 21,
+          "name": "Triglyceride-to-Apolipoprotein B Ratio (TG/ApoB)",
+          "measurementType": "Calculated",
+          "whatItMeasures": "This ratio is calculated by dividing triglycerides by ApoB. It is a derived value rather than a separate measurement. It relates the amount of circulating fat to the number of atherogenic particles.",
+          "whyYouMightNeedIt": "Some clinicians use this ratio as an additional marker of metabolic and cardiovascular risk. It can help show whether high triglycerides are mainly carried in a large number of particles.",
+          "resultMeaningAndLimits": "A higher ratio suggests that triglyceride content is high relative to particle number, which is often seen with insulin resistance and metabolic risk. The result is interpreted with the individual triglyceride and ApoB values and clinical information. It is not a diagnosis.",
+          "possibleConditions": [
+            "Insulin resistance",
+            "Heart disease",
+            "Metabolic syndrome"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Blood sugar & metabolism",
+      "sourceCount": 11,
+      "tests": [
+        {
+          "sourceNumber": 22,
+          "name": "Fasting insulin",
+          "measurementType": "Measured",
+          "whatItMeasures": "Insulin is a hormone made by the pancreas that moves glucose from the blood into cells for energy. This test measures insulin after an overnight fast, when levels reflect the body’s baseline insulin production. It is used to understand how well the body responds to insulin.",
+          "whyYouMightNeedIt": "Doctors may order fasting insulin to evaluate insulin resistance, prediabetes, and polycystic ovary syndrome (PCOS). It is often ordered alongside fasting glucose to help show how hard the pancreas is working to keep blood sugar normal.",
+          "resultMeaningAndLimits": "High fasting insulin can indicate insulin resistance, where the body needs more insulin to control blood sugar. Low values may reflect reduced insulin production. Results vary with recent food, stress, and illness, so they are interpreted with fasting glucose and clinical findings.",
+          "possibleConditions": [
+            "Insulin resistance",
+            "Prediabetes",
+            "Type 2 diabetes",
+            "PCOS"
+          ]
+        },
+        {
+          "sourceNumber": 23,
+          "name": "Glucose",
+          "measurementType": "Measured",
+          "whatItMeasures": "Glucose is the main sugar in the blood and the body’s primary source of energy. This test measures the glucose level in your blood at the time of the sample. The result is strongly affected by when you last ate.",
+          "whyYouMightNeedIt": "Doctors use glucose tests to screen for diabetes and prediabetes, and to monitor blood sugar control in people already diagnosed. They are also used to investigate symptoms such as excessive thirst, frequent urination, weight loss, or episodes of low blood sugar.",
+          "resultMeaningAndLimits": "A fasting glucose result in the diabetes or prediabetes range needs confirmation with a second test, such as HbA1c or a repeat fasting sample. Non-fasting results depend heavily on recent meals. A result outside the expected range should be discussed with a doctor, who will decide what further testing is needed.",
+          "possibleConditions": [
+            "Prediabetes",
+            "Type 2 diabetes",
+            "Low blood sugar"
+          ]
+        },
+        {
+          "sourceNumber": 24,
+          "name": "HbA1c",
+          "measurementType": "Measured",
+          "whatItMeasures": "HbA1c measures the percentage of hemoglobin that has glucose attached to it. Because red cells live for about three months, this test reflects average blood sugar over the past two to three months. It does not require fasting.",
+          "whyYouMightNeedIt": "Doctors use HbA1c to screen for and diagnose diabetes and prediabetes, and to monitor how well blood sugar is controlled over time. It is one of the main tests for tracking long-term diabetes management.",
+          "resultMeaningAndLimits": "A higher HbA1c reflects higher average blood sugar over recent months. Anemia, hemoglobin variants, recent blood loss, and some conditions can make the result less accurate. A result outside the expected range should be discussed with a doctor, who will confirm it and plan follow-up.",
+          "possibleConditions": [
+            "Prediabetes",
+            "Type 2 diabetes",
+            "Diabetes control over 3 months"
+          ]
+        },
+        {
+          "sourceNumber": 25,
+          "name": "Uric acid",
+          "measurementType": "Measured",
+          "whatItMeasures": "Uric acid is a waste product formed when the body breaks down purines, which come from certain foods and from normal cell turnover. It is filtered by the kidneys and excreted in urine. This test measures its level in your blood.",
+          "whyYouMightNeedIt": "Doctors order uric acid tests to evaluate gout, to assess the risk of kidney stones, and to monitor kidney function. They are also used when someone is taking medications that affect uric acid, such as diuretics or uric-acid-lowering drugs.",
+          "resultMeaningAndLimits": "High uric acid increases the risk of gout and kidney stones, but many people with high levels never develop problems. Diet, alcohol, dehydration, and some medications can raise the level. A result outside the expected range should be discussed with a doctor, who will consider symptoms and kidney function.",
+          "possibleConditions": [
+            "Gout",
+            "Kidney stones",
+            "Kidney disease",
+            "Metabolic syndrome"
+          ]
+        },
+        {
+          "sourceNumber": 26,
+          "name": "Estimated average glucose (eAG)",
+          "measurementType": "Calculated",
+          "whatItMeasures": "Estimated average glucose converts the HbA1c result into an estimated average blood glucose level. It is a calculated value rather than a separate measurement. It is designed to help people relate the HbA1c percentage to everyday blood sugar readings.",
+          "whyYouMightNeedIt": "Doctors and patients use this value to make HbA1c easier to understand. It can help show what a particular HbA1c result means in terms of typical daily glucose levels.",
+          "resultMeaningAndLimits": "Because it is derived from HbA1c, this estimate reflects average glucose over the past two to three months. It may not match individual finger-stick readings, which fluctuate through the day. It is reviewed with a doctor alongside HbA1c and any glucose monitoring.",
+          "possibleConditions": [
+            "Prediabetes",
+            "Type 2 diabetes"
+          ]
+        },
+        {
+          "sourceNumber": 27,
+          "name": "Uric Acid-to-HDL Cholesterol Ratio (UHR)",
+          "measurementType": "Calculated",
+          "whatItMeasures": "This ratio is calculated by dividing uric acid by HDL cholesterol. It is a derived value rather than a separate measurement. It is used in some research and clinical settings as one indicator of metabolic health.",
+          "whyYouMightNeedIt": "Some clinicians and researchers use this ratio as one marker of metabolic and cardiovascular risk. It combines information about uric acid, which relates to metabolic health, and HDL cholesterol, which relates to heart health.",
+          "resultMeaningAndLimits": "The ratio has limited meaning on its own. It is best read with the individual uric acid and HDL values, other lipid results, and clinical risk factors. It is not a diagnosis.",
+          "possibleConditions": [
+            "Metabolic syndrome",
+            "Insulin resistance",
+            "Fatty liver"
+          ]
+        },
+        {
+          "sourceNumber": 28,
+          "name": "C-peptide",
+          "measurementType": "Measured",
+          "whatItMeasures": "C-peptide is a small fragment released into the blood in equal amounts with insulin when the pancreas makes insulin. Because it is not affected by injected insulin, it reflects the body’s own insulin production. This test measures C-peptide in your blood.",
+          "whyYouMightNeedIt": "Doctors order C-peptide to evaluate how well the pancreas is producing insulin, to help tell apart different types of diabetes, and to assess the pancreas in people with low blood sugar episodes. It is especially useful when someone is taking insulin.",
+          "resultMeaningAndLimits": "Low C-peptide suggests that the pancreas is producing little insulin, which is typical of type 1 diabetes or long-standing type 2 diabetes. High C-peptide suggests increased insulin production, which can occur with insulin resistance. Kidney function affects how C-peptide is cleared, so results are interpreted with glucose and clinical context.",
+          "possibleConditions": [
+            "Type 1 diabetes",
+            "Type 2 diabetes",
+            "Insulin resistance",
+            "Low blood sugar"
+          ]
+        },
+        {
+          "sourceNumber": 29,
+          "name": "TyG Index",
+          "measurementType": "Calculated",
+          "whatItMeasures": "The triglyceride-glucose index is calculated from fasting triglycerides and fasting glucose. It is an estimate of insulin resistance that does not require insulin testing. It is a derived value used as a low-cost marker of metabolic health.",
+          "whyYouMightNeedIt": "Some clinicians and researchers use the TyG index as a simple way to identify people who may have insulin resistance. It can be useful when insulin testing is not available or practical.",
+          "resultMeaningAndLimits": "A higher TyG index suggests greater insulin resistance and metabolic risk. It is an estimate rather than a diagnosis, and it is most useful when read with other metabolic markers, weight, blood pressure, and clinical findings. A result that raises concern should be discussed with a doctor.",
+          "possibleConditions": [
+            "Insulin resistance",
+            "Type 2 diabetes",
+            "Fatty liver"
+          ]
+        },
+        {
+          "sourceNumber": 30,
+          "name": "HOMA1-IR",
+          "measurementType": "Calculated",
+          "whatItMeasures": "HOMA1-IR is a calculated estimate of insulin resistance, based on fasting glucose and fasting insulin. It is a derived value rather than a direct measurement. It gives an approximate sense of how well the body responds to insulin.",
+          "whyYouMightNeedIt": "Doctors may use HOMA1-IR to evaluate insulin resistance and metabolic risk. It is often used in people with prediabetes, polycystic ovary syndrome, obesity, or a family history of diabetes.",
+          "resultMeaningAndLimits": "A higher value indicates greater insulin resistance, which is linked to a higher risk of diabetes and cardiovascular disease. It is an estimate that depends on accurate glucose and insulin measurements, and it is interpreted with clinical context. It is not a diagnosis on its own.",
+          "possibleConditions": [
+            "Insulin resistance",
+            "Prediabetes",
+            "PCOS"
+          ]
+        },
+        {
+          "sourceNumber": 31,
+          "name": "METS-IR",
+          "measurementType": "Calculated",
+          "whatItMeasures": "METS-IR is a calculated index of insulin resistance that uses glucose, triglycerides, HDL cholesterol, weight, and height. It is a derived value rather than a separate measurement. It is one of several tools used to estimate metabolic health.",
+          "whyYouMightNeedIt": "Some clinicians and researchers use METS-IR as a marker of metabolic risk when insulin testing is not practical. It combines several routine measurements into one estimate.",
+          "resultMeaningAndLimits": "A higher index suggests greater insulin resistance and metabolic risk. It is an estimate rather than a diagnosis, and it is interpreted with other metabolic markers, blood pressure, and clinical findings. A result that raises concern should be discussed with a doctor.",
+          "possibleConditions": [
+            "Insulin resistance",
+            "Metabolic syndrome",
+            "Type 2 diabetes"
+          ]
+        },
+        {
+          "sourceNumber": 32,
+          "name": "HOMA1-beta (%B)",
+          "measurementType": "Calculated",
+          "whatItMeasures": "HOMA1-beta is a calculated estimate of how well the pancreas produces insulin, based on fasting glucose and fasting insulin. It is a derived value rather than a direct measurement. It reflects the capacity of the beta cells to respond to blood sugar.",
+          "whyYouMightNeedIt": "Doctors may use HOMA1-beta to evaluate how well the pancreas is responding in people with insulin resistance or prediabetes. It helps show whether insulin production is keeping pace with the body’s needs.",
+          "resultMeaningAndLimits": "A lower value suggests reduced beta-cell function, which can contribute to rising blood sugar over time. It is an estimate that depends on accurate glucose and insulin measurements and is interpreted with clinical context. It is not a diagnosis on its own.\n\nPage",
+          "possibleConditions": [
+            "Reduced insulin production",
+            "Type 2 diabetes"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Liver",
+      "sourceCount": 17,
+      "tests": [
+        {
+          "sourceNumber": 33,
+          "name": "Albumin",
+          "measurementType": "Measured",
+          "whatItMeasures": "Albumin is the most common protein in the blood and is made by the liver. It helps keep fluid inside the bloodstream and carries many substances, including hormones and medications. This test measures how much albumin is circulating in your blood.",
+          "whyYouMightNeedIt": "Doctors order albumin to evaluate liver function, nutritional status, kidney protein loss, and inflammation. It is part of many routine metabolic panels and is often checked in people with liver or kidney disease.",
+          "resultMeaningAndLimits": "Low albumin can reflect liver disease, kidney protein loss, poor nutrition, or inflammation, and it can also occur with severe illness. High albumin is usually related to dehydration. A result outside the expected range should be discussed with a doctor, who will interpret it alongside other liver and kidney tests.",
+          "possibleConditions": [
+            "Liver disease",
+            "Kidney disease",
+            "Malnutrition",
+            "Inflammation"
+          ]
+        },
+        {
+          "sourceNumber": 34,
+          "name": "Albumin / globulin ratio",
+          "measurementType": "Calculated",
+          "whatItMeasures": "This ratio is calculated by dividing albumin by globulin, two groups of proteins in the blood. It is a derived value rather than a separate measurement. It gives a sense of the balance between the two main protein types.",
+          "whyYouMightNeedIt": "Doctors use this ratio as part of a total protein evaluation, often to look for patterns that suggest liver, kidney, or immune conditions. It can be useful when total protein is abnormal and the cause is not clear.",
+          "resultMeaningAndLimits": "A low ratio can reflect chronic inflammation, liver disease, or some immune conditions that raise globulin. The ratio is interpreted with the individual albumin and globulin values and the clinical context. It is not a diagnosis on its own.",
+          "possibleConditions": [
+            "Liver disease",
+            "Kidney disease",
+            "Autoimmune conditions"
+          ]
+        },
+        {
+          "sourceNumber": 35,
+          "name": "ALP",
+          "measurementType": "Measured",
+          "whatItMeasures": "Alkaline phosphatase, or ALP, is an enzyme found mainly in the liver, bile ducts, and bone. It is released into the blood when these tissues are under stress or growing. This test measures ALP to help identify where a problem may be.",
+          "whyYouMightNeedIt": "Doctors order ALP to evaluate liver and bile duct health, and to investigate bone disorders such as Paget’s disease or vitamin D deficiency. It is often checked when there is jaundice, itching, or abnormal liver enzymes.",
+          "resultMeaningAndLimits": "Raised ALP can indicate bile duct obstruction or liver disease, or bone activity, and GGT is often used to tell which. Pregnancy and rapid bone growth in children and adolescents also raise ALP normally. A result outside the expected range should be discussed with a doctor, who will consider age and other tests.",
+          "possibleConditions": [
+            "Liver or bile duct disease",
+            "Bone disorders",
+            "Vitamin D deficiency"
+          ]
+        },
+        {
+          "sourceNumber": 36,
+          "name": "ALT",
+          "measurementType": "Measured",
+          "whatItMeasures": "Alanine aminotransferase, or ALT, is an enzyme found mainly in the liver. When liver cells are damaged, ALT leaks into the blood, which makes it a sensitive marker of liver injury. This test measures ALT in your blood.",
+          "whyYouMightNeedIt": "Doctors use ALT to screen for and monitor liver disease, including fatty liver, hepatitis, and drug-related liver injury. It is commonly checked during routine blood work or when someone is taking medications that can affect the liver.",
+          "resultMeaningAndLimits": "Elevated ALT indicates liver cell injury, which can be caused by fatty liver, alcohol, viral infection, certain medications, or intense exercise. The degree of elevation does not always reflect the severity of disease. A result outside the expected range should be discussed with a doctor, who may repeat the test or order further liver tests.",
+          "possibleConditions": [
+            "Fatty liver",
+            "Hepatitis",
+            "Medication-related liver injury"
+          ]
+        },
+        {
+          "sourceNumber": 37,
+          "name": "AST",
+          "measurementType": "Measured",
+          "whatItMeasures": "Aspartate aminotransferase, or AST, is an enzyme found in the liver, heart, and skeletal muscle. It is released into the blood when these tissues are injured. This test measures AST in your blood and is usually interpreted together with ALT.",
+          "whyYouMightNeedIt": "Doctors order AST to evaluate liver injury and, together with other tests, to assess muscle or heart damage. It is often checked as part of a liver panel or when someone has unexplained fatigue or muscle pain.",
+          "resultMeaningAndLimits": "Raised AST can result from liver injury, intense exercise, muscle injury, or heart problems, so it is less specific for the liver than ALT. The ratio of AST to ALT helps describe the pattern. A result outside the expected range should be discussed with a doctor, who will consider the other enzymes and symptoms.",
+          "possibleConditions": [
+            "Liver disease",
+            "Muscle injury",
+            "Heart muscle damage"
+          ]
+        },
+        {
+          "sourceNumber": 38,
+          "name": "AST / ALT ratio",
+          "measurementType": "Calculated",
+          "whatItMeasures": "This ratio is calculated by dividing AST by ALT. It is a derived value rather than a separate measurement. It helps describe the pattern of liver enzyme changes.",
+          "whyYouMightNeedIt": "Doctors sometimes use this ratio to understand the pattern of liver injury, especially when both AST and ALT are raised. It can give clues about the likely cause, such as alcohol-related liver disease.",
+          "resultMeaningAndLimits": "A ratio above about 2 is often associated with alcohol-related liver disease, while a ratio below 1 is more typical of many other liver conditions. The ratio is interpreted with the individual enzyme values, medical history, and symptoms. It is not a diagnosis on its own.",
+          "possibleConditions": [
+            "Fatty liver",
+            "Alcohol-related liver disease",
+            "Liver scarring"
+          ]
+        },
+        {
+          "sourceNumber": 39,
+          "name": "Direct bilirubin",
+          "measurementType": "Measured",
+          "whatItMeasures": "Direct bilirubin is bilirubin that the liver has already processed so it can be removed from the body through bile. It is the conjugated form of bilirubin. This test measures its level in your blood, which reflects how well the liver is excreting bilirubin.",
+          "whyYouMightNeedIt": "Doctors order this test to evaluate jaundice, which is yellowing of the skin or eyes, and to investigate liver disease or bile duct problems. It is also used to look into dark urine, pale stools, and itching.",
+          "resultMeaningAndLimits": "Raised direct bilirubin suggests that the liver is not excreting bilirubin normally, which can occur with liver disease, bile flow blockage, or certain medications. Fasting, dehydration, intense exercise, alcohol, and some supplements can also affect the result. A result above the expected level is a signal to discuss with a doctor, not a diagnosis, and it is usually interpreted with other liver tests.",
+          "possibleConditions": [
+            "Bile duct blockage",
+            "Hepatitis",
+            "Gallstones"
+          ]
+        },
+        {
+          "sourceNumber": 40,
+          "name": "GGT",
+          "measurementType": "Measured",
+          "whatItMeasures": "Gamma-glutamyl transferase, or GGT, is an enzyme found in the liver and bile ducts. It rises when the liver or bile ducts are under stress, and it is sensitive to alcohol. This test measures GGT in your blood.",
+          "whyYouMightNeedIt": "Doctors use GGT to evaluate liver and bile duct health, and to determine whether a raised ALP comes from the liver or from bone. It is also used to screen for alcohol-related liver injury.",
+          "resultMeaningAndLimits": "Raised GGT suggests liver or bile duct stress, and it can rise with alcohol use, certain medications, and fatty liver. Because it is so sensitive, GGT can be raised without serious structural liver disease. A result outside the expected range should be discussed with a doctor, who will consider alcohol intake and other liver tests.",
+          "possibleConditions": [
+            "Fatty liver",
+            "Alcohol-related liver disease",
+            "Bile duct disease"
+          ]
+        },
+        {
+          "sourceNumber": 41,
+          "name": "Globulin",
+          "measurementType": "Calculated",
+          "whatItMeasures": "Globulin is a group of proteins in the blood made mainly by the liver and the immune system. It includes antibodies and transport proteins. This value is calculated by subtracting albumin from total protein, so it is not measured directly.",
+          "whyYouMightNeedIt": "Doctors use globulin to evaluate immune function and liver health, especially when total protein is abnormal. It helps show whether a change in total protein comes from albumin or from globulin.",
+          "resultMeaningAndLimits": "Raised globulin can reflect chronic infection, inflammation, liver disease, or certain blood disorders. Low globulin can occur with immune deficiency or liver or kidney disease. Because it is calculated, it is interpreted with total protein and albumin, and abnormal results may need further protein testing.",
+          "possibleConditions": [
+            "Chronic inflammation",
+            "Infection",
+            "Autoimmune conditions",
+            "Liver disease"
+          ]
+        },
+        {
+          "sourceNumber": 42,
+          "name": "Indirect bilirubin",
+          "measurementType": "Calculated",
+          "whatItMeasures": "Indirect bilirubin is bilirubin that has not yet been processed by the liver. It is formed when red blood cells break down. This value is calculated by subtracting direct bilirubin from total bilirubin, so it is not measured directly.",
+          "whyYouMightNeedIt": "Doctors use indirect bilirubin to help work out the cause of jaundice. It helps tell whether the problem is due to faster red blood cell breakdown or to the liver’s reduced ability to process bilirubin.",
+          "resultMeaningAndLimits": "Raised indirect bilirubin with normal direct bilirubin often points to increased red cell breakdown or a benign inherited condition such as Gilbert syndrome. Results are interpreted with total and direct bilirubin and the blood count. A result outside the expected level should be discussed with a doctor.",
+          "possibleConditions": [
+            "Gilbert syndrome",
+            "Hemolytic anemia"
+          ]
+        },
+        {
+          "sourceNumber": 43,
+          "name": "Total bilirubin",
+          "measurementType": "Measured",
+          "whatItMeasures": "Total bilirubin is the sum of direct and indirect bilirubin in the blood. It reflects both the breakdown of red blood cells and the liver’s ability to process bilirubin. This test measures the complete bilirubin level.",
+          "whyYouMightNeedIt": "Doctors order total bilirubin to evaluate jaundice, liver disease, bile duct problems, and blood disorders that cause red cell breakdown. It is also checked in newborns with yellowing skin.",
+          "resultMeaningAndLimits": "Elevated total bilirubin causes jaundice when it becomes visible in the skin and eyes. Fasting, dehydration, alcohol, certain medications, and how the sample was handled can affect the result. A result outside the expected range should be discussed with a doctor, who may repeat the test or order the direct and indirect fractions.",
+          "possibleConditions": [
+            "Jaundice",
+            "Liver disease",
+            "Gilbert syndrome",
+            "Gallstones"
+          ]
+        },
+        {
+          "sourceNumber": 44,
+          "name": "Total protein",
+          "measurementType": "Measured",
+          "whatItMeasures": "Total protein measures all the protein in the blood, mainly albumin and globulin. Protein supports fluid balance, immune function, transport of substances, and tissue repair. This test gives a general view of protein status.",
+          "whyYouMightNeedIt": "Doctors use total protein as part of a metabolic panel to evaluate nutrition, liver health, kidney function, and immune conditions. It is often checked in people with unexplained weight loss, swelling, or fatigue.",
+          "resultMeaningAndLimits": "Low total protein can reflect malnutrition, liver disease, kidney protein loss, or inflammation. High total protein often reflects dehydration or chronic inflammation. A result outside the expected range should be discussed with a doctor, who will look at albumin and globulin as well.",
+          "possibleConditions": [
+            "Liver disease",
+            "Kidney disease",
+            "Malnutrition",
+            "Dehydration"
+          ]
+        },
+        {
+          "sourceNumber": 45,
+          "name": "Bilirubin-to-Albumin Ratio",
+          "measurementType": "Calculated",
+          "whatItMeasures": "This ratio is calculated by dividing bilirubin by albumin. It is a derived value rather than a separate measurement. It is used in some settings to describe the relationship between bilirubin and the liver’s protein production.",
+          "whyYouMightNeedIt": "Some clinicians use this ratio when evaluating liver disease, to help understand the balance between bilirubin levels and the liver’s protein synthesis. It is usually considered alongside other liver tests.",
+          "resultMeaningAndLimits": "A higher ratio can suggest worsening liver function, while a lower ratio is generally more reassuring. The result is interpreted with the individual bilirubin and albumin values and the clinical context. It is not a diagnosis.",
+          "possibleConditions": [
+            "Liver disease",
+            "Jaundice"
+          ]
+        },
+        {
+          "sourceNumber": 46,
+          "name": "GGT-to-HDL Cholesterol Ratio",
+          "measurementType": "Calculated",
+          "whatItMeasures": "This ratio is calculated by dividing GGT by HDL cholesterol. It is a derived value rather than a separate measurement. It combines a liver-related enzyme with a protective cholesterol measure.",
+          "whyYouMightNeedIt": "Some researchers and clinicians use this ratio as a marker linked to both liver health and cardiovascular risk. It is considered when both liver and heart risk are being assessed together.",
+          "resultMeaningAndLimits": "A higher ratio can suggest liver stress combined with lower protective cholesterol, which is associated with cardiovascular risk. The result is read with the individual GGT and HDL values and other risk factors. It is not a diagnosis on its own.",
+          "possibleConditions": [
+            "Fatty liver",
+            "Metabolic syndrome"
+          ]
+        },
+        {
+          "sourceNumber": 47,
+          "name": "Indirect-to-Direct Bilirubin Ratio",
+          "measurementType": "Calculated",
+          "whatItMeasures": "This ratio is calculated by dividing indirect bilirubin by direct bilirubin. It is a derived value rather than a separate measurement. It shows the balance between unprocessed and processed bilirubin.",
+          "whyYouMightNeedIt": "Doctors may use this ratio to help understand the pattern of jaundice. It can help show whether the problem is mainly due to red blood cell breakdown or to impaired liver processing.",
+          "resultMeaningAndLimits": "A high ratio suggests that unprocessed bilirubin is predominant, which is more often linked to red cell breakdown or inherited conditions. A low ratio suggests that processed bilirubin is predominant, which is more often linked to liver or bile flow problems. The result is interpreted with the individual bilirubin values and the clinical findings.",
+          "possibleConditions": [
+            "Gilbert syndrome",
+            "Hemolysis",
+            "Bile duct blockage"
+          ]
+        },
+        {
+          "sourceNumber": 48,
+          "name": "FIB-4 liver fibrosis index",
+          "measurementType": "Calculated",
+          "whatItMeasures": "The FIB-4 index is a calculated estimate of liver scarring, or fibrosis. It is based on age, AST, ALT, and platelet count. It is a non-invasive tool that avoids the need for a liver biopsy in many cases.",
+          "whyYouMightNeedIt": "Doctors use FIB-4 as a first-step screening tool for advanced liver fibrosis in people with fatty liver, hepatitis, or other liver disease risk factors. It helps decide who needs further assessment.",
+          "resultMeaningAndLimits": "A low score makes advanced fibrosis unlikely, while a high score indicates the need for more detailed assessment, such as elastography. It is an estimate rather than a diagnosis, and results are interpreted with age and the clinical context. A result that raises concern should be discussed with a doctor.",
+          "possibleConditions": [
+            "Liver fibrosis",
+            "Cirrhosis",
+            "Fatty liver disease"
+          ]
+        },
+        {
+          "sourceNumber": 49,
+          "name": "APRI: AST-to-platelet ratio index",
+          "measurementType": "Calculated",
+          "whatItMeasures": "APRI is a calculated estimate of liver fibrosis based on AST and platelet count. It is a non-invasive screening tool that uses routine blood results. It is a derived value rather than a direct measurement of liver scarring.",
+          "whyYouMightNeedIt": "Doctors use APRI as an initial screen for significant fibrosis in people with chronic liver disease. It helps guide whether further tests, such as imaging or specialist review, are needed.",
+          "resultMeaningAndLimits": "A higher APRI suggests more significant liver fibrosis, while a lower value makes it less likely. It is an estimate and is less accurate than some other tools, so results are interpreted with other liver tests and clinical findings. A result that raises concern should be discussed with a doctor.",
+          "possibleConditions": [
+            "Liver fibrosis",
+            "Cirrhosis",
+            "Hepatitis"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Kidney",
+      "sourceCount": 7,
+      "tests": [
+        {
+          "sourceNumber": 50,
+          "name": "BUN",
+          "measurementType": "Measured",
+          "whatItMeasures": "Blood urea nitrogen, or BUN, measures the nitrogen from urea, a waste product made when the body breaks down protein. The kidneys filter urea out of the blood. This test measures how much urea nitrogen remains in your blood.",
+          "whyYouMightNeedIt": "Doctors order BUN to evaluate kidney function and hydration, usually alongside creatinine. It is also used to investigate symptoms such as nausea, fatigue, or changes in urination, and to monitor people with known kidney or liver disease.",
+          "resultMeaningAndLimits": "Elevated BUN can reflect reduced kidney filtration, dehydration, a high-protein diet, or bleeding in the digestive tract. Low BUN can occur with liver disease or low protein intake. A result outside the expected range should be discussed with a doctor, who will interpret it with creatinine.",
+          "possibleConditions": [
+            "Kidney disease",
+            "Dehydration",
+            "High protein intake"
+          ]
+        },
+        {
+          "sourceNumber": 51,
+          "name": "BUN / creatinine ratio",
+          "measurementType": "Calculated",
+          "whatItMeasures": "This ratio is calculated by dividing BUN by creatinine. It is a derived value rather than a separate measurement. It helps show whether a change in kidney function is more likely due to dehydration or to a problem within the kidneys.",
+          "whyYouMightNeedIt": "Doctors use this ratio to help tell apart causes of abnormal kidney function, such as low blood flow to the kidneys from dehydration versus damage within the kidneys. It is commonly reviewed when BUN and creatinine are both abnormal.",
+          "resultMeaningAndLimits": "A high ratio often suggests dehydration, reduced blood flow to the kidneys, or bleeding in the upper digestive tract. A normal ratio is more typical of intrinsic kidney disease. The result is interpreted with the individual values, hydration status, and clinical context.",
+          "possibleConditions": [
+            "Dehydration",
+            "Kidney disease",
+            "Gastrointestinal bleeding"
+          ]
+        },
+        {
+          "sourceNumber": 52,
+          "name": "Creatinine",
+          "measurementType": "Measured",
+          "whatItMeasures": "Creatinine is a waste product from normal muscle activity that the kidneys filter out of the blood. Its level is relatively steady from day to day. This test measures creatinine in your blood, which is one of the main ways kidney function is assessed.",
+          "whyYouMightNeedIt": "Doctors order creatinine tests to evaluate kidney function, monitor people with kidney disease, and track the effects of medications that can affect the kidneys. Creatinine is also used to calculate eGFR, which is a more direct estimate of kidney filtration.",
+          "resultMeaningAndLimits": "Higher creatinine suggests that the kidneys are filtering less efficiently, although muscle mass, age, sex, and hydration all influence the value. Some people with high muscle mass can have a higher creatinine without kidney disease. A result outside the expected range should be discussed with a doctor, who will consider eGFR and urine tests.",
+          "possibleConditions": [
+            "Kidney disease",
+            "Dehydration",
+            "Muscle injury"
+          ]
+        },
+        {
+          "sourceNumber": 53,
+          "name": "Urine albumin",
+          "measurementType": "Measured",
+          "whatItMeasures": "Urine albumin measures the amount of albumin, a blood protein, that leaks into the urine. Healthy kidneys keep albumin in the blood, so small amounts in urine can be an early sign of kidney stress. This test is performed on a urine sample.",
+          "whyYouMightNeedIt": "Doctors use urine albumin to screen for early kidney damage, especially in people with diabetes or high blood pressure. Detecting kidney damage early allows treatment to slow its progression.",
+          "resultMeaningAndLimits": "Persistently raised albumin in urine suggests kidney damage. Temporary increases can occur with exercise, fever, dehydration, or urinary infection, so doctors usually repeat the test before drawing conclusions. A result outside the expected range should be discussed with a doctor.",
+          "possibleConditions": [
+            "Early kidney damage",
+            "Diabetic kidney disease",
+            "High blood pressure"
+          ]
+        },
+        {
+          "sourceNumber": 54,
+          "name": "Urine albumin / creatinine ratio",
+          "measurementType": "Calculated",
+          "whatItMeasures": "This ratio compares the amount of albumin in urine with the amount of creatinine to correct for how concentrated the urine is. It is calculated from two urine tests on the same sample. It gives a more reliable estimate than albumin alone.",
+          "whyYouMightNeedIt": "Doctors use this ratio to screen for and monitor chronic kidney disease, particularly in people with diabetes or high blood pressure. It is one of the standard tests for detecting kidney damage early.",
+          "resultMeaningAndLimits": "A raised ratio that persists over several tests suggests kidney damage, while a single high result may be temporary. Results are usually confirmed with repeat testing over time. A result outside the expected range should be discussed with a doctor, who will plan follow-up.",
+          "possibleConditions": [
+            "Early kidney damage",
+            "Diabetic kidney disease",
+            "High blood pressure"
+          ]
+        },
+        {
+          "sourceNumber": 55,
+          "name": "eGFR (creatinine)",
+          "measurementType": "Calculated",
+          "whatItMeasures": "Estimated glomerular filtration rate, or eGFR, estimates how well the kidneys filter waste from the blood. It is calculated from creatinine, age, and sex rather than measured directly. It is the standard way kidney function is reported.",
+          "whyYouMightNeedIt": "Doctors order eGFR to assess kidney function, to stage chronic kidney disease, and to monitor kidney health over time. It is also used to guide medication dosing, since many drugs are cleared by the kidneys.",
+          "resultMeaningAndLimits": "Values that stay below the expected range for three months or more suggest chronic kidney disease. eGFR can be less accurate in people with very high or very low muscle mass, in pregnancy, or with unstable kidney function. A result outside the expected range should be discussed with a doctor, who will confirm it with other kidney tests.",
+          "possibleConditions": [
+            "Chronic kidney disease",
+            "Reduced kidney function"
+          ]
+        },
+        {
+          "sourceNumber": 56,
+          "name": "Urea-to-Creatinine Ratio",
+          "measurementType": "Calculated",
+          "whatItMeasures": "This ratio is calculated by dividing urea by creatinine. It is a derived value rather than a separate measurement. It helps show how urea and creatinine relate to each other in the blood.",
+          "whyYouMightNeedIt": "Doctors may use this ratio to help assess hydration and kidney function alongside BUN and creatinine. It can help point toward causes such as dehydration.",
+          "resultMeaningAndLimits": "A higher ratio often suggests dehydration or reduced blood flow to the kidneys, while a normal ratio is more typical of kidney damage within the kidney tissue. The result is interpreted with the individual values, hydration status, and clinical context. It is not a diagnosis.",
+          "possibleConditions": [
+            "Dehydration",
+            "Kidney disease"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Electrolytes & minerals",
+      "sourceCount": 7,
+      "tests": [
+        {
+          "sourceNumber": 57,
+          "name": "Calcium",
+          "measurementType": "Measured",
+          "whatItMeasures": "Calcium is a mineral that supports bone strength, muscle contraction, nerve signaling, and normal heart rhythm. This test measures the total calcium in your blood. Most blood calcium is bound to albumin, so the result is read with albumin.",
+          "whyYouMightNeedIt": "Doctors order calcium tests to check bone and parathyroid health, evaluate kidney function, and monitor people taking certain medications. It is also used to investigate symptoms such as muscle cramps, numbness, kidney stones, or fractures.",
+          "resultMeaningAndLimits": "A high or low calcium result needs to be assessed by a doctor, since both can affect the heart and nerves. Albumin levels can change the reading, so doctors often check albumin or ionized calcium as well. A result outside the expected range is a signal to discuss with a doctor, not a diagnosis.",
+          "possibleConditions": [
+            "Parathyroid disorders",
+            "Vitamin D deficiency",
+            "Osteoporosis",
+            "Kidney stones"
+          ]
+        },
+        {
+          "sourceNumber": 58,
+          "name": "Magnesium (blood; specimen varies)",
+          "measurementType": "Measured",
+          "whatItMeasures": "Magnesium is a mineral needed for muscle and nerve function, energy production, and a steady heart rhythm. This test measures the amount in your blood. The sample type can vary between laboratories, so the method used matters for interpretation.",
+          "whyYouMightNeedIt": "Doctors may check magnesium when someone has muscle cramps, twitching, irregular heartbeat, or weakness. It is also tested in people with kidney disease, digestive conditions that affect absorption, or those taking medications that lower magnesium.",
+          "resultMeaningAndLimits": "Blood magnesium reflects only a small part of the body’s total magnesium stores, so a normal result does not always rule out deficiency. Kidney function strongly affects levels, and a high result is often linked to reduced kidney clearance. A result outside the expected range should be discussed with a doctor, who will consider symptoms and other tests.",
+          "possibleConditions": [
+            "Magnesium deficiency",
+            "Muscle cramps",
+            "Heart rhythm problems"
+          ]
+        },
+        {
+          "sourceNumber": 59,
+          "name": "Bicarbonate / total CO2",
+          "measurementType": "Measured",
+          "whatItMeasures": "Bicarbonate is a chemical that helps keep the blood’s acid-base balance stable. It is often reported as total CO2 on laboratory panels. This test measures its level, which reflects how the kidneys and lungs are regulating acid in the body.",
+          "whyYouMightNeedIt": "Doctors use bicarbonate measurements to evaluate acid-base disorders, kidney function, and dehydration. It is commonly included in electrolyte and metabolic panels, and it is checked when someone has vomiting, diarrhea, breathing problems, or diabetes.",
+          "resultMeaningAndLimits": "Low bicarbonate can point to metabolic acidosis, which may occur with kidney disease, diarrhea, or ketosis. High bicarbonate can reflect vomiting, dehydration, or compensation for lung disease. A result outside the expected range should be discussed with a doctor, who will review it with the other electrolytes.",
+          "possibleConditions": [
+            "Acid-base imbalance",
+            "Kidney disease",
+            "Lung disease"
+          ]
+        },
+        {
+          "sourceNumber": 60,
+          "name": "Chloride",
+          "measurementType": "Measured",
+          "whatItMeasures": "Chloride is an electrolyte that helps regulate fluid balance and acid-base status in the body. It is the main negatively charged particle outside cells. This test measures its level in the blood.",
+          "whyYouMightNeedIt": "Doctors order chloride as part of an electrolyte panel to evaluate hydration, kidney function, and acid-base disorders. It is often checked alongside sodium and bicarbonate to understand fluid and acid balance.",
+          "resultMeaningAndLimits": "Chloride usually moves together with sodium and bicarbonate, so the pattern across all three is more informative than one value alone. A result outside the expected range is a signal to discuss with a doctor, who will consider fluid intake, medications, and symptoms. It is not a diagnosis on its own.",
+          "possibleConditions": [
+            "Dehydration",
+            "Acid-base imbalance",
+            "Kidney disease"
+          ]
+        },
+        {
+          "sourceNumber": 61,
+          "name": "Potassium",
+          "measurementType": "Measured",
+          "whatItMeasures": "Potassium is an electrolyte that is essential for normal heart rhythm, muscle contraction, and nerve signaling. Most potassium is inside cells, so the blood level is a small window into the body’s total potassium. This test measures the amount in your blood.",
+          "whyYouMightNeedIt": "Doctors check potassium to evaluate kidney function, medication effects, dehydration, and symptoms such as muscle weakness, palpitations, or irregular heartbeat. It is especially important for people taking diuretics, ACE inhibitors, or other medications that affect potassium.",
+          "resultMeaningAndLimits": "Both high and low potassium can disturb heart rhythm, so unexpected results are taken seriously. A sample that is handled poorly can give a falsely high result, so doctors often repeat the test before acting on it. A result outside the expected range should be discussed with a doctor promptly.",
+          "possibleConditions": [
+            "Heart rhythm problems",
+            "Kidney disease",
+            "Adrenal disorders",
+            "Medication effects"
+          ]
+        },
+        {
+          "sourceNumber": 62,
+          "name": "Sodium",
+          "measurementType": "Measured",
+          "whatItMeasures": "Sodium is an electrolyte that helps regulate fluid balance, blood pressure, and nerve function. It is the main positively charged particle outside cells. This test measures the amount in your blood.",
+          "whyYouMightNeedIt": "Doctors order sodium tests to evaluate hydration, kidney function, and hormone-related fluid problems. They are also used to investigate symptoms such as confusion, headache, nausea, or seizures, and to monitor medication effects.",
+          "resultMeaningAndLimits": "Low sodium can cause confusion and other neurological symptoms, while high sodium usually reflects fluid loss or inadequate water intake. Fluid intake, medications, and medical conditions can all influence the result. A result outside the expected range should be discussed with a doctor, who will assess the cause and any urgency.",
+          "possibleConditions": [
+            "Dehydration",
+            "Fluid imbalance",
+            "Kidney or adrenal disorders"
+          ]
+        },
+        {
+          "sourceNumber": 63,
+          "name": "Anion gap",
+          "measurementType": "Calculated",
+          "whatItMeasures": "The anion gap is calculated from the sodium, chloride, and bicarbonate levels in the blood. It estimates the difference between measured positive and negative charges and helps show whether unmeasured acids are present. It is a derived value rather than a separate measurement.",
+          "whyYouMightNeedIt": "Doctors use the anion gap to help determine the cause of metabolic acidosis, a condition in which the blood becomes too acidic. It is especially useful in people with unexplained acidosis, diabetes, or suspected poisoning.",
+          "resultMeaningAndLimits": "A raised anion gap suggests the presence of unmeasured acids such as lactate, ketones, or toxins, and needs prompt evaluation. A normal gap points toward other causes of acidosis. The result is interpreted with the individual electrolytes, blood gases, and clinical context.",
+          "possibleConditions": [
+            "Acid-base imbalance",
+            "Diabetic ketoacidosis",
+            "Kidney disease"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Thyroid",
+      "sourceCount": 10,
+      "tests": [
+        {
+          "sourceNumber": 64,
+          "name": "Free T3",
+          "measurementType": "Measured",
+          "whatItMeasures": "Free triiodothyronine, or free T3, is the active, unbound form of the thyroid hormone T3. It controls how fast the body uses energy, and it influences heart rate, body temperature, and brain function. This test measures free T3 in your blood.",
+          "whyYouMightNeedIt": "Doctors order free T3 to evaluate thyroid function, especially when there are symptoms of an overactive thyroid, such as rapid heartbeat, weight loss, or anxiety. It is often ordered together with TSH and free T4.",
+          "resultMeaningAndLimits": "High free T3 usually indicates an overactive thyroid, while low values can occur with an underactive thyroid or during severe illness. Free T3 can drop during fasting, acute illness, or when certain medications are taken. A result outside the expected range should be discussed with a doctor, who will also review TSH and free T4.",
+          "possibleConditions": [
+            "Hyperthyroidism",
+            "Hypothyroidism",
+            "Low T3 syndrome"
+          ]
+        },
+        {
+          "sourceNumber": 65,
+          "name": "Free T3:Free T4 Ratio",
+          "measurementType": "Calculated",
+          "whatItMeasures": "This ratio is calculated by dividing free T3 by free T4. It is a derived value rather than a separate measurement. It describes how efficiently the body converts the storage hormone T4 into the active hormone T3.",
+          "whyYouMightNeedIt": "Some clinicians use this ratio to understand how thyroid hormone is being converted in the body, particularly when thyroid symptoms do not match the basic thyroid results.",
+          "resultMeaningAndLimits": "A higher ratio can suggest more active conversion of T4 to T3, while a lower ratio can suggest reduced conversion. The ratio is most useful when read with the individual free T3 and free T4 values, TSH, and symptoms. It is not a diagnosis on its own.",
+          "possibleConditions": [
+            "Thyroid hormone conversion problems",
+            "Hypothyroidism"
+          ]
+        },
+        {
+          "sourceNumber": 66,
+          "name": "Free T4",
+          "measurementType": "Measured",
+          "whatItMeasures": "Free thyroxine, or free T4, is the unbound form of the main hormone made by the thyroid gland. It reflects how much thyroid hormone is actually available to the body’s tissues. This test measures free T4 in your blood.",
+          "whyYouMightNeedIt": "Doctors order free T4 to evaluate thyroid function, usually together with TSH. It is used when someone has symptoms such as fatigue, weight changes, feeling cold or hot, hair loss, or changes in heart rate.",
+          "resultMeaningAndLimits": "Low free T4 with raised TSH suggests an underactive thyroid, while high free T4 with suppressed TSH suggests an overactive thyroid. Medications, pregnancy, illness, and biotin supplements can affect the result. A result outside the expected range should be discussed with a doctor, who will consider TSH and symptoms.",
+          "possibleConditions": [
+            "Hyperthyroidism",
+            "Hypothyroidism"
+          ]
+        },
+        {
+          "sourceNumber": 67,
+          "name": "Free thyroxine index",
+          "measurementType": "Calculated",
+          "whatItMeasures": "The free thyroxine index is a calculated estimate of free thyroid hormone. It uses total T4 together with a measure of binding protein availability, called T3 uptake. This value is not measured directly, and it is used in labs that do not run direct free T4 tests.",
+          "whyYouMightNeedIt": "Doctors may look at this index when a direct free T4 test is not available, to estimate how much thyroid hormone is active. It can help assess thyroid function in people with unusual protein binding.",
+          "resultMeaningAndLimits": "The index is less precise than a direct free T4 measurement, so results are interpreted with TSH and clinical findings. Changes in binding proteins caused by pregnancy or hormone medications can affect the estimate. A result outside the expected range should be discussed with a doctor.",
+          "possibleConditions": [
+            "Hyperthyroidism",
+            "Hypothyroidism"
+          ]
+        },
+        {
+          "sourceNumber": 68,
+          "name": "T3 uptake",
+          "measurementType": "Measured",
+          "whatItMeasures": "T3 uptake is an indirect test that estimates how many binding sites on thyroid-binding globulin are free to hold thyroid hormone. It helps show how much binding protein is available. This test is used mainly in combination with total T4.",
+          "whyYouMightNeedIt": "Doctors use T3 uptake along with total T4 to calculate the free thyroxine index. It is generally used in laboratories that do not run direct free thyroid hormone tests.",
+          "resultMeaningAndLimits": "T3 uptake is affected by binding protein levels, pregnancy, and some medications, so it is an indirect marker rather than a direct measure of thyroid hormone. The result is interpreted with other thyroid tests and symptoms. A result outside the expected range should be discussed with a doctor.",
+          "possibleConditions": [
+            "Thyroid disorders",
+            "Protein-binding changes (pregnancy, medication)"
+          ]
+        },
+        {
+          "sourceNumber": 69,
+          "name": "Thyroglobulin antibodies",
+          "measurementType": "Measured",
+          "whatItMeasures": "Thyroglobulin antibodies are immune proteins that target thyroglobulin, a protein made by the thyroid gland. Their presence suggests that the immune system is attacking thyroid tissue. This test detects whether these antibodies are present and at what level.",
+          "whyYouMightNeedIt": "Doctors order this test to evaluate autoimmune thyroid conditions such as Hashimoto’s thyroiditis and Graves’ disease. It is also used to monitor people with thyroid cancer after treatment, since these antibodies can interfere with thyroglobulin testing.",
+          "resultMeaningAndLimits": "Positive results support an autoimmune thyroid condition, but antibodies can also be present in people who do not have thyroid disease. Results are interpreted together with thyroid hormone tests and symptoms. A result outside the expected range should be discussed with a doctor.",
+          "possibleConditions": [
+            "Hashimoto's thyroiditis",
+            "Graves' disease"
+          ]
+        },
+        {
+          "sourceNumber": 70,
+          "name": "Total T4",
+          "measurementType": "Measured",
+          "whatItMeasures": "Total T4 measures all the thyroxine in the blood, both the part attached to proteins and the free part. Thyroxine is the main hormone produced by the thyroid gland. This test gives an overall picture of thyroid hormone production.",
+          "whyYouMightNeedIt": "Doctors use total T4 to evaluate thyroid function, although free T4 and TSH are more commonly used today. It can still be useful in some situations, such as when protein binding is known to be stable.",
+          "resultMeaningAndLimits": "Total T4 can rise or fall because of changes in binding proteins, which occur in pregnancy and with estrogen use, even when thyroid function is normal. Results are therefore interpreted with free T4 and TSH. A result outside the expected range should be discussed with a doctor.",
+          "possibleConditions": [
+            "Hyperthyroidism",
+            "Hypothyroidism"
+          ]
+        },
+        {
+          "sourceNumber": 71,
+          "name": "TPO antibodies",
+          "measurementType": "Measured",
+          "whatItMeasures": "Thyroid peroxidase antibodies, or TPO antibodies, are immune proteins that target an enzyme needed to make thyroid hormone. Their presence is a common sign of autoimmune thyroid disease. This test detects whether these antibodies are present and at what level.",
+          "whyYouMightNeedIt": "Doctors order TPO antibodies to look for autoimmune thyroid conditions such as Hashimoto’s thyroiditis, especially in people with unexplained thyroid changes or a family history of thyroid disease. It is also checked in women planning pregnancy or who are pregnant, since it can affect pregnancy outcomes.",
+          "resultMeaningAndLimits": "A positive result supports an autoimmune cause of thyroid disease, but antibodies can be present in people with normal thyroid function. A positive result alone does not diagnose thyroid disease. It is interpreted with TSH, free T4, and symptoms.",
+          "possibleConditions": [
+            "Hashimoto's thyroiditis",
+            "Graves' disease",
+            "Postpartum thyroiditis"
+          ]
+        },
+        {
+          "sourceNumber": 72,
+          "name": "TSH",
+          "measurementType": "Measured",
+          "whatItMeasures": "Thyroid-stimulating hormone, or TSH, is made by the pituitary gland in the brain. It signals the thyroid gland to produce thyroid hormones. This test measures TSH in your blood and is the most common test for checking thyroid function.",
+          "whyYouMightNeedIt": "Doctors order TSH to screen for thyroid problems, including an underactive or overactive thyroid. It is used when someone has fatigue, weight changes, mood changes, hair loss, constipation, or palpitations, and it is often included in routine health checks.",
+          "resultMeaningAndLimits": "High TSH usually indicates an underactive thyroid, while low TSH usually indicates an overactive thyroid. TSH can be affected by time of day, illness, pregnancy, and some medications. A result outside the expected range is discussed with a doctor, who will typically check free T4 as well.",
+          "possibleConditions": [
+            "Hypothyroidism",
+            "Hyperthyroidism",
+            "Pituitary disorders"
+          ]
+        },
+        {
+          "sourceNumber": 73,
+          "name": "TSH:T4 Ratio",
+          "measurementType": "Calculated",
+          "whatItMeasures": "This ratio is calculated by dividing TSH by total T4. It is a derived value rather than a separate measurement. It describes the relationship between the pituitary’s signal and the thyroid’s hormone output.",
+          "whyYouMightNeedIt": "Some clinicians use this ratio to look at how the pituitary and thyroid are working together. It can be considered when thyroid symptoms and standard results do not fully agree.",
+          "resultMeaningAndLimits": "The ratio has limited value on its own and is most useful when read alongside TSH and free T4 values and the clinical picture. It is not a diagnosis. A result outside the expected range should be discussed with a doctor.",
+          "possibleConditions": [
+            "Hypothyroidism",
+            "Thyroid hormone resistance"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Hormones",
+      "sourceCount": 19,
+      "tests": [
+        {
+          "sourceNumber": 74,
+          "name": "Cortisol",
+          "measurementType": "Measured",
+          "whatItMeasures": "Cortisol is the body’s main stress hormone, made by the adrenal glands. It helps control blood sugar, blood pressure, energy use, and the sleep-wake cycle. This test measures how much cortisol is in your blood at the time of the sample.",
+          "whyYouMightNeedIt": "Doctors often order this test when someone has symptoms such as unexplained weight gain, a rounded face, easy bruising, muscle weakness, high blood pressure, or persistent fatigue. It is also used to look into low adrenal function, which can cause tiredness, dizziness, and low blood pressure.",
+          "resultMeaningAndLimits": "Cortisol rises and falls through the day, peaking in the early morning, so the time of the sample matters a great deal. A result outside the expected range is a signal to discuss with a doctor, not a diagnosis. Medications such as steroids, stress, illness, and poor sleep can change the value, so doctors usually repeat the test or add other tests before drawing conclusions.",
+          "possibleConditions": [
+            "Chronic stress",
+            "Cushing's syndrome",
+            "Adrenal insufficiency"
+          ]
+        },
+        {
+          "sourceNumber": 75,
+          "name": "DHEA-S",
+          "measurementType": "Measured",
+          "whatItMeasures": "DHEA-S is a hormone made mainly by the adrenal glands. The body converts it into sex hormones such as testosterone and estrogen. This test measures its level in your blood, which reflects adrenal hormone production over time.",
+          "whyYouMightNeedIt": "Doctors order this test to look into excess male-pattern hair growth, acne, or irregular periods in women, and to evaluate adrenal disorders or unusually early or delayed puberty. It is often ordered together with testosterone and cortisol.",
+          "resultMeaningAndLimits": "DHEA-S naturally declines with age, and levels differ between men and women, so age and sex are always considered. A result outside the expected range is a reason to discuss with a doctor, who will look at symptoms and related hormone results. It is not a diagnosis on its own.",
+          "possibleConditions": [
+            "Adrenal disorders",
+            "PCOS",
+            "Age-related hormone decline"
+          ]
+        },
+        {
+          "sourceNumber": 76,
+          "name": "Bioavailable testosterone",
+          "measurementType": "Calculated",
+          "whatItMeasures": "Bioavailable testosterone is the portion of testosterone that is either free or loosely bound to albumin, so it can be used by body tissues. It is measured or calculated depending on the laboratory. It reflects the active testosterone more closely than total testosterone.",
+          "whyYouMightNeedIt": "Doctors may order this test when symptoms of low or high testosterone are present but total testosterone is unclear. It is also useful in evaluating people with altered binding proteins, and in monitoring testosterone therapy.",
+          "resultMeaningAndLimits": "Bioavailable testosterone gives a better sense of active hormone than total testosterone alone. Results depend on the method used and on SHBG and albumin levels. A result outside the expected range should be discussed with a doctor, who will interpret it with symptoms and other hormone tests.",
+          "possibleConditions": [
+            "Low testosterone",
+            "PCOS",
+            "Reduced libido"
+          ]
+        },
+        {
+          "sourceNumber": 77,
+          "name": "Estradiol",
+          "measurementType": "Measured",
+          "whatItMeasures": "Estradiol is the main form of estrogen, a hormone that regulates the menstrual cycle, bone health, and many other functions in women. Men also produce small amounts. This test measures estradiol in your blood.",
+          "whyYouMightNeedIt": "Doctors use estradiol to evaluate fertility, irregular or absent periods, and menopause. It is also used to monitor fertility treatments, hormone therapy, and certain conditions in men, such as breast enlargement or hormone imbalance.",
+          "resultMeaningAndLimits": "Estradiol changes across the menstrual cycle and with age, so the timing of the sample and the person’s cycle matter. Interpretation depends on context, including pregnancy status and any hormone medications. A result outside the expected range should be discussed with a doctor alongside other hormone tests.",
+          "possibleConditions": [
+            "Menopause",
+            "Low testosterone in men",
+            "Fertility problems"
+          ]
+        },
+        {
+          "sourceNumber": 78,
+          "name": "Free testosterone",
+          "measurementType": "Calculated",
+          "whatItMeasures": "Free testosterone is the portion of testosterone that is not attached to proteins, so it can enter tissues directly. It is measured or calculated depending on the laboratory. This test shows how much active testosterone is available to the body.",
+          "whyYouMightNeedIt": "Doctors may order free testosterone when symptoms such as low libido, fatigue, or reduced muscle mass suggest a hormone problem. It is especially helpful when SHBG is abnormal, and it is used to monitor testosterone therapy.",
+          "resultMeaningAndLimits": "Free testosterone usually reflects the active hormone more closely than total testosterone. Results depend on the method used and are affected by time of day, illness, and SHBG levels. A result outside the expected range should be discussed with a doctor, who may repeat the test.",
+          "possibleConditions": [
+            "Low testosterone",
+            "PCOS",
+            "Reduced libido"
+          ]
+        },
+        {
+          "sourceNumber": 79,
+          "name": "FSH",
+          "measurementType": "Measured",
+          "whatItMeasures": "Follicle-stimulating hormone, or FSH, is made by the pituitary gland in the brain. In women it helps control the menstrual cycle and egg development, and in men it supports sperm production. This test measures FSH in your blood.",
+          "whyYouMightNeedIt": "Doctors order FSH to evaluate fertility, irregular periods, menopause, and how well the ovaries or testes are functioning. It is also used to investigate pituitary problems in people with hormone symptoms.",
+          "resultMeaningAndLimits": "High FSH can suggest that the ovaries or testes are not responding well, while low FSH may point to a problem in the pituitary or hypothalamus. Timing in the menstrual cycle affects women’s results, so it is interpreted in context. A result outside the expected range should be discussed with a doctor.",
+          "possibleConditions": [
+            "Menopause",
+            "Fertility problems",
+            "Testicular or ovarian failure"
+          ]
+        },
+        {
+          "sourceNumber": 80,
+          "name": "LH",
+          "measurementType": "Measured",
+          "whatItMeasures": "Luteinizing hormone, or LH, is made by the pituitary gland. In women it triggers ovulation, and in men it stimulates testosterone production. This test measures LH in your blood to help assess reproductive and pituitary function.",
+          "whyYouMightNeedIt": "Doctors order LH to evaluate fertility, puberty, irregular menstrual cycles, and suspected pituitary disorders. It is often used together with FSH and estradiol to understand the cause of hormone imbalance.",
+          "resultMeaningAndLimits": "LH rises sharply just before ovulation and changes across the cycle, so timing matters. Patterns of high or low LH help point toward either ovarian or pituitary causes when read with other hormones. A result outside the expected range should be discussed with a doctor.",
+          "possibleConditions": [
+            "PCOS",
+            "Fertility problems",
+            "Pituitary disorders"
+          ]
+        },
+        {
+          "sourceNumber": 81,
+          "name": "LH:FSH Ratio",
+          "measurementType": "Calculated",
+          "whatItMeasures": "This ratio is calculated by dividing LH by FSH. It is a derived value rather than a separate measurement. It describes the relative balance of the two pituitary hormones.",
+          "whyYouMightNeedIt": "Doctors sometimes use this ratio as one piece of information when evaluating conditions such as polycystic ovary syndrome (PCOS). It is considered alongside symptoms, ultrasound findings, and other hormone levels.",
+          "resultMeaningAndLimits": "A raised ratio is often seen in PCOS, although it is not used alone for diagnosis because it varies with cycle timing and other factors. The result is interpreted with the individual LH and FSH values and clinical findings. It is not a diagnosis on its own.",
+          "possibleConditions": [
+            "PCOS",
+            "Fertility problems"
+          ]
+        },
+        {
+          "sourceNumber": 82,
+          "name": "Progesterone",
+          "measurementType": "Measured",
+          "whatItMeasures": "Progesterone is a hormone produced mainly by the ovaries after ovulation and by the placenta during pregnancy. It prepares the lining of the uterus for a fertilized egg and helps maintain early pregnancy. This test measures progesterone in your blood.",
+          "whyYouMightNeedIt": "Doctors use progesterone to confirm that ovulation has occurred, to evaluate the second half of the menstrual cycle, and to assess early pregnancy in certain cases. It is also checked in fertility treatment monitoring.",
+          "resultMeaningAndLimits": "Progesterone levels depend strongly on where a person is in the menstrual cycle, so the timing of the sample is critical. A level above a certain threshold in the middle of the cycle usually indicates that ovulation has happened. A result outside the expected range should be discussed with a doctor, who will consider cycle timing and symptoms.",
+          "possibleConditions": [
+            "Ovulation problems",
+            "Fertility problems",
+            "Luteal phase defect"
+          ]
+        },
+        {
+          "sourceNumber": 83,
+          "name": "Prolactin",
+          "measurementType": "Measured",
+          "whatItMeasures": "Prolactin is a hormone made by the pituitary gland that supports breast milk production and also affects reproductive hormones. This test measures prolactin in your blood, which can rise with stress, sleep changes, and certain medications.",
+          "whyYouMightNeedIt": "Doctors order prolactin to evaluate irregular periods, infertility, unexplained breast discharge, and symptoms of pituitary disease. It is also used to investigate low libido or erectile dysfunction in some people.",
+          "resultMeaningAndLimits": "Elevated prolactin can result from medications, stress, exercise, pregnancy, breastfeeding, or a benign pituitary growth. The sample is ideally drawn in the morning while the person is at rest, since stress and activity can raise the value. A result outside the expected range should be discussed with a doctor, who may repeat the test.",
+          "possibleConditions": [
+            "Pituitary tumors",
+            "Irregular periods",
+            "Low libido",
+            "Infertility"
+          ]
+        },
+        {
+          "sourceNumber": 84,
+          "name": "SHBG",
+          "measurementType": "Measured",
+          "whatItMeasures": "Sex hormone-binding globulin, or SHBG, is a protein made by the liver that binds to testosterone and estradiol in the blood. It controls how much of these hormones is active. This test measures how much SHBG is in your blood.",
+          "whyYouMightNeedIt": "Doctors order SHBG to help interpret total testosterone and to calculate free androgen levels. It is useful in evaluating excess hair growth, irregular periods, low libido, and hormone imbalance in men and women.",
+          "resultMeaningAndLimits": "Low SHBG is associated with insulin resistance, obesity, and hormone imbalance, while high SHBG can be seen with thyroid disease or liver disease. Because SHBG changes how much testosterone is active, it must be read together with total testosterone. A result outside the expected range should be discussed with a doctor.",
+          "possibleConditions": [
+            "Low testosterone",
+            "PCOS",
+            "Thyroid disorders",
+            "Insulin resistance"
+          ]
+        },
+        {
+          "sourceNumber": 85,
+          "name": "Total testosterone",
+          "measurementType": "Measured",
+          "whatItMeasures": "Testosterone is a hormone that plays a role in energy, mood, sex drive, muscle mass, bone strength, and reproductive health in both men and women. This test measures the total amount of testosterone in your blood, including both the portion that circulates freely and the portion bound to proteins.",
+          "whyYouMightNeedIt": "Doctors often order this test when someone has symptoms such as persistent fatigue, low libido, changes in muscle mass, difficulty concentrating, or irregular menstrual cycles. It’s also used to evaluate fertility concerns, delayed puberty, and hormone levels in people on testosterone therapy.",
+          "resultMeaningAndLimits": "A result outside the range is a signal to discuss with a doctor, not a diagnosis. Many factors, including stress, poor sleep, illness, alcohol, certain medications, and the time of day, can shift testosterone levels. Doctors usually interpret this test alongside other markers and may recommend a repeat test.",
+          "possibleConditions": [
+            "Low testosterone",
+            "PCOS",
+            "Reduced libido"
+          ]
+        },
+        {
+          "sourceNumber": 86,
+          "name": "Cortisol:DHEA-S Ratio",
+          "measurementType": "Calculated",
+          "whatItMeasures": "This ratio is calculated by dividing cortisol by DHEA-S. It is a derived value rather than a separate measurement. It describes the balance between the stress hormone cortisol and the adrenal hormone DHEA-S.",
+          "whyYouMightNeedIt": "Some clinicians use this ratio to look at the balance between stress and adrenal hormone activity. It may be considered when a person has symptoms that involve both the stress response and adrenal function.",
+          "resultMeaningAndLimits": "The ratio has limited value on its own and is interpreted with the individual cortisol and DHEA-S values, the timing of the samples, and symptoms. It is not a diagnosis. A result outside the expected range should be discussed with a doctor.",
+          "possibleConditions": [
+            "Chronic stress",
+            "Adrenal imbalance"
+          ]
+        },
+        {
+          "sourceNumber": 87,
+          "name": "DHEA-S:Cortisol Ratio",
+          "measurementType": "Calculated",
+          "whatItMeasures": "This ratio is calculated by dividing DHEA-S by cortisol. It is a derived value rather than a separate measurement. It shows the balance between adrenal androgen production and cortisol production.",
+          "whyYouMightNeedIt": "Some clinicians use this ratio to look at adrenal hormone balance, particularly in people with suspected androgen excess or long-term stress. It is considered alongside the individual hormone results.",
+          "resultMeaningAndLimits": "A higher ratio suggests relatively more adrenal androgen activity compared with cortisol, while a lower ratio suggests the opposite. The result depends on timing and symptoms, so it is interpreted with the individual values. It is not a diagnosis.",
+          "possibleConditions": [
+            "Chronic stress",
+            "Adrenal imbalance"
+          ]
+        },
+        {
+          "sourceNumber": 88,
+          "name": "Free testosterone:Cortisol ratio (calculated)",
+          "measurementType": "Calculated",
+          "whatItMeasures": "This ratio is calculated by dividing free testosterone by cortisol. It is a derived value rather than a separate measurement. It describes the balance between active androgen and the stress hormone cortisol.",
+          "whyYouMightNeedIt": "Some clinicians use this ratio to explore how androgen and stress hormone activity are balanced, particularly in people with fatigue, low libido, or unexplained changes in body composition.",
+          "resultMeaningAndLimits": "The ratio is most useful when read with the individual free testosterone and cortisol values, the timing of the samples, and symptoms. It is not a diagnosis on its own. A result outside the expected range should be discussed with a doctor.",
+          "possibleConditions": [
+            "Overtraining",
+            "Chronic stress",
+            "Low testosterone"
+          ]
+        },
+        {
+          "sourceNumber": 89,
+          "name": "Percent free testosterone",
+          "measurementType": "Calculated",
+          "whatItMeasures": "Percent free testosterone is the share of total testosterone that is not bound to proteins. It is calculated from total testosterone, SHBG, and albumin. It helps show how much of the testosterone is available to the body.",
+          "whyYouMightNeedIt": "Doctors use percent free testosterone to interpret total testosterone when SHBG is abnormal. It can help clarify whether symptoms of low or high testosterone are explained by the hormone level or by changes in binding proteins.",
+          "resultMeaningAndLimits": "The calculation depends on the method used, so results can differ between laboratories. A low percentage can occur with high SHBG, while a high percentage can occur with low SHBG. The result is reviewed with other hormone tests, symptoms, and a doctor.",
+          "possibleConditions": [
+            "Low testosterone",
+            "PCOS"
+          ]
+        },
+        {
+          "sourceNumber": 90,
+          "name": "Testosterone:Cortisol Ratio",
+          "measurementType": "Calculated",
+          "whatItMeasures": "This ratio is calculated by dividing total testosterone by cortisol. It is a derived value rather than a separate measurement. It describes the balance between androgen and stress hormone activity.",
+          "whyYouMightNeedIt": "Some clinicians use this ratio to look at how androgen and stress hormone levels relate to each other. It can be considered when symptoms suggest both hormonal and stress-related causes.",
+          "resultMeaningAndLimits": "The ratio is interpreted with the individual testosterone and cortisol values, the timing of the samples, and clinical findings. It is not a diagnosis. A result outside the expected range should be discussed with a doctor.",
+          "possibleConditions": [
+            "Overtraining",
+            "Chronic stress",
+            "Poor recovery"
+          ]
+        },
+        {
+          "sourceNumber": 91,
+          "name": "Free Androgen Index",
+          "measurementType": "Calculated",
+          "whatItMeasures": "The Free Androgen Index, or FAI, is calculated from total testosterone and SHBG. It estimates how much active androgen is available to the body. It is a derived value rather than a separate measurement.",
+          "whyYouMightNeedIt": "Doctors use FAI to evaluate androgen excess, especially in women with symptoms such as irregular periods, acne, or unwanted hair growth, which can be signs of conditions like PCOS.",
+          "resultMeaningAndLimits": "A higher FAI suggests more active androgen, which is associated with androgen excess. The result depends on the accuracy of both testosterone and SHBG, so it is interpreted with the individual results and clinical findings. It is not a diagnosis on its own.",
+          "possibleConditions": [
+            "PCOS",
+            "Excess androgens",
+            "Low testosterone"
+          ]
+        },
+        {
+          "sourceNumber": 92,
+          "name": "Testosterone-to-Estradiol Ratio (T/E₂)",
+          "measurementType": "Calculated",
+          "whatItMeasures": "This ratio is calculated by dividing testosterone by estradiol. It is a derived value rather than a separate measurement. It describes the balance between the main male and female sex hormones in the blood.",
+          "whyYouMightNeedIt": "Some clinicians use this ratio to look at hormone balance, including in men on hormone therapy and in people with fertility concerns. It is considered when the balance between these hormones may explain symptoms.",
+          "resultMeaningAndLimits": "The ratio is most useful when read with the individual testosterone and estradiol values, the timing of the sample, and the clinical context. It is not a diagnosis on its own. A result outside the expected range should be discussed with a doctor.",
+          "possibleConditions": [
+            "Hormone imbalance",
+            "Low testosterone",
+            "Excess estrogen in men"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Iron & vitamins",
+      "sourceCount": 8,
+      "tests": [
+        {
+          "sourceNumber": 93,
+          "name": "Vitamin D, 25-OH",
+          "measurementType": "Measured",
+          "whatItMeasures": "25-hydroxy vitamin D is the main form of vitamin D circulating in the blood. The body makes it from sunlight and obtains it from food and supplements. This test measures this form, which best reflects your overall vitamin D status.",
+          "whyYouMightNeedIt": "Doctors order this test to check for vitamin D deficiency or excess, especially in people with bone pain, fractures, muscle weakness, or fatigue. It is also used to monitor treatment and to assess risk factors such as limited sun exposure or malabsorption.",
+          "resultMeaningAndLimits": "Low levels indicate vitamin D deficiency, which can affect bone health and muscle strength, while very high levels can be harmful from excess supplementation. Levels vary with season, sun exposure, diet, body weight, and supplement use. A result outside the expected range should be discussed with a doctor, who will decide whether treatment or repeat testing is appropriate.",
+          "possibleConditions": [
+            "Vitamin D deficiency",
+            "Osteoporosis",
+            "Weak immunity",
+            "Low mood"
+          ]
+        },
+        {
+          "sourceNumber": 94,
+          "name": "Ferritin",
+          "measurementType": "Measured",
+          "whatItMeasures": "Ferritin is a protein that stores iron in the body, and the blood level reflects how much iron is stored overall. It is one of the most useful measures of iron status. This test measures ferritin in your blood.",
+          "whyYouMightNeedIt": "Doctors order ferritin to evaluate iron deficiency, iron overload, and anemia, and to monitor people taking iron supplements. It is especially useful when someone has fatigue, hair loss, or heavy menstrual bleeding.",
+          "resultMeaningAndLimits": "Low ferritin indicates depleted iron stores and is a common cause of anemia. High ferritin can reflect iron overload, but it also rises with inflammation, infection, liver disease, and alcohol use. A result outside the expected range should be discussed with a doctor, who will interpret it with other iron markers.",
+          "possibleConditions": [
+            "Iron deficiency",
+            "Iron overload (hemochromatosis)",
+            "Inflammation"
+          ]
+        },
+        {
+          "sourceNumber": 95,
+          "name": "Folate",
+          "measurementType": "Measured",
+          "whatItMeasures": "Folate, also called vitamin B9, is needed to make red blood cells and DNA. The body cannot store large amounts, so levels depend on recent diet. This test measures folate in your blood, which reflects recent intake.",
+          "whyYouMightNeedIt": "Doctors order folate to evaluate anemia, poor diet, malabsorption, and alcohol use. It is also checked in women who are pregnant or planning pregnancy, since folate is important for early fetal development.",
+          "resultMeaningAndLimits": "Low folate indicates deficiency, which can cause megaloblastic anemia and affect nerve and pregnancy outcomes. Because serum folate changes with recent diet, a borderline result may need repeat testing or a red cell folate measurement. A result outside the expected range should be discussed with a doctor.",
+          "possibleConditions": [
+            "Folate deficiency",
+            "Anemia",
+            "Pregnancy risks"
+          ]
+        },
+        {
+          "sourceNumber": 96,
+          "name": "Serum iron",
+          "measurementType": "Measured",
+          "whatItMeasures": "Serum iron measures the amount of iron circulating in the blood, bound to a transport protein called transferrin. It reflects iron that is currently available for use rather than stored iron. This test is measured at the time of the sample.",
+          "whyYouMightNeedIt": "Doctors use serum iron, together with ferritin and related tests, to evaluate iron deficiency, anemia, and iron overload. It helps show whether a low iron level is due to poor supply, poor transport, or blood loss.",
+          "resultMeaningAndLimits": "Serum iron varies through the day and is usually highest in the morning, and recent meals or iron supplements can change it. Low serum iron is seen in iron deficiency but also during inflammation and illness. A result outside the expected range should be interpreted with ferritin and TIBC, and discussed with a doctor.",
+          "possibleConditions": [
+            "Iron deficiency anemia",
+            "Iron overload"
+          ]
+        },
+        {
+          "sourceNumber": 97,
+          "name": "TIBC",
+          "measurementType": "Calculated",
+          "whatItMeasures": "Total iron-binding capacity, or TIBC, estimates how much iron the blood could carry if all of its transferrin were fully loaded. It is calculated from other iron measurements rather than measured directly. It reflects the amount of transferrin available.",
+          "whyYouMightNeedIt": "Doctors use TIBC with serum iron and ferritin to evaluate iron deficiency and anemia. It is often raised when the body is short of iron, because the liver makes more transferrin to try to capture it.",
+          "resultMeaningAndLimits": "Raised TIBC generally suggests iron deficiency, while low TIBC can occur with inflammation, liver disease, or iron overload. The value is interpreted alongside serum iron, transferrin saturation, and ferritin. A result outside the expected range should be discussed with a doctor.",
+          "possibleConditions": [
+            "Iron deficiency",
+            "Iron overload",
+            "Liver disease"
+          ]
+        },
+        {
+          "sourceNumber": 98,
+          "name": "Transferrin saturation",
+          "measurementType": "Calculated",
+          "whatItMeasures": "Transferrin saturation is the percentage of transferrin binding sites that are occupied by iron. It is calculated from serum iron and TIBC. It shows how much of the body’s iron transport capacity is being used.",
+          "whyYouMightNeedIt": "Doctors use transferrin saturation to help identify iron deficiency and iron overload. It is especially important when screening for hereditary hemochromatosis, which causes the body to absorb too much iron.",
+          "resultMeaningAndLimits": "Low saturation suggests iron deficiency, while high saturation raises concern for iron overload. Because it changes through the day and with recent intake, it is usually interpreted alongside ferritin. A result outside the expected range should be discussed with a doctor, who may order further tests.",
+          "possibleConditions": [
+            "Iron deficiency",
+            "Hemochromatosis"
+          ]
+        },
+        {
+          "sourceNumber": 99,
+          "name": "UIBC",
+          "measurementType": "Measured",
+          "whatItMeasures": "Unsaturated iron-binding capacity, or UIBC, measures the part of transferrin that is still available to bind iron. It is calculated as total iron-binding capacity minus serum iron. It shows how much transport capacity remains unused.",
+          "whyYouMightNeedIt": "Doctors use UIBC together with serum iron and TIBC to evaluate iron deficiency and iron overload. It helps provide a complete picture of how iron is being carried in the blood.",
+          "resultMeaningAndLimits": "A high UIBC suggests iron deficiency, when transferrin has many unused binding sites. A low UIBC can occur with iron overload or with inflammation. Results are interpreted with other iron markers and clinical findings, and a result outside the expected range should be discussed with a doctor.",
+          "possibleConditions": [
+            "Iron deficiency",
+            "Iron overload"
+          ]
+        },
+        {
+          "sourceNumber": 100,
+          "name": "Vitamin B12",
+          "measurementType": "Measured",
+          "whatItMeasures": "Vitamin B12, also called cobalamin, is a nutrient needed for nerve function, DNA synthesis, and red blood cell production. The body stores it in the liver for years, so deficiency develops slowly. This test measures B12 in your blood.",
+          "whyYouMightNeedIt": "Doctors order B12 tests to evaluate anemia, numbness or tingling in the hands and feet, memory problems, and fatigue. People at higher risk include those on a vegetarian or vegan diet, people taking metformin or acid-reducing medication long term, and people with digestive or absorption problems.",
+          "resultMeaningAndLimits": "Low B12 indicates deficiency, which can cause anemia and nerve damage if it is not treated. Borderline levels are sometimes checked with methylmalonic acid or homocysteine, since these rise when B12 is truly low. A result outside the expected range should be discussed with a doctor.",
+          "possibleConditions": [
+            "B12 deficiency",
+            "Anemia",
+            "Nerve damage",
+            "Fatigue"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Inflammation & blood count ratios",
+      "sourceCount": 15,
+      "tests": [
+        {
+          "sourceNumber": 101,
+          "name": "RDW/MCV ratio",
+          "measurementType": "Calculated",
+          "whatItMeasures": "The RDW/MCV ratio is calculated by dividing red cell size variation by average red cell size. It is a derived value rather than a separate measurement, and it is based on two values in the complete blood count. It is used as a supporting measure in anemia evaluation.",
+          "whyYouMightNeedIt": "Some doctors use this ratio as an additional clue when working out the cause of anemia. It can help point toward certain types of anemia when interpreted with the individual values.",
+          "resultMeaningAndLimits": "This ratio has limited value on its own and is most useful when reviewed alongside RDW, MCV, hemoglobin, and clinical symptoms. It is not a diagnosis. A result outside the expected range should be discussed with a doctor, who will decide whether further tests are needed.",
+          "possibleConditions": [
+            "Iron deficiency anemia",
+            "Thalassemia trait"
+          ]
+        },
+        {
+          "sourceNumber": 102,
+          "name": "hs-CRP",
+          "measurementType": "Measured",
+          "whatItMeasures": "High-sensitivity C-reactive protein, or hs-CRP, is a protein made by the liver in response to inflammation. This sensitive version of the test can detect low levels of inflammation that affect the blood vessels. It is a measure of systemic inflammation, not a specific disease marker.",
+          "whyYouMightNeedIt": "Doctors use hs-CRP to help assess cardiovascular risk in people who do not have an acute illness, and to look for inflammation when symptoms or other test results suggest it. It is often ordered alongside a lipid panel for a more complete picture.",
+          "resultMeaningAndLimits": "A raised hs-CRP indicates inflammation somewhere in the body but does not show where it is or what is causing it. Infection, injury, recent illness, smoking, and obesity can all raise the value, so doctors often repeat the test after a few weeks. A result outside the expected range should be discussed with a doctor.",
+          "possibleConditions": [
+            "Heart disease risk",
+            "Chronic inflammation",
+            "Infection"
+          ]
+        },
+        {
+          "sourceNumber": 103,
+          "name": "ESR",
+          "measurementType": "Measured",
+          "whatItMeasures": "Erythrocyte sedimentation rate, or ESR, measures how quickly red blood cells settle to the bottom of a test tube over one hour. Faster settling generally indicates the presence of inflammation. It is a simple, non-specific marker.",
+          "whyYouMightNeedIt": "Doctors order ESR to look for inflammation and to support the evaluation of autoimmune conditions such as giant cell arteritis or polymyalgia rheumatica. It is also used to monitor certain chronic inflammatory diseases over time.",
+          "resultMeaningAndLimits": "ESR rises with many conditions, including infection, cancer, pregnancy, and older age, so it does not point to a specific cause. A raised result is interpreted with symptoms, examination findings, and other tests. A result outside the expected range should be discussed with a doctor.",
+          "possibleConditions": [
+            "Inflammation",
+            "Infection",
+            "Autoimmune conditions"
+          ]
+        },
+        {
+          "sourceNumber": 104,
+          "name": "Ferritin-to-Albumin Ratio",
+          "measurementType": "Calculated",
+          "whatItMeasures": "This ratio is calculated by dividing ferritin by albumin. It is a derived value rather than a separate measurement. It combines a measure of iron stores with a measure of nutritional and inflammatory status.",
+          "whyYouMightNeedIt": "Some researchers and clinicians use this ratio as a marker of inflammation and nutritional status. It is considered when ferritin is raised and the cause, such as inflammation or iron overload, is unclear.",
+          "resultMeaningAndLimits": "A higher ratio can suggest inflammation or a nutritional problem alongside iron stores. The result is interpreted with the individual ferritin and albumin values, other iron tests, and clinical context. It is not a diagnosis on its own.",
+          "possibleConditions": [
+            "Chronic inflammation",
+            "Infection"
+          ]
+        },
+        {
+          "sourceNumber": 105,
+          "name": "hsCRP-to-Albumin Ratio (CAR)",
+          "measurementType": "Calculated",
+          "whatItMeasures": "The C-reactive protein to albumin ratio, or CAR, is calculated by dividing hs-CRP by albumin. It is a derived value rather than a separate measurement. It combines a sensitive measure of inflammation with a measure of nutritional and liver status.",
+          "whyYouMightNeedIt": "Some researchers and clinicians use this ratio as a marker of inflammation and nutritional status. It is considered when inflammation needs to be interpreted alongside protein status.",
+          "resultMeaningAndLimits": "A higher ratio suggests inflammation together with lower albumin, which is generally associated with a less favorable clinical picture. The result is interpreted with the individual hs-CRP and albumin values and clinical context. It is not a diagnosis on its own.",
+          "possibleConditions": [
+            "Chronic inflammation",
+            "Heart disease risk"
+          ]
+        },
+        {
+          "sourceNumber": 106,
+          "name": "Lymphocyte-to-Monocyte Ratio (LMR)",
+          "measurementType": "Calculated",
+          "whatItMeasures": "This ratio is calculated from lymphocyte and monocyte counts in the complete blood count. It is a derived value rather than a separate measurement. It is used as an inflammation-related marker in some research and clinical settings.",
+          "whyYouMightNeedIt": "Some researchers and clinicians use this ratio alongside other blood count results to help describe inflammation. It is usually considered together with the full blood count rather than alone.",
+          "resultMeaningAndLimits": "The ratio is influenced by changes in both lymphocyte and monocyte counts, so it is interpreted with the full blood count, symptoms, and clinical context. It is not a diagnosis. A result that raises concern should be discussed with a doctor.",
+          "possibleConditions": [
+            "Chronic inflammation",
+            "Infection"
+          ]
+        },
+        {
+          "sourceNumber": 107,
+          "name": "Monocyte-to-HDL Ratio (MHR)",
+          "measurementType": "Calculated",
+          "whatItMeasures": "This ratio is calculated by dividing monocyte count by HDL cholesterol. It is a derived value rather than a separate measurement. It combines a measure of immune activity with a protective lipid measure.",
+          "whyYouMightNeedIt": "Some researchers use this ratio as a marker that brings together inflammation and cardiovascular risk. It is considered when both immune activity and lipid status are being assessed.",
+          "resultMeaningAndLimits": "A higher ratio suggests more immune activity relative to protective HDL, which is associated with higher cardiovascular risk in some studies. The result is interpreted with the individual values and clinical context. It is not a diagnosis.",
+          "possibleConditions": [
+            "Heart disease risk",
+            "Inflammation"
+          ]
+        },
+        {
+          "sourceNumber": 108,
+          "name": "Monocyte-to-Lymphocyte Ratio (MLR)",
+          "measurementType": "Calculated",
+          "whatItMeasures": "This ratio is calculated from monocyte and lymphocyte counts in the complete blood count. It is a derived value rather than a separate measurement. It is used as an inflammation-related marker in some settings.",
+          "whyYouMightNeedIt": "Some researchers and clinicians use this ratio alongside other blood count results to describe inflammatory status. It is usually considered together with the full blood count.",
+          "resultMeaningAndLimits": "A higher ratio can reflect a shift toward innate immune activity, which is often seen with inflammation. The result is interpreted with the full blood count, symptoms, and clinical context. It is not a diagnosis.",
+          "possibleConditions": [
+            "Chronic inflammation",
+            "Infection"
+          ]
+        },
+        {
+          "sourceNumber": 109,
+          "name": "Neutrophil-to-HDL Cholesterol Ratio (NHR)",
+          "measurementType": "Calculated",
+          "whatItMeasures": "This ratio is calculated by dividing neutrophil count by HDL cholesterol. It is a derived value rather than a separate measurement. It combines a measure of immune activity with a protective cholesterol measure.",
+          "whyYouMightNeedIt": "Some researchers use this ratio as a marker that brings together inflammation and cardiovascular risk. It is considered when both immune and lipid status are being reviewed.",
+          "resultMeaningAndLimits": "A higher ratio suggests more neutrophil activity relative to protective HDL, which is associated with higher cardiovascular risk in some studies. The result is interpreted with the individual values and clinical context. It is not a diagnosis.",
+          "possibleConditions": [
+            "Heart disease risk",
+            "Metabolic inflammation"
+          ]
+        },
+        {
+          "sourceNumber": 110,
+          "name": "Neutrophil-to-Lymphocyte Ratio (NLR)",
+          "measurementType": "Calculated",
+          "whatItMeasures": "This ratio is calculated by dividing neutrophil count by lymphocyte count from the complete blood count. It is a derived value rather than a separate measurement. It is used as an inflammation-related marker in research and some clinical settings.",
+          "whyYouMightNeedIt": "Some researchers and clinicians use this ratio alongside other blood count results to describe inflammatory or stress responses. It is usually considered together with the full blood count.",
+          "resultMeaningAndLimits": "A higher ratio can reflect stress, infection, or inflammation, and it is also influenced by steroid use and other factors. The result is interpreted with the full blood count, symptoms, and clinical context. It is not a diagnosis.",
+          "possibleConditions": [
+            "Systemic inflammation",
+            "Infection",
+            "Physical stress"
+          ]
+        },
+        {
+          "sourceNumber": 111,
+          "name": "Neutrophil-to-Lymphocyte-Platelet Ratio (NLPR)",
+          "measurementType": "Calculated",
+          "whatItMeasures": "This value combines neutrophil, lymphocyte, and platelet counts from the complete blood count into a single calculated number. It is a derived value rather than a separate measurement. It is used as an inflammation-related marker in some research settings.",
+          "whyYouMightNeedIt": "Some researchers use this combined value alongside other blood count results to describe inflammatory activity. It is usually considered together with the full blood count rather than alone.",
+          "resultMeaningAndLimits": "The value reflects several blood cell types at once, so it is interpreted with the full blood count, symptoms, and clinical context. It is not a diagnosis. A result that raises concern should be discussed with a doctor.",
+          "possibleConditions": [
+            "Systemic inflammation",
+            "Infection"
+          ]
+        },
+        {
+          "sourceNumber": 112,
+          "name": "Platelet-to-Lymphocyte Ratio (PLR)",
+          "measurementType": "Calculated",
+          "whatItMeasures": "This ratio is calculated by dividing platelet count by lymphocyte count from the complete blood count. It is a derived value rather than a separate measurement. It is used as an inflammation-related marker in some research settings.",
+          "whyYouMightNeedIt": "Some researchers and clinicians use this ratio alongside other blood count results to describe inflammatory status. It is usually considered together with the full blood count.",
+          "resultMeaningAndLimits": "A higher ratio can reflect inflammation or reduced lymphocyte activity, and it is interpreted with the full blood count, symptoms, and clinical context. It is not a diagnosis.",
+          "possibleConditions": [
+            "Systemic inflammation",
+            "Heart disease risk"
+          ]
+        },
+        {
+          "sourceNumber": 113,
+          "name": "Platelet-to-WBC Ratio (PWR)",
+          "measurementType": "Calculated",
+          "whatItMeasures": "This ratio is calculated by dividing platelet count by white blood cell count from the complete blood count. It is a derived value rather than a separate measurement. It is used as an inflammation-related marker in some settings.",
+          "whyYouMightNeedIt": "Some researchers use this ratio alongside other blood count results to describe inflammatory status. It is usually considered together with the full blood count.",
+          "resultMeaningAndLimits": "The ratio depends on both platelet and white cell counts, so it is interpreted with the full blood count, symptoms, and clinical context. It is not a diagnosis.",
+          "possibleConditions": [
+            "Inflammation",
+            "Infection"
+          ]
+        },
+        {
+          "sourceNumber": 114,
+          "name": "Systemic Immune-Inflammation Index",
+          "measurementType": "Calculated",
+          "whatItMeasures": "The Systemic Immune-Inflammation Index, or SII, is calculated from neutrophil, lymphocyte, and platelet counts in the complete blood count. It is a derived value rather than a separate measurement. It is used as an inflammation-related marker in research and some clinical settings.",
+          "whyYouMightNeedIt": "Some researchers use this index alongside other blood count results to describe the overall inflammatory and immune balance. It is usually considered together with the full blood count.",
+          "resultMeaningAndLimits": "A higher index can reflect systemic inflammation, and it is interpreted with the full blood count, symptoms, and clinical context. It is not a diagnosis on its own.",
+          "possibleConditions": [
+            "Systemic inflammation",
+            "Heart disease risk"
+          ]
+        },
+        {
+          "sourceNumber": 115,
+          "name": "Systemic Inflammation Response Index (SIRI)",
+          "measurementType": "Calculated",
+          "whatItMeasures": "The Systemic Inflammation Response Index, or SIRI, is calculated from neutrophil, monocyte, and lymphocyte counts in the complete blood count. It is a derived value rather than a separate measurement. It is used as an inflammation-related marker in research settings.",
+          "whyYouMightNeedIt": "Some researchers use this index alongside other blood count results to describe the balance between inflammatory and immune cells. It is usually considered together with the full blood count.",
+          "resultMeaningAndLimits": "A higher index can reflect inflammation, and it is interpreted with the full blood count, symptoms, and clinical context. It is not a diagnosis on its own.",
+          "possibleConditions": [
+            "Systemic inflammation",
+            "Infection"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Autoimmunity & joints",
+      "sourceCount": 2,
+      "tests": [
+        {
+          "sourceNumber": 116,
+          "name": "Rheumatoid factor",
+          "measurementType": "Measured",
+          "whatItMeasures": "Rheumatoid factor is an antibody that can be present in people with autoimmune conditions, most commonly rheumatoid arthritis. This test detects whether it is present in your blood. It is one of several tests used in evaluating inflammatory joint disease.",
+          "whyYouMightNeedIt": "Doctors often order this test when someone has joint pain, swelling, or morning stiffness lasting several weeks. It may also be used to help monitor a condition that has already been diagnosed.",
+          "resultMeaningAndLimits": "A positive result can occur in people who do not have arthritis, and a negative result does not rule it out. Doctors interpret it together with symptoms, a physical examination, and other antibody tests such as anti-CCP. The result is one piece of information, not a diagnosis.",
+          "possibleConditions": [
+            "Rheumatoid arthritis",
+            "Sjögren's syndrome",
+            "Autoimmune conditions"
+          ]
+        },
+        {
+          "sourceNumber": 117,
+          "name": "Anti-CCP antibodies",
+          "measurementType": "Measured",
+          "whatItMeasures": "Anti-cyclic citrullinated peptide antibodies, or anti-CCP, are immune proteins that are highly associated with rheumatoid arthritis. This test detects whether these antibodies are present in your blood. It is one of the more specific tests for rheumatoid arthritis.",
+          "whyYouMightNeedIt": "Doctors order anti-CCP to help evaluate joint pain and swelling, especially in people who may have early rheumatoid arthritis. It helps support the diagnosis and can help predict how the disease may progress.",
+          "resultMeaningAndLimits": "A positive result is strongly associated with rheumatoid arthritis, but it must be interpreted with symptoms and physical examination. Some people with the disease test negative, and a small number without arthritis test positive. A result outside the expected range should be discussed with a doctor, who will consider the full clinical picture.",
+          "possibleConditions": [
+            "Rheumatoid arthritis",
+            "Early joint damage"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bone & muscle",
+      "sourceCount": 3,
+      "tests": [
+        {
+          "sourceNumber": 118,
+          "name": "Parathyroid hormone (PTH)",
+          "measurementType": "Measured",
+          "whatItMeasures": "Parathyroid hormone, or PTH, is made by the parathyroid glands in the neck. It regulates calcium and phosphorus in the blood by acting on the bones, kidneys, and intestines. This test measures PTH to help assess calcium balance.",
+          "whyYouMightNeedIt": "Doctors order PTH to investigate high or low calcium, bone disorders, and kidney conditions. It helps determine whether abnormal calcium is caused by the parathyroid glands or by another problem.",
+          "resultMeaningAndLimits": "High PTH with high calcium suggests overactive parathyroid glands, while high PTH with normal or low calcium can point to vitamin D deficiency or kidney disease. Low PTH can indicate a problem with the parathyroid glands or high calcium from other causes. The result is interpreted with calcium, vitamin D, and kidney function.",
+          "possibleConditions": [
+            "Hyperparathyroidism",
+            "Vitamin D deficiency",
+            "Osteoporosis",
+            "Kidney disease"
+          ]
+        },
+        {
+          "sourceNumber": 119,
+          "name": "Creatine kinase (CK)",
+          "measurementType": "Measured",
+          "whatItMeasures": "Creatine kinase, or CK, is an enzyme found mainly in skeletal muscle and heart muscle. When muscle is damaged, CK leaks into the blood. This test measures CK to help detect muscle injury.",
+          "whyYouMightNeedIt": "Doctors order CK to evaluate muscle damage, such as from rhabdomyolysis, strenuous exercise, or injury. It is also checked when someone has muscle pain or weakness, especially if they take statin medications.",
+          "resultMeaningAndLimits": "Markedly raised CK suggests significant muscle damage and can affect the kidneys, so it needs prompt attention. Mild elevations can follow intense exercise and are often temporary. A result outside the expected range should be discussed with a doctor, who will consider symptoms and medications.",
+          "possibleConditions": [
+            "Muscle injury",
+            "Statin side effects",
+            "Heavy exercise",
+            "Muscle disease"
+          ]
+        },
+        {
+          "sourceNumber": 120,
+          "name": "Phosphorus",
+          "measurementType": "Measured",
+          "whatItMeasures": "Phosphorus is a mineral that works with calcium to build bone and supports energy production and cell membrane function. It is mostly stored in bone and cells. This test measures the phosphate level in your blood.",
+          "whyYouMightNeedIt": "Doctors order phosphorus tests to evaluate bone health, kidney function, and calcium balance. They are often checked in people with kidney disease, vitamin D problems, or abnormal parathyroid function.",
+          "resultMeaningAndLimits": "High phosphorus is most often linked to reduced kidney clearance, while low phosphorus can occur with malnutrition, vitamin D problems, or certain medications. Results are interpreted with calcium and kidney function. A result outside the expected range should be discussed with a doctor.",
+          "possibleConditions": [
+            "Kidney disease",
+            "Parathyroid disorders",
+            "Bone disorders"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Pancreas",
+      "sourceCount": 2,
+      "tests": [
+        {
+          "sourceNumber": 121,
+          "name": "Amylase",
+          "measurementType": "Measured",
+          "whatItMeasures": "Amylase is an enzyme made mainly by the pancreas and salivary glands that helps break down starch. When the pancreas is inflamed or damaged, amylase leaks into the blood. This test measures amylase to help evaluate pancreatic problems.",
+          "whyYouMightNeedIt": "Doctors order amylase when someone has sudden upper abdominal pain that may suggest pancreatitis. It may also be checked in people with symptoms of gallbladder or bowel disease.",
+          "resultMeaningAndLimits": "Raised amylase can support a diagnosis of pancreatitis, but it can also rise with kidney disease, salivary gland problems, or some other conditions. Lipase is usually more specific for the pancreas and is often checked alongside it. A result outside the expected range should be discussed with a doctor, who will consider symptoms and imaging.",
+          "possibleConditions": [
+            "Pancreatitis",
+            "Salivary gland problems",
+            "Gallstones"
+          ]
+        },
+        {
+          "sourceNumber": 122,
+          "name": "Lipase",
+          "measurementType": "Measured",
+          "whatItMeasures": "Lipase is an enzyme made by the pancreas that breaks down dietary fats. It is more specific to the pancreas than amylase. This test measures lipase in your blood to help assess pancreatic inflammation or injury.",
+          "whyYouMightNeedIt": "Doctors order lipase when someone has upper abdominal pain that may suggest acute pancreatitis. It is one of the most reliable blood tests for diagnosing pancreatitis when symptoms are present.",
+          "resultMeaningAndLimits": "Lipase levels typically rise to at least three times the upper limit of the expected range in acute pancreatitis. Kidney disease and some medications can also raise the value. A result outside the expected range with suspicious symptoms should be discussed with a doctor promptly.",
+          "possibleConditions": [
+            "Pancreatitis",
+            "Pancreatic disease"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Prostate",
+      "sourceCount": 3,
+      "tests": [
+        {
+          "sourceNumber": 123,
+          "name": "Free PSA",
+          "measurementType": "Measured",
+          "whatItMeasures": "Free prostate-specific antigen, or free PSA, is the unbound portion of PSA in the blood. PSA is a protein made by the prostate gland. This test measures free PSA, which is usually reviewed together with total PSA.",
+          "whyYouMightNeedIt": "Doctors use free PSA in men whose total PSA is raised, to help judge whether further evaluation is needed. The proportion of free PSA can help distinguish between benign prostate causes and cancer.",
+          "resultMeaningAndLimits": "A lower proportion of free PSA compared with total PSA is associated with a higher concern for prostate cancer. The result is interpreted with age, physical examination, imaging, and other risk factors. A result outside the expected range should be discussed with a doctor, who will decide whether further evaluation is needed.",
+          "possibleConditions": [
+            "Enlarged prostate (BPH)",
+            "Prostate cancer risk",
+            "Prostatitis"
+          ]
+        },
+        {
+          "sourceNumber": 124,
+          "name": "Total PSA",
+          "measurementType": "Measured",
+          "whatItMeasures": "Prostate-specific antigen, or PSA, is a protein made by the prostate gland. It is normally present in small amounts in the blood. This test measures total PSA and is used to evaluate and monitor the prostate.",
+          "whyYouMightNeedIt": "Doctors use PSA in men to help evaluate prostate health, including screening for prostate cancer and monitoring known prostate conditions. It is often discussed as part of a shared decision between a doctor and patient.",
+          "resultMeaningAndLimits": "Higher PSA can reflect prostate cancer, enlargement of the prostate, prostatitis, or recent procedures or ejaculation. Age and infection also affect the result. A raised PSA is a signal to discuss with a doctor, not a diagnosis, and it is usually followed by repeat testing or further assessment.",
+          "possibleConditions": [
+            "Enlarged prostate (BPH)",
+            "Prostate cancer risk",
+            "Prostatitis"
+          ]
+        },
+        {
+          "sourceNumber": 125,
+          "name": "Free / total PSA",
+          "measurementType": "Calculated",
+          "whatItMeasures": "This ratio is calculated by dividing free PSA by total PSA. It is a derived value rather than a separate measurement. It shows what proportion of PSA in the blood is in the unbound form.",
+          "whyYouMightNeedIt": "Doctors use this ratio in men with an abnormal total PSA to help decide whether further evaluation, such as a biopsy, is needed. It can help distinguish benign prostate causes from cancer.",
+          "resultMeaningAndLimits": "A lower proportion of free PSA is more often associated with prostate cancer, while a higher proportion is more often associated with benign enlargement. The ratio is interpreted with age, physical examination, imaging, and other risk factors. A result that raises concern should be discussed with a doctor.",
+          "possibleConditions": [
+            "Prostate cancer risk",
+            "Enlarged prostate (BPH)"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tumor markers",
+      "sourceCount": 4,
+      "tests": [
+        {
+          "sourceNumber": 126,
+          "name": "AFP",
+          "measurementType": "Measured",
+          "whatItMeasures": "Alpha-fetoprotein, or AFP, is a protein made by the fetal liver during pregnancy. In adults it is produced only in small amounts, but it can rise with certain liver and germ cell tumors. This test measures AFP in your blood.",
+          "whyYouMightNeedIt": "Doctors use AFP in pregnancy screening to help assess the risk of certain fetal conditions. It is also used to monitor certain liver and germ cell cancers in people who have been diagnosed with them.",
+          "resultMeaningAndLimits": "Raised AFP has many possible causes, including pregnancy, liver disease, and some tumors, so it is not used alone to diagnose cancer. A result outside the expected range should be discussed with a doctor, who will interpret it with clinical context and imaging.",
+          "possibleConditions": [
+            "Liver cancer",
+            "Germ cell tumors",
+            "Chronic liver disease"
+          ]
+        },
+        {
+          "sourceNumber": 127,
+          "name": "CEA",
+          "measurementType": "Measured",
+          "whatItMeasures": "Carcinoembryonic antigen, or CEA, is a protein that can be found in the blood and is often raised in some cancers, particularly of the colon, rectum, and other digestive organs. This test measures CEA in your blood.",
+          "whyYouMightNeedIt": "Doctors use CEA mainly to monitor known colorectal and certain other cancers after treatment, to check whether the cancer is returning. It is not generally used to screen the general population.",
+          "resultMeaningAndLimits": "A rising CEA over time can suggest that a cancer is active or returning, while a falling level suggests a response to treatment. CEA can also be raised by smoking, inflammation, and some benign conditions, so it is not used alone to diagnose cancer. A result outside the expected range should be discussed with a doctor.",
+          "possibleConditions": [
+            "Colorectal cancer",
+            "Other cancers",
+            "Smoking-related changes"
+          ]
+        },
+        {
+          "sourceNumber": 128,
+          "name": "CA 19-9",
+          "measurementType": "Measured",
+          "whatItMeasures": "CA 19-9 is a carbohydrate antigen that can be raised in the blood in conditions affecting the pancreas, bile ducts, and some digestive organs. This test measures the level of CA 19-9 in your blood. It is a tumor-associated marker, not a diagnostic test on its own.",
+          "whyYouMightNeedIt": "Doctors use CA 19-9 mainly to monitor known pancreatic or biliary cancers and to assess response to treatment. It may also be used to follow people with certain digestive conditions.",
+          "resultMeaningAndLimits": "Raised CA 19-9 can occur with pancreatic and biliary cancers, but also with bile duct blockage, inflammation, and liver disease. It is not reliable for screening because many people without cancer have raised values. A result outside the expected range should be discussed with a doctor, who will consider imaging and other findings.",
+          "possibleConditions": [
+            "Pancreatic cancer",
+            "Bile duct disease",
+            "Pancreatitis"
+          ]
+        },
+        {
+          "sourceNumber": 129,
+          "name": "CA 15-3",
+          "measurementType": "Measured",
+          "whatItMeasures": "CA 15-3 is a glycoprotein that can be raised in the blood in some breast conditions. This test measures its level in your blood. It is a tumor-associated marker and is not used to diagnose breast cancer on its own.",
+          "whyYouMightNeedIt": "Doctors use CA 15-3 mainly to monitor known breast cancer after treatment and to watch for recurrence. It is not generally used for screening in people without a cancer diagnosis.",
+          "resultMeaningAndLimits": "Raised CA 15-3 can occur with breast cancer, but also with benign breast conditions, pregnancy, and other diseases. A rising trend over time is more informative than a single value. A result outside the expected range should be discussed with a doctor, who will review it alongside imaging.",
+          "possibleConditions": [
+            "Breast cancer monitoring",
+            "Benign breast or liver conditions"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Complete blood count (CBC)",
+      "sourceCount": 16,
+      "tests": [
+        {
+          "sourceNumber": 130,
+          "name": "Basophils (count / %)",
+          "measurementType": null,
+          "whatItMeasures": "Basophils are a type of white blood cell involved in allergic and inflammatory responses. This test measures how many are present, either as a number or as a share of all white blood cells. It is one component of the complete blood count (CBC).",
+          "whyYouMightNeedIt": "Doctors use basophil counts as part of a complete blood count to screen for infection, anemia, allergies, and blood disorders. It helps give a fuller picture of immune health alongside the other white cell types.",
+          "resultMeaningAndLimits": "Basophils normally make up a very small share of white blood cells, so small changes are common and rarely meaningful alone. A result outside the expected range is discussed with a doctor, who reviews it with the rest of the CBC and your symptoms. It does not identify a specific condition on its own.",
+          "possibleConditions": [
+            "Allergies",
+            "Chronic inflammation",
+            "Blood disorders"
+          ]
+        },
+        {
+          "sourceNumber": 131,
+          "name": "Eosinophils (count / %)",
+          "measurementType": null,
+          "whatItMeasures": "Eosinophils are white blood cells that respond to allergies, parasitic infections, and some inflammatory conditions. This test measures how many are present, as a number or a share of white blood cells. It is part of the complete blood count.",
+          "whyYouMightNeedIt": "Doctors order eosinophil counts to help evaluate allergic conditions, asthma, skin problems such as eczema, drug reactions, and unexplained fatigue. It is often reviewed when there are signs of an allergic or parasitic cause.",
+          "resultMeaningAndLimits": "Eosinophil levels rise and fall with allergies, certain medications such as steroids, and infections, so a single result is often repeated. A raised count is a signal to discuss with a doctor, who will consider symptoms and recent medications. It does not identify the exact cause on its own.",
+          "possibleConditions": [
+            "Allergies",
+            "Asthma",
+            "Parasitic infection"
+          ]
+        },
+        {
+          "sourceNumber": 132,
+          "name": "Hematocrit",
+          "measurementType": null,
+          "whatItMeasures": "Hematocrit is the percentage of your blood volume made up of red blood cells. It is one of the core measurements in a complete blood count. This test helps show how much of your blood is available to carry oxygen.",
+          "whyYouMightNeedIt": "Doctors use hematocrit to screen for anemia, which can cause fatigue, pale skin, and breathlessness. It is also used to check for dehydration, which can raise the value, and for conditions that increase red cell production.",
+          "resultMeaningAndLimits": "Low hematocrit usually points toward anemia, while high hematocrit can reflect dehydration or increased red cell production. Results are read together with hemoglobin and red cell indices, since they reflect the same picture. A result outside the expected range should be discussed with a doctor to find the cause.",
+          "possibleConditions": [
+            "Anemia",
+            "Dehydration",
+            "Polycythemia"
+          ]
+        },
+        {
+          "sourceNumber": 133,
+          "name": "Hemoglobin",
+          "measurementType": null,
+          "whatItMeasures": "Hemoglobin is the protein inside red blood cells that carries oxygen from your lungs to your tissues. This test measures how much hemoglobin is in your blood. It is one of the most common measures of overall blood health.",
+          "whyYouMightNeedIt": "Doctors order hemoglobin tests to screen for and monitor anemia, and to look into symptoms such as tiredness, shortness of breath, dizziness, or pale skin. It is also used to check for blood loss and to monitor people with long-term conditions that affect red cells.",
+          "resultMeaningAndLimits": "Low hemoglobin indicates anemia, which can have many causes such as iron deficiency, vitamin deficiency, or blood loss. High hemoglobin may reflect dehydration, smoking, living at high altitude, or other conditions. A result outside the expected range is a signal to discuss with a doctor, who will order further tests to find the cause.",
+          "possibleConditions": [
+            "Anemia",
+            "Polycythemia",
+            "Blood loss"
+          ]
+        },
+        {
+          "sourceNumber": 134,
+          "name": "Immature granulocytes",
+          "measurementType": null,
+          "whatItMeasures": "Immature granulocytes are early-stage white blood cells that are normally present in very small numbers in circulating blood. This test measures how many are present as part of the complete blood count. Their presence reflects how actively the bone marrow is producing white cells.",
+          "whyYouMightNeedIt": "Doctors may look at this value when other parts of a complete blood count are abnormal, or when there are signs of infection or inflammation. A raised level can prompt a closer review of the blood film and clinical symptoms.",
+          "resultMeaningAndLimits": "A raised immature granulocyte count can occur with infection, inflammation, pregnancy, and some blood disorders. It is a signal to discuss with a doctor, not a diagnosis, and it is always read alongside the full blood count and your symptoms. Repeat testing is often used to see whether the change persists.",
+          "possibleConditions": [
+            "Infection",
+            "Inflammation",
+            "Bone marrow disorders"
+          ]
+        },
+        {
+          "sourceNumber": 135,
+          "name": "Lymphocytes (count / %)",
+          "measurementType": null,
+          "whatItMeasures": "Lymphocytes are white blood cells that drive the body’s adaptive immune response, including antibody production and the recognition of viruses. This test measures how many are present, as a number or a share of white blood cells. It is part of the complete blood count.",
+          "whyYouMightNeedIt": "Doctors use lymphocyte counts to help evaluate viral infections, recovery from illness, immune function, and some blood disorders. Low counts can be a clue to immune problems, and high counts can accompany certain infections.",
+          "resultMeaningAndLimits": "Lymphocyte counts vary with viral infections, stress, recent illness, the time of day, and steroid use, so they are often interpreted in context. A result outside the expected range is discussed with a doctor, who will review it with the other CBC values and your symptoms. It does not identify a specific cause by itself.",
+          "possibleConditions": [
+            "Viral infection",
+            "Immune disorders",
+            "Blood cancers"
+          ]
+        },
+        {
+          "sourceNumber": 136,
+          "name": "MCH",
+          "measurementType": null,
+          "whatItMeasures": "Mean corpuscular hemoglobin, or MCH, is the average amount of hemoglobin contained in one red blood cell. It is calculated from the red blood cell count and hemoglobin value, so it does not require a separate sample. It is part of the complete blood count.",
+          "whyYouMightNeedIt": "Doctors use MCH along with other red cell measures to help classify anemia. It shows whether red cells are carrying normal amounts of hemoglobin, which helps guide which tests to order next.",
+          "resultMeaningAndLimits": "MCH is most useful when read alongside MCV and hemoglobin, since they describe the same red cells from different angles. A result outside the expected range is a signal to discuss with a doctor, who will interpret it with the full picture. It does not diagnose a cause on its own.",
+          "possibleConditions": [
+            "Iron deficiency anemia",
+            "B12 or folate deficiency"
+          ]
+        },
+        {
+          "sourceNumber": 137,
+          "name": "MCHC",
+          "measurementType": null,
+          "whatItMeasures": "Mean corpuscular hemoglobin concentration, or MCHC, measures the average concentration of hemoglobin within a given volume of red blood cells. It is calculated from other values in the complete blood count, so no separate sample is needed.",
+          "whyYouMightNeedIt": "Doctors use MCHC to help understand the type of anemia a person may have, and whether red cells are filled with normal amounts of hemoglobin. It is often reviewed when hemoglobin or other red cell indices are abnormal.",
+          "resultMeaningAndLimits": "MCHC is usually interpreted together with MCV, MCH, and hemoglobin rather than on its own. Low values can suggest iron deficiency, while high values are less common and can reflect specific conditions. A result outside the expected range should be discussed with a doctor, who will decide whether further testing is needed.",
+          "possibleConditions": [
+            "Iron deficiency anemia",
+            "Hereditary spherocytosis"
+          ]
+        },
+        {
+          "sourceNumber": 138,
+          "name": "MCV",
+          "measurementType": null,
+          "whatItMeasures": "Mean corpuscular volume, or MCV, is the average size of a red blood cell. It is calculated as part of the complete blood count and helps describe the size of cells circulating in your blood. It is one of the first measures reviewed when anemia is being evaluated.",
+          "whyYouMightNeedIt": "Doctors order MCV to help classify anemia as small-cell, normal-cell, or large-cell, which narrows down the likely cause. It is especially useful when a person has fatigue, pale skin, or abnormal blood counts.",
+          "resultMeaningAndLimits": "Low MCV often points toward iron deficiency or some forms of thalassemia, while high MCV can be linked to vitamin B12 or folate deficiency, liver disease, alcohol use, or certain medications. A result outside the expected range should be discussed with a doctor, who will order further tests to confirm the cause.",
+          "possibleConditions": [
+            "Iron deficiency anemia",
+            "B12 or folate deficiency",
+            "Thalassemia trait"
+          ]
+        },
+        {
+          "sourceNumber": 139,
+          "name": "Monocytes (count / %)",
+          "measurementType": null,
+          "whatItMeasures": "Monocytes are white blood cells that clear damaged cells and help the immune system fight infection. This test measures how many are present, as a number or a share of white blood cells. It is part of the complete blood count.",
+          "whyYouMightNeedIt": "Doctors use monocyte counts to help evaluate ongoing infections, inflammation, recovery after illness, and some blood disorders. It is reviewed as part of the full blood count rather than on its own.",
+          "resultMeaningAndLimits": "Monocyte levels can rise during chronic infection, inflammatory conditions, and recovery from illness. A result outside the expected range is a signal to discuss with a doctor, who will consider the other white cell values and your symptoms. It is not a diagnosis by itself.",
+          "possibleConditions": [
+            "Chronic infection",
+            "Inflammation",
+            "Blood disorders"
+          ]
+        },
+        {
+          "sourceNumber": 140,
+          "name": "MPV",
+          "measurementType": null,
+          "whatItMeasures": "Mean platelet volume, or MPV, is the average size of platelets, the small cell fragments that help blood clot. It is calculated during a complete blood count. Platelet size can reflect how quickly the bone marrow is producing new platelets.",
+          "whyYouMightNeedIt": "Doctors may review MPV when evaluating a low or high platelet count, or when there are concerns about clotting or bleeding. It helps show whether platelets are being produced at a normal or accelerated rate.",
+          "resultMeaningAndLimits": "Larger platelets generally indicate faster platelet production, while smaller platelets can suggest reduced production. MPV has limited meaning on its own and is interpreted alongside the platelet count. A result outside the expected range should be discussed with a doctor.",
+          "possibleConditions": [
+            "Platelet disorders",
+            "Bleeding or clotting risk"
+          ]
+        },
+        {
+          "sourceNumber": 141,
+          "name": "Neutrophils (count / %)",
+          "measurementType": null,
+          "whatItMeasures": "Neutrophils are the most common type of white blood cell and are often the first responders to bacterial infection. This test measures how many are present, as a number or a share of white blood cells. It is part of the complete blood count.",
+          "whyYouMightNeedIt": "Doctors use neutrophil counts to evaluate bacterial infections, inflammation, and bone marrow function. They are also used to monitor people taking certain medications that can affect white cell production.",
+          "resultMeaningAndLimits": "Neutrophil counts rise with bacterial infections, stress, smoking, pregnancy, and steroid use, and they can fall with some viral infections or medications. A result outside the expected range is a signal to discuss with a doctor, who will consider symptoms and the other CBC values. It does not identify a specific infection on its own.",
+          "possibleConditions": [
+            "Bacterial infection",
+            "Inflammation",
+            "Bone marrow disorders"
+          ]
+        },
+        {
+          "sourceNumber": 142,
+          "name": "Platelet count",
+          "measurementType": null,
+          "whatItMeasures": "Platelets are small cell fragments that help blood clot and stop bleeding. This test measures how many platelets are present in your blood. It is part of the complete blood count and is one of the most common blood tests.",
+          "whyYouMightNeedIt": "Doctors order a platelet count to look into easy bruising, bleeding gums, heavy menstrual bleeding, or unusual clotting. It is also used to monitor people taking certain medications and those with conditions that can affect platelets.",
+          "resultMeaningAndLimits": "A low platelet count increases the risk of bleeding, while a high count can be reactive to infection, inflammation, or blood loss. Results can be affected by medications, infections, and how the sample was handled. A result outside the expected range is discussed with a doctor, who may repeat the test or order further evaluation.",
+          "possibleConditions": [
+            "Bleeding disorders",
+            "Clotting risk",
+            "Bone marrow disorders"
+          ]
+        },
+        {
+          "sourceNumber": 143,
+          "name": "RBC count",
+          "measurementType": null,
+          "whatItMeasures": "Red blood cell count measures how many red blood cells are present in a sample of your blood. Red cells carry oxygen throughout the body. This test is part of the complete blood count and is read with hemoglobin and hematocrit.",
+          "whyYouMightNeedIt": "Doctors order an RBC count to screen for anemia, which can cause fatigue, weakness, and breathlessness. It is also used to check for conditions that increase red cell production, such as chronic lung disease or dehydration.",
+          "resultMeaningAndLimits": "A low red cell count suggests anemia, while a high count can reflect dehydration, smoking, or increased red cell production. Results are interpreted together with hemoglobin and the red cell indices. A result outside the expected range should be discussed with a doctor to find the underlying cause.",
+          "possibleConditions": [
+            "Anemia",
+            "Polycythemia",
+            "Dehydration"
+          ]
+        },
+        {
+          "sourceNumber": 144,
+          "name": "RDW",
+          "measurementType": null,
+          "whatItMeasures": "Red cell distribution width, or RDW, measures how much red blood cells vary in size. It is calculated from the complete blood count and reflects how uniform your red cells are. It is often reported together with MCV.",
+          "whyYouMightNeedIt": "Doctors use RDW to help classify anemia and to detect early iron or vitamin deficiency, sometimes before other changes appear. It is commonly reviewed when hemoglobin or MCV is abnormal.",
+          "resultMeaningAndLimits": "A higher RDW means red cells vary more in size, which is often seen in iron deficiency or early vitamin B12 or folate deficiency. It is read alongside MCV and other red cell measures rather than alone. A result outside the expected range should be discussed with a doctor, who will decide whether further testing is needed.",
+          "possibleConditions": [
+            "Iron deficiency",
+            "B12 or folate deficiency",
+            "Mixed anemia"
+          ]
+        },
+        {
+          "sourceNumber": 145,
+          "name": "WBC count",
+          "measurementType": null,
+          "whatItMeasures": "White blood cell count measures the total number of white blood cells in your blood. These cells defend the body against infection and take part in inflammation and immune responses. It is part of the complete blood count and is one of the most frequently ordered tests.",
+          "whyYouMightNeedIt": "Doctors use the WBC count to screen for infection, inflammation, immune disorders, and blood conditions. It is often ordered when someone has fever, unexplained illness, or abnormal results on another blood test.",
+          "resultMeaningAndLimits": "A raised WBC count often reflects infection, inflammation, stress, smoking, or steroid use, while a low count can occur with viral infections, bone marrow problems, or some medications. The breakdown by cell type, called the differential, helps show which cells are changing. A result outside the expected range should be discussed with a doctor, who may repeat the test.",
+          "possibleConditions": [
+            "Infection",
+            "Inflammation",
+            "Immune disorders",
+            "Blood cancers"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Urinalysis",
+      "sourceCount": 11,
+      "tests": [
+        {
+          "sourceNumber": 146,
+          "name": "Urine appearance",
+          "measurementType": null,
+          "whatItMeasures": "Urine appearance describes how clear or cloudy the urine looks when examined in the laboratory. It is the visual part of a urinalysis. The appearance gives a first clue about the contents of the urine.",
+          "whyYouMightNeedIt": "Doctors use urine appearance as an initial look at the sample, since cloudy urine can point to infection, crystals, or the presence of cells, pus, or other material. It is reviewed as part of a complete urinalysis.",
+          "resultMeaningAndLimits": "Cloudy urine is common and often harmless, caused by dehydration, diet, or the presence of crystals. It can also suggest infection, so it is interpreted with the other urinalysis results and symptoms. A result that raises concern should be discussed with a doctor.",
+          "possibleConditions": [
+            "Urinary tract infection",
+            "Kidney stones",
+            "Dehydration"
+          ]
+        },
+        {
+          "sourceNumber": 147,
+          "name": "Urine bilirubin",
+          "measurementType": null,
+          "whatItMeasures": "Urine bilirubin shows whether bilirubin appears in the urine. Normally, bilirubin is not present in urine. It appears when conjugated bilirubin in the blood rises, which is usually related to liver or bile duct problems.",
+          "whyYouMightNeedIt": "Doctors use urine bilirubin to help evaluate liver disease, jaundice, and bile duct obstruction. It is often ordered together with blood bilirubin tests when someone has yellow skin, dark urine, or itching.",
+          "resultMeaningAndLimits": "A positive urine bilirubin result suggests that conjugated bilirubin is elevated in the blood. It is a useful early sign of liver or bile duct problems. It is interpreted alongside blood bilirubin results and clinical symptoms, and a result that raises concern should be discussed with a doctor.",
+          "possibleConditions": [
+            "Liver disease",
+            "Bile duct blockage"
+          ]
+        },
+        {
+          "sourceNumber": 148,
+          "name": "Urine color",
+          "measurementType": null,
+          "whatItMeasures": "Urine color describes the shade of the urine, which reflects hydration, diet, and the presence of certain substances. Pale yellow urine usually indicates good hydration, while darker urine can indicate concentration or other changes. It is part of a complete urinalysis.",
+          "whyYouMightNeedIt": "Doctors use urine color as a quick indicator of hydration and to look for unusual substances. Unexpected colors can prompt further evaluation, including checks for blood, bilirubin, or medication effects.",
+          "resultMeaningAndLimits": "Color changes are often caused by food, medications, or dehydration and are usually harmless. Persistent dark, red, or brown urine, however, is worth discussing with a doctor because it can point to blood, bilirubin, or other conditions. A result that raises concern should be reviewed.",
+          "possibleConditions": [
+            "Dehydration",
+            "Liver disease",
+            "Blood in urine"
+          ]
+        },
+        {
+          "sourceNumber": 149,
+          "name": "Urine glucose",
+          "measurementType": null,
+          "whatItMeasures": "Urine glucose shows whether sugar appears in the urine. Normally, glucose is reabsorbed by the kidneys, so it appears only when blood glucose rises above a certain level or when kidney handling is abnormal. It is part of a complete urinalysis.",
+          "whyYouMightNeedIt": "Doctors use urine glucose as a screening clue for diabetes and to help evaluate kidney glucose handling. It is often checked when someone has increased thirst, frequent urination, or unexplained weight loss.",
+          "resultMeaningAndLimits": "Glucose in urine usually means blood glucose is high enough to spill into the urine, which is a sign of poorly controlled diabetes. It can also occur in pregnancy or with certain kidney conditions. Results are interpreted with blood glucose and HbA1c, and a positive result should be discussed with a doctor.",
+          "possibleConditions": [
+            "Diabetes",
+            "Kidney tubule disorders"
+          ]
+        },
+        {
+          "sourceNumber": 150,
+          "name": "Urine ketones",
+          "measurementType": null,
+          "whatItMeasures": "Urine ketones measure ketone bodies in the urine. The body produces ketones when it burns fat for energy, which happens during fasting, low-carbohydrate eating, or when insulin is low. It is part of a complete urinalysis.",
+          "whyYouMightNeedIt": "Doctors use urine ketones to check for fasting, low-carbohydrate diets, and diabetes-related ketosis. Significant ketones with symptoms such as vomiting, abdominal pain, or confusion can indicate a serious condition called diabetic ketoacidosis.",
+          "resultMeaningAndLimits": "Small amounts of ketones can be normal during fasting or certain diets. Larger amounts, especially with high blood sugar or symptoms, need prompt medical attention. A result that raises concern should be discussed with a doctor the same day.",
+          "possibleConditions": [
+            "Diabetic ketoacidosis",
+            "Fasting or low-carb diets",
+            "Uncontrolled diabetes"
+          ]
+        },
+        {
+          "sourceNumber": 151,
+          "name": "Urine leukocyte esterase",
+          "measurementType": null,
+          "whatItMeasures": "Leukocyte esterase is an enzyme released by white blood cells. Its presence in urine suggests that white cells are present, which can indicate inflammation or infection in the urinary tract. It is a component of a complete urinalysis.",
+          "whyYouMightNeedIt": "Doctors use leukocyte esterase as a screening marker for urinary tract infection, especially when someone has burning urination, frequent urination, or lower abdominal discomfort. It is usually read together with the nitrite test.",
+          "resultMeaningAndLimits": "A positive result suggests white cells are present and raises concern for infection, but it does not confirm it on its own. Doctors consider symptoms and may order a urine culture to identify bacteria. A result that raises concern should be discussed with a doctor.",
+          "possibleConditions": [
+            "Urinary tract infection",
+            "Kidney infection"
+          ]
+        },
+        {
+          "sourceNumber": 152,
+          "name": "Urine nitrite",
+          "measurementType": null,
+          "whatItMeasures": "Urine nitrite shows whether certain bacteria that convert nitrate into nitrite are present in the urine. Most common urinary bacteria can produce nitrite, so a positive result points toward bacterial infection. It is part of a complete urinalysis.",
+          "whyYouMightNeedIt": "Doctors use urine nitrite as a screening marker for urinary tract infection. It is typically checked along with leukocyte esterase when someone has urinary symptoms.",
+          "resultMeaningAndLimits": "A positive nitrite result supports a bacterial urinary tract infection. A negative result does not rule out infection, because some bacteria do not produce nitrite. A result that raises concern should be discussed with a doctor, who may order a urine culture.",
+          "possibleConditions": [
+            "Urinary tract infection"
+          ]
+        },
+        {
+          "sourceNumber": 153,
+          "name": "Urine occult blood",
+          "measurementType": null,
+          "whatItMeasures": "Urine occult blood detects hemoglobin or red blood cells in the urine that are not visible to the naked eye. Blood in the urine can come from anywhere along the urinary tract. It is part of a complete urinalysis.",
+          "whyYouMightNeedIt": "Doctors use this test to look for kidney, bladder, or urinary tract problems, including stones, infection, and tumors. It is also used to investigate unexplained blood in the urine.",
+          "resultMeaningAndLimits": "A positive result means blood is present in the urine and needs evaluation, since it can come from infection, stones, or other urinary tract disease. Menstruation and strenuous exercise can cause temporary positive results. A result that raises concern should be discussed with a doctor, who may repeat the test.",
+          "possibleConditions": [
+            "Kidney stones",
+            "Urinary tract infection",
+            "Kidney disease"
+          ]
+        },
+        {
+          "sourceNumber": 154,
+          "name": "Urine pH",
+          "measurementType": null,
+          "whatItMeasures": "Urine pH measures how acidic or alkaline the urine is. The kidneys adjust urine pH to help maintain the body’s acid-base balance. Urine pH is influenced by diet, medications, and some infections. It is part of a complete urinalysis.",
+          "whyYouMightNeedIt": "Doctors use urine pH to help assess the risk of kidney stones, which form more easily in certain urine pH ranges, and to evaluate acid-base status. It is also useful in urinary infections, since some bacteria make urine more alkaline.",
+          "resultMeaningAndLimits": "Urine pH varies with diet and time of day, so a single result is interpreted in context. Persistent extremes can suggest a higher risk of certain stones or metabolic problems. A result that raises concern should be discussed with a doctor.",
+          "possibleConditions": [
+            "Kidney stones",
+            "Urinary tract infection",
+            "Acid-base imbalance"
+          ]
+        },
+        {
+          "sourceNumber": 155,
+          "name": "Urine protein",
+          "measurementType": null,
+          "whatItMeasures": "Urine protein measures the amount of protein in the urine. Healthy kidneys keep most protein in the blood, so only very small amounts should be present in urine. It is part of a complete urinalysis.",
+          "whyYouMightNeedIt": "Doctors use urine protein to screen for kidney disease, especially in people with diabetes or high blood pressure. Detecting protein loss early allows treatment to protect kidney function.",
+          "resultMeaningAndLimits": "Persistent protein in the urine suggests kidney damage. Temporary increases can occur with fever, dehydration, or intense exercise, so doctors usually repeat the test before making a diagnosis. A result that persists should be discussed with a doctor.",
+          "possibleConditions": [
+            "Kidney disease",
+            "Diabetic kidney disease",
+            "High blood pressure"
+          ]
+        },
+        {
+          "sourceNumber": 156,
+          "name": "Urine specific gravity",
+          "measurementType": null,
+          "whatItMeasures": "Urine specific gravity measures how concentrated the urine is, based on the amount of dissolved particles it contains. It reflects how well the kidneys are managing water balance. It is part of a complete urinalysis.",
+          "whyYouMightNeedIt": "Doctors use urine specific gravity to assess hydration and kidney concentrating ability. It can help show whether dehydration or kidney function problems may be contributing to symptoms such as excess thirst or urination.",
+          "resultMeaningAndLimits": "High specific gravity means the urine is concentrated, which is normal after fasting or with dehydration. Low specific gravity means the urine is dilute, which can occur with high fluid intake or kidney problems that affect concentration. Results are interpreted with fluid intake and other kidney tests.",
+          "possibleConditions": [
+            "Dehydration",
+            "Kidney concentrating problems"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Urine microscopy",
+      "sourceCount": 8,
+      "tests": [
+        {
+          "sourceNumber": 157,
+          "name": "Urine amorphous sediment",
+          "measurementType": null,
+          "whatItMeasures": "Amorphous sediment refers to noncrystalline particles seen under the microscope when urine is examined. It is part of a urine microscopy examination. These particles are often urate or phosphate material and are usually not clinically significant.",
+          "whyYouMightNeedIt": "Doctors look at urine sediment to help interpret a urinalysis, particularly when other findings are unclear. It can help give a fuller picture of the urine composition.",
+          "resultMeaningAndLimits": "Small amounts of amorphous sediment are often normal and are affected by how the sample was collected and stored. It is interpreted with the other urine findings. A result that raises concern should be discussed with a doctor.",
+          "possibleConditions": [
+            "Kidney stone tendency",
+            "Concentrated urine"
+          ]
+        },
+        {
+          "sourceNumber": 158,
+          "name": "Urine bacteria",
+          "measurementType": null,
+          "whatItMeasures": "Urine bacteria measures whether bacteria are present in the urine when it is examined under the microscope. It is part of a urine microscopy examination. Bacteria can enter the urine from the urinary tract or from contamination during collection.",
+          "whyYouMightNeedIt": "Doctors use this finding to help evaluate urinary tract infection, especially alongside symptoms such as burning, frequent urination, or fever. It is one of several urine tests used to confirm or rule out infection.",
+          "resultMeaningAndLimits": "A significant amount of bacteria, particularly with symptoms, supports a urinary tract infection. Contamination during collection can also cause bacteria to appear, so results are sometimes confirmed with a urine culture. A result that raises concern should be discussed with a doctor.",
+          "possibleConditions": [
+            "Urinary tract infection",
+            "Sample contamination"
+          ]
+        },
+        {
+          "sourceNumber": 159,
+          "name": "Urine calcium oxalate crystals",
+          "measurementType": null,
+          "whatItMeasures": "Calcium oxalate crystals are small crystals that can be seen in urine under the microscope. They are part of a urine microscopy examination and are a common component of kidney stones. Their presence is related to the urine’s concentration and chemistry.",
+          "whyYouMightNeedIt": "Doctors use this finding to help evaluate the risk of kidney stones and general urinary health. It is considered together with symptoms and other urine results when stone risk is being assessed.",
+          "resultMeaningAndLimits": "A small number of calcium oxalate crystals can be normal, especially with concentrated urine or certain diets. Larger amounts, particularly with pain or blood in the urine, suggest higher stone risk. A result that raises concern should be discussed with a doctor.",
+          "possibleConditions": [
+            "Kidney stones",
+            "High oxalate diet"
+          ]
+        },
+        {
+          "sourceNumber": 160,
+          "name": "Urine hyaline casts",
+          "measurementType": null,
+          "whatItMeasures": "Hyaline casts are cylindrical structures formed in the kidney tubules and seen under the microscope in urine. They are made of protein that has set in the tubules. They are part of a urine microscopy examination.",
+          "whyYouMightNeedIt": "Doctors may look for hyaline casts when evaluating kidney function or concentrated urine. They help give information about the kidney tubules.",
+          "resultMeaningAndLimits": "A small number of hyaline casts can occur normally, especially after exercise or dehydration. Larger numbers are interpreted with other urine and kidney test results. A result that raises concern should be discussed with a doctor.",
+          "possibleConditions": [
+            "Dehydration",
+            "Kidney disease",
+            "After heavy exercise"
+          ]
+        },
+        {
+          "sourceNumber": 161,
+          "name": "Urine RBCs",
+          "measurementType": null,
+          "whatItMeasures": "Urine red blood cells measure how many red blood cells are seen under the microscope in a urine sample. It is part of a urine microscopy examination. Red cells in urine can come from anywhere along the urinary tract.",
+          "whyYouMightNeedIt": "Doctors use this finding to evaluate blood in the urine, which can have many causes, including urinary infection, kidney stones, kidney disease, or bladder or kidney tumors. It is an important part of investigating hematuria.",
+          "resultMeaningAndLimits": "A raised red cell count means blood is in the urine and needs evaluation, even if the amount seems small. Menstruation, exercise, and contamination can cause temporary results. A persistent result should be discussed with a doctor, who may repeat the test or order imaging.",
+          "possibleConditions": [
+            "Kidney stones",
+            "Urinary tract infection",
+            "Kidney disease"
+          ]
+        },
+        {
+          "sourceNumber": 162,
+          "name": "Urine squamous epithelial cells",
+          "measurementType": null,
+          "whatItMeasures": "Squamous epithelial cells are flat cells that come from the outer urinary tract and surrounding area. They are normally shed into urine and are seen under the microscope. Their number helps show how clean the collected sample was.",
+          "whyYouMightNeedIt": "Laboratory staff and doctors use this count to judge whether a urine sample was collected correctly. A high number suggests the sample may have been contaminated by surrounding tissue.",
+          "resultMeaningAndLimits": "A high number of squamous cells suggests that the sample may not be reliable for other results, such as bacteria or white cells. A repeat clean-catch sample is often requested. A result that raises concern should be reviewed with a doctor.",
+          "possibleConditions": [
+            "Sample contamination"
+          ]
+        },
+        {
+          "sourceNumber": 163,
+          "name": "Urine WBCs",
+          "measurementType": null,
+          "whatItMeasures": "Urine white blood cells measure how many white blood cells are present in urine under the microscope. White cells in urine, called pyuria, suggest inflammation or infection somewhere in the urinary tract. It is part of a urine microscopy examination.",
+          "whyYouMightNeedIt": "Doctors use this finding to look for inflammation or infection in the urinary tract, especially when someone has urinary symptoms. It is usually reviewed together with nitrite and leukocyte esterase results.",
+          "resultMeaningAndLimits": "A raised white cell count suggests inflammation or infection, although other conditions can also cause it. The result is interpreted with symptoms, nitrite, and leukocyte esterase, and a urine culture may be needed to confirm the cause. A result that raises concern should be discussed with a doctor.",
+          "possibleConditions": [
+            "Urinary tract infection",
+            "Kidney inflammation"
+          ]
+        },
+        {
+          "sourceNumber": 164,
+          "name": "Urine yeast",
+          "measurementType": null,
+          "whatItMeasures": "Urine yeast indicates whether yeast cells are seen in the urine under the microscope. It is part of a urine microscopy examination. Yeast can be present due to infection or contamination from the surrounding area.",
+          "whyYouMightNeedIt": "Doctors may use this finding to help evaluate yeast infection of the urinary tract, or to determine whether yeast is simply contamination. It is interpreted with symptoms and other urine results.",
+          "resultMeaningAndLimits": "Yeast in urine can come from a vaginal yeast infection or contamination during collection, so it is not always a sign of infection of the urinary tract. Symptoms and culture results help determine its significance. A result that raises concern should be discussed with a doctor.",
+          "possibleConditions": [
+            "Yeast infection",
+            "Diabetes"
+          ]
+        }
+      ]
+    }
+  ],
+  "possibleConditionsSource": "Drafted 6 Nov 2026 from standard clinical associations, per Charan's WhatsApp (6 Nov 10:49: each test shows possible conditions). For Praveen / lab director review before launch."
+}

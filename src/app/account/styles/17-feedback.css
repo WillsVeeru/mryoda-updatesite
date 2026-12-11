@@ -1,0 +1,51 @@
+/* ---- order feedback popup: two star rows, a line of comments, send. Brand greens, pills, hairlines. ---- */
+.fb-overlay { padding: 24px; }
+.fb-modal { position: relative; z-index: 1; width: min(460px, 100%); padding: 22px; color: var(--ink); background: #fff; border: 1px solid var(--hair-strong); border-radius: var(--r-lg); box-shadow: 0 30px 90px -40px rgba(10, 23, 18, .45); animation: rv-rise .26s cubic-bezier(.2,.8,.25,1) both; }
+.fb-modal:focus { outline: none; }
+.fb-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.fb-title { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -.03em; line-height: 1.1; color: var(--ink); }
+.fb-sub { margin: 6px 0 0; font-size: 13.5px; font-weight: 500; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fb-close { flex-shrink: 0; width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--hair); border-radius: 50%; color: var(--ink-2); background: #fff; cursor: pointer; transition: background .15s ease; }
+.fb-close svg { width: 15px; height: 15px; }
+.fb-close:hover { background: color-mix(in srgb, var(--brand) 12%, transparent); }
+.fb-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--hair); }
+.fb-head + .fb-row { margin-top: 20px; border-top: 1px solid var(--hair); }
+.fb-lbl { font-size: 14px; font-weight: 600; color: var(--ink); }
+.fb-opt { margin-left: 6px; font-weight: 500; color: var(--muted); }
+.fb-stars { display: inline-flex; gap: 2px; flex-shrink: 0; }
+.fb-star { width: 34px; height: 34px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: color-mix(in srgb, var(--ink) 22%, transparent); cursor: pointer; transition: color .15s ease, transform .15s ease; }
+.fb-star svg { width: 22px; height: 22px; fill: transparent; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; transition: fill .15s ease; }
+.fb-star.is-on { color: var(--brand); }
+.fb-star.is-on svg { fill: currentColor; }
+.fb-star:hover { transform: translateY(-1px); }
+.fb-star:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.fb-comments { display: block; margin-top: 18px; }
+.fb-comments textarea { display: block; width: 100%; margin-top: 8px; padding: 12px 14px; resize: none; font: inherit; font-size: 14px; line-height: 1.5; color: var(--ink); background: #fff; border: 1px solid var(--hair-strong); border-radius: 14px; outline: none; transition: border-color .15s ease; }
+.fb-comments textarea::placeholder { color: var(--muted); }
+.fb-comments textarea:focus { border-color: var(--brand); }
+.fb-actions { display: flex; gap: 10px; margin-top: 22px; }
+.fb-later, .fb-send { min-height: 46px; padding: 0 22px; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; transition: background .15s ease, color .15s ease; }
+.fb-later { color: var(--ink); background: #fff; border: 1px solid var(--hair-strong); }
+.fb-later:hover { background: color-mix(in srgb, var(--brand) 12%, transparent); }
+.fb-send { flex: 1; color: #fff; background: var(--brand); border: 0; }
+.fb-send:hover:not(:disabled) { background: #2a9d40; }
+.fb-send:disabled { cursor: not-allowed; color: var(--muted); background: color-mix(in srgb, var(--brand) 14%, #fff); }
+.fb-done { text-align: center; padding: 8px 0 4px; }
+.fb-done-ic { display: grid; place-items: center; width: 56px; height: 56px; margin: 0 auto 18px; border-radius: 50%; color: #fff; background: var(--brand); }
+.fb-done-ic svg { width: 24px; height: 24px; }
+.fb-done .fb-sub { white-space: normal; }
+.oc-rated { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.oc-rated .sl-ic { font-size: 17px; color: var(--brand);  }
+@media (max-width: 480px) { .fb-row { flex-direction: column; align-items: flex-start; gap: 8px; } .fb-star { width: 38px; height: 38px; } }
+@media (prefers-reduced-motion: reduce) { .fb-modal { animation: none; } }
+
+/* the account shell resets every button (.mh button: background none, color inherit, border none);
+   these carry enough weight to keep the popup's own buttons */
+.mh .fb-modal .fb-send { background: var(--brand); color: #fff; border: 0; }
+.mh .fb-modal .fb-send:hover:not(:disabled) { background: #2a9d40; }
+.mh .fb-modal .fb-send:disabled { color: var(--muted); background: color-mix(in srgb, var(--brand) 14%, #fff); }
+.mh .fb-modal .fb-later { background: #fff; color: var(--ink); border: 1px solid var(--hair-strong); }
+.mh .fb-modal .fb-later:hover { background: color-mix(in srgb, var(--brand) 12%, transparent); }
+.mh .fb-modal .fb-close { background: #fff; color: var(--ink-2); border: 1px solid var(--hair); }
+.mh .fb-modal .fb-star { background: none; color: color-mix(in srgb, var(--ink) 22%, transparent); }
+.mh .fb-modal .fb-star.is-on { color: var(--brand); }

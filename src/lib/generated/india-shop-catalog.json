@@ -1,0 +1,2344 @@
+[
+  {
+    "slug": "india-full-body-checkup",
+    "href": "/tests/india-full-body-checkup",
+    "name": "Full Body Checkup",
+    "desc": "Full Body Checkup is a comprehensive preventive health package designed to assess overall wellness and detect hidden health risks early.",
+    "price": "",
+    "was": "",
+    "priceIN": "₹1,999",
+    "wasIN": "₹12,999",
+    "memberIN": "₹1799",
+    "cat": "Foundational health",
+    "kind": "panel",
+    "organs": [
+      "Blood",
+      "Heart",
+      "Liver",
+      "Kidney",
+      "Thyroid"
+    ],
+    "conditions": [
+      "General checkup"
+    ],
+    "tags": [],
+    "markers": [
+      "Lipid Profile",
+      "Liver Function Test(LFT)",
+      "Renal Function Tests",
+      "CUE (Complete Urine Examination)",
+      "Vitamin B12",
+      "25 Hydroxy Vitamin D",
+      "HbA1C",
+      "Iron / TIBC",
+      "CPK-MB",
+      "CPK-Total",
+      "Troponin - I",
+      "CBP(Complete Blood Picture)",
+      "Hs-CRP (High Sensitive Reactive Protein)",
+      "Random Blood Glucose (RBS)",
+      "Calcium - Total",
+      "FBS (Glucose Fasting)",
+      "Thyroid Profile (T3T4TSH)"
+    ],
+    "markerCount": 17,
+    "chips": [
+      "Full Body Checkup"
+    ],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/full-body-checkup/",
+    "sourceDate": "2026-10-12",
+    "reportsIn": "24 hours",
+    "sample": "Blood + Urine"
+  },
+  {
+    "slug": "india-cbccomplete-blood-count",
+    "href": "/tests/india-cbccomplete-blood-count",
+    "name": "CBC(Complete Blood Count)",
+    "desc": "The CBC test measures RBCs, WBCs, and platelets to assess overall health, detect disorders, and monitor treatment response.",
+    "price": "",
+    "was": "",
+    "priceIN": "₹350",
+    "wasIN": "",
+    "memberIN": "₹315",
+    "cat": "Foundational health",
+    "kind": "single",
+    "organs": [
+      "Blood"
+    ],
+    "conditions": [
+      "General checkup",
+      "Anemia"
+    ],
+    "tags": [
+      "Full blood examination",
+      "Full blood cell count",
+      "Complete blood picture"
+    ],
+    "markers": [],
+    "markerCount": 0,
+    "chips": [],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/cbccomplete-blood-count/",
+    "sourceDate": "2026-10-12",
+    "reportsIn": "12 Hrs",
+    "sample": "Blood"
+  },
+  {
+    "slug": "india-heart-kidney-metabolism",
+    "href": "/tests/india-heart-kidney-metabolism",
+    "name": "Heart, Kidney & Metabolism",
+    "desc": "Checks heart, kidney and blood-sugar health together and screens for inherited cholesterol, heart-muscle and kidney disease.",
+    "price": "",
+    "was": "",
+    "priceIN": "₹14,999",
+    "wasIN": "",
+    "memberIN": "₹13999",
+    "cat": "Heart & metabolic",
+    "kind": "panel",
+    "organs": [
+      "Heart",
+      "Kidney"
+    ],
+    "conditions": [
+      "Heart risk",
+      "Kidney health"
+    ],
+    "tags": [
+      "Heart",
+      "Health Checkup",
+      "Kidney"
+    ],
+    "markers": [
+      "CBC(Complete Blood Count)",
+      "FBS (Glucose Fasting)",
+      "CUE (Complete Urine Examination)",
+      "HbA1C",
+      "Lipid Profile",
+      "Liver Function Test(LFT)",
+      "Serum Urea",
+      "Serum Creatinine",
+      "Electrolytes Serum",
+      "25 Hydroxy Vitamin D",
+      "FSH(Follicle Stimulating Hormone)",
+      "Uric Acid -Serum",
+      "Vitamin B12",
+      "Calcium - Total",
+      "Iron Profile -I",
+      "Ferritin",
+      "Thyroid Profile (T3T4TSH)",
+      "Testosterone Total",
+      "LH (Luteinizing Hormone)",
+      "Serum Prolactin"
+    ],
+    "markerCount": 20,
+    "chips": [
+      "Heart"
+    ],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/heart-kidney-metabolism/",
+    "sourceDate": "2026-10-12",
+    "reportsIn": "5 weeks",
+    "sample": "Blood + urine"
+  },
+  {
+    "slug": "india-cbpcomplete-blood-picture",
+    "href": "/tests/india-cbpcomplete-blood-picture",
+    "name": "CBP(Complete Blood Picture)",
+    "desc": "The CBC test measures RBCs, WBCs, and platelets to assess overall health, detect disorders, and monitor treatment response.",
+    "price": "",
+    "was": "",
+    "priceIN": "₹400",
+    "wasIN": "",
+    "memberIN": "₹360",
+    "cat": "Foundational health",
+    "kind": "single",
+    "organs": [
+      "Blood"
+    ],
+    "conditions": [
+      "General checkup",
+      "Anemia"
+    ],
+    "tags": [
+      "Full blood examination",
+      "Full blood cell count",
+      "Complete blood picture"
+    ],
+    "markers": [],
+    "markerCount": 0,
+    "chips": [],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/cbpcomplete-blood-picture/",
+    "sourceDate": "2026-10-12",
+    "reportsIn": "12 Hrs",
+    "sample": "Blood"
+  },
+  {
+    "slug": "india-diabetes-eyes-kidneys",
+    "href": "/tests/india-diabetes-eyes-kidneys",
+    "name": "Diabetes, Eyes & Kidneys",
+    "desc": "Screens for diabetes complications in the eyes and kidneys and checks for inherited (single-gene) diabetes.",
+    "price": "",
+    "was": "",
+    "priceIN": "₹14,999",
+    "wasIN": "",
+    "memberIN": "₹13999",
+    "cat": "Heart & metabolic",
+    "kind": "panel",
+    "organs": [
+      "Kidney"
+    ],
+    "conditions": [
+      "Diabetes",
+      "Kidney health"
+    ],
+    "tags": [
+      "Diabetes",
+      "Kidney",
+      "Kidney Health checkup"
+    ],
+    "markers": [
+      "CBC(Complete Blood Count)",
+      "CUE (Complete Urine Examination)",
+      "FBS (Glucose Fasting)",
+      "HbA1C",
+      "Lipid Profile",
+      "Liver Function Test(LFT)",
+      "Serum Urea",
+      "Serum Creatinine",
+      "Electrolytes Serum",
+      "Uric Acid -Serum",
+      "Vitamin B12",
+      "Calcium - Total",
+      "25 Hydroxy Vitamin D",
+      "Iron Profile -I",
+      "Ferritin",
+      "Thyroid Profile (T3T4TSH)"
+    ],
+    "markerCount": 16,
+    "chips": [
+      "Diabetes"
+    ],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/diabetes-eyes-kidneys/",
+    "sourceDate": "2026-10-12",
+    "reportsIn": "5 weeks",
+    "sample": "Blood + urine"
+  },
+  {
+    "slug": "india-25-hydroxy-vitamin-d",
+    "href": "/tests/india-25-hydroxy-vitamin-d",
+    "name": "25 Hydroxy Vitamin D",
+    "desc": "Vitamin D is essential for calcium absorption, bone health, and immune function.",
+    "price": "",
+    "was": "",
+    "priceIN": "₹1,850",
+    "wasIN": "",
+    "memberIN": "₹1665",
+    "cat": "Nutrients & vitamins",
+    "kind": "single",
+    "organs": [
+      "Bone"
+    ],
+    "conditions": [
+      "Bone health"
+    ],
+    "tags": [
+      "25-OH Vitamin D",
+      "Calcidiol Test"
+    ],
+    "markers": [],
+    "markerCount": 0,
+    "chips": [
+      "Vitamin"
+    ],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/25-hydroxy-vitamin-d/",
+    "sourceDate": "2026-10-12",
+    "reportsIn": "12–24 Hrs",
+    "sample": "Blood"
+  },
+  {
+    "slug": "india-bones-vitamin-d-kidney-stones-gene-panel",
+    "href": "/tests/india-bones-vitamin-d-kidney-stones-gene-panel",
+    "name": "Bones, Vitamin D & Kidney Stones Gene Panel",
+    "desc": "Checks bone, kidney and mineral health and screens for inherited causes of weak bones, rickets and kidney stones.",
+    "price": "",
+    "was": "",
+    "priceIN": "₹14,999",
+    "wasIN": "",
+    "memberIN": "₹13999",
+    "cat": "Bone & joint",
+    "kind": "panel",
+    "organs": [
+      "Bone",
+      "Kidney"
+    ],
+    "conditions": [
+      "Bone health",
+      "Kidney health"
+    ],
+    "tags": [
+      "Bone",
+      "Gastro & KIDNEY",
+      "Kidney"
+    ],
+    "markers": [
+      "CBC(Complete Blood Count)",
+      "CUE (Complete Urine Examination)",
+      "FBS (Glucose Fasting)",
+      "HbA1C",
+      "Lipid Profile",
+      "Liver Function Test(LFT)",
+      "Serum Urea",
+      "Serum Creatinine",
+      "Electrolytes Serum",
+      "Calcium - Total",
+      "25 Hydroxy Vitamin D",
+      "Uric Acid -Serum",
+      "C-Reactive Protein (CRP)",
+      "ESR (Erythrocyte Sedimentation Rate)",
+      "Iron Profile -I",
+      "Ferritin",
+      "Vitamin B12",
+      "Whole Exome Sequencing",
+      "Homocysteine",
+      "Folate",
+      "Microalbumin - Urine",
+      "CPK-Total",
+      "Magnesium Serum",
+      "Phosphorus Serum",
+      "IPTH - (Intact Parathyroid Hormone)",
+      "Rheumatoid Factor ( RA) -Quantitative"
+    ],
+    "markerCount": 26,
+    "chips": [
+      "Vitamin"
+    ],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/bones-vitamin-d-kidney-stones-gene-panel/",
+    "sourceDate": "2026-10-12",
+    "reportsIn": "5 Weeks",
+    "sample": "Blood + urine\n"
+  },
+  {
+    "slug": "india-fbs-glucose-fasting",
+    "href": "/tests/india-fbs-glucose-fasting",
+    "name": "FBS (Glucose Fasting)",
+    "desc": "The FBS test measures the concentration of glucose in the blood after an overnight fast.",
+    "price": "",
+    "was": "",
+    "priceIN": "₹150",
+    "wasIN": "",
+    "memberIN": "₹135",
+    "cat": "Heart & metabolic",
+    "kind": "single",
+    "organs": [
+      "Blood"
+    ],
+    "conditions": [
+      "Diabetes"
+    ],
+    "tags": [
+      "Fasting Glucose",
+      "Blood Sugar Fasting",
+      "FBG"
+    ],
+    "markers": [],
+    "markerCount": 0,
+    "chips": [],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/fbs-glucose-fasting/",
+    "sourceDate": "2026-10-12",
+    "reportsIn": "12 Hrs",
+    "sample": "Blood"
+  },
+  {
+    "slug": "india-weight-loss-gene-panel",
+    "href": "/tests/india-weight-loss-gene-panel",
+    "name": "Weight Loss Gene Panel",
+    "desc": "Looks for hormonal and genetic causes of weight gain and sets a safe baseline before treatment, including GLP-1 medicines.",
+    "price": "",
+    "was": "",
+    "priceIN": "₹14,999",
+    "wasIN": "",
+    "memberIN": "₹13999",
+    "cat": "Heart & metabolic",
+    "kind": "panel",
+    "organs": [],
+    "conditions": [
+      "General checkup"
+    ],
+    "tags": [
+      "Auto Immune disorders",
+      "Bone",
+      "Cancer",
+      "Growth",
+      "Heart",
+      "Health Checkup",
+      "Pregnancy",
+      "Prostrate",
+      "Thyroid"
+    ],
+    "markers": [
+      "CBC(Complete Blood Count)",
+      "CUE (Complete Urine Examination)",
+      "FBS (Glucose Fasting)",
+      "HbA1C",
+      "Lipid Profile",
+      "Liver Function Test(LFT)",
+      "Serum Urea",
+      "Serum Creatinine",
+      "Electrolytes Serum",
+      "Uric Acid -Serum",
+      "Thyroid Profile (T3T4TSH)",
+      "25 Hydroxy Vitamin D",
+      "Vitamin B12",
+      "Calcium - Total",
+      "Homa -IR (Insulin Resistance Index)",
+      "Insulin  Fasting",
+      "Apolipoprotein A1 & B",
+      "Lipase",
+      "Microalbumin - Urine",
+      "Hs-CRP (High Sensitive Reactive Protein)",
+      "Cortisol - Morning Sample",
+      "Testosterone Total",
+      "Magnesium Serum"
+    ],
+    "markerCount": 23,
+    "chips": [],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/weight-loss-gene-panel/",
+    "sourceDate": "2026-10-12",
+    "reportsIn": "5 Weeks",
+    "sample": "Blood + urine\n"
+  },
+  {
+    "slug": "india-ppbs-post-prandial-glucose",
+    "href": "/tests/india-ppbs-post-prandial-glucose",
+    "name": "PPBS (Post Prandial Glucose)",
+    "desc": "PPBS test measures blood glucose exactly 2 hours after a meal, when sugar levels typically peak.",
+    "price": "",
+    "was": "",
+    "priceIN": "₹150",
+    "wasIN": "",
+    "memberIN": "₹135",
+    "cat": "Heart & metabolic",
+    "kind": "single",
+    "organs": [
+      "Blood"
+    ],
+    "conditions": [
+      "Diabetes"
+    ],
+    "tags": [
+      "Post-Meal Glucose",
+      "2-Hour Postprandial Glucose"
+    ],
+    "markers": [],
+    "markerCount": 0,
+    "chips": [],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/ppbs-post-prandial-glucose/",
+    "sourceDate": "2026-10-12",
+    "reportsIn": "Same day",
+    "sample": "Blood"
+  },
+  {
+    "slug": "india-cognilearn-plus-gene-panel-children",
+    "href": "/tests/india-cognilearn-plus-gene-panel-children",
+    "name": "CogniLearn Plus Gene Panel: Children",
+    "desc": "Maps your child's learning strengths and checks for medical causes of learning and attention difficulties.",
+    "price": "",
+    "was": "",
+    "priceIN": "₹14,999",
+    "wasIN": "",
+    "memberIN": "₹13999",
+    "cat": "Foundational health",
+    "kind": "panel",
+    "organs": [
+      "Brain"
+    ],
+    "conditions": [
+      "General checkup"
+    ],
+    "tags": [
+      "Antioxidants",
+      "Genetic Disorders",
+      "Genetics",
+      "Growth",
+      "Health Checkup",
+      "Nutritional Disorders",
+      "Nutritionist"
+    ],
+    "markers": [
+      "CBC(Complete Blood Count)",
+      "Iron Profile -I",
+      "Ferritin",
+      "Vitamin B12",
+      "25 Hydroxy Vitamin D",
+      "Calcium - Total",
+      "Thyroid Profile (T3T4TSH)",
+      "FBS (Glucose Fasting)",
+      "Liver Function Test(LFT)",
+      "Lipid Profile",
+      "Serum Creatinine",
+      "Uric Acid -Serum",
+      "Electrolytes Serum",
+      "Folate",
+      "Homocysteine",
+      "Magnesium Serum",
+      "Whole Exome Sequencing",
+      "Omega-3 And - 6 Fatty Acids"
+    ],
+    "markerCount": 18,
+    "chips": [],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/cognilearn-plus-gene-panel-children/",
+    "sourceDate": "2026-10-12",
+    "reportsIn": "5 Weeks",
+    "sample": "Blood + urine\n"
+  },
+  {
+    "slug": "india-hba1c",
+    "href": "/tests/india-hba1c",
+    "name": "HbA1C",
+    "desc": "The HbA1c test measures your average blood sugar levels over the past 2–3 months.",
+    "price": "",
+    "was": "",
+    "priceIN": "₹600",
+    "wasIN": "",
+    "memberIN": "₹540",
+    "cat": "Heart & metabolic",
+    "kind": "single",
+    "organs": [
+      "Blood"
+    ],
+    "conditions": [
+      "Diabetes"
+    ],
+    "tags": [
+      "Glycated hemoglobin test",
+      "Hemoglobin A1c",
+      "Glycosylated Hemoglobin"
+    ],
+    "markers": [],
+    "markerCount": 0,
+    "chips": [],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/hba1c/",
+    "sourceDate": "2026-10-12",
+    "reportsIn": "12 Hrs",
+    "sample": "Blood"
+  },
+  {
+    "slug": "india-dna-decoder-basic",
+    "href": "/tests/india-dna-decoder-basic",
+    "name": "DNA Decoder Basic",
+    "desc": "A genetic profiling test that identifies organ-specific genetic predispositions and potential risks for chronic diseases, supporting personalized prevention and proactive health management.",
+    "price": "",
+    "was": "",
+    "priceIN": "₹16,999",
+    "wasIN": "",
+    "memberIN": "₹15999",
+    "cat": "Foundational health",
+    "kind": "panel",
+    "organs": [],
+    "conditions": [
+      "General checkup"
+    ],
+    "tags": [
+      "Anemia",
+      "Cancer",
+      "Diabetes",
+      "Disorders of Blood",
+      "Health Checkup"
+    ],
+    "markers": [
+      "CBC(Complete Blood Count)",
+      "esr",
+      "cue",
+      "fbs",
+      "hba1c",
+      "Lipid Profile",
+      "Liver Function Test(LFT)",
+      "Bun/Creatinine Ratio",
+      "serum cre",
+      "Electrolytes Serum",
+      "Calcium - Total",
+      "Phosphorus Serum",
+      "Uric Acid -Serum",
+      "Hs-CRP (High Sensitive Reactive Protein)",
+      "25 Hydroxy Vitamin D",
+      "Magnesium Serum",
+      "Vitamin B12",
+      "Folate",
+      "Thyroid Profile (T3T4TSH)",
+      "AFP (Alpha Feto Protein)",
+      "CEA (Carcino Embryonic Antigen)",
+      "PSA (Prostate Specific Antigen) - Total",
+      "CA 19.9",
+      "CA - 125",
+      "Apolipoprotein A1 & B",
+      "CPK-Total",
+      "CPK-MB",
+      "Homocysteine",
+      "Iron Profile -I",
+      "Ferritin",
+      "C-Reactive Protein (CRP)",
+      "PT(Prothrombin Time)",
+      "APTT (Activated Partial Thromboplastin Time)",
+      "Testosterone Total",
+      "FSH(Follicle Stimulating Hormone)",
+      "LH (Luteinizing Hormone)",
+      "Serum Prolactin",
+      "Rheumatoid Factor ( RA) -Quantitative",
+      "Microalbumin - Urine",
+      "Blood Group Abo & Rh Typing"
+    ],
+    "markerCount": 40,
+    "chips": [],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/dna-decoder-basic/",
+    "sourceDate": "2026-10-12",
+    "reportsIn": "5 Weeks",
+    "sample": "Blood"
+  },
+  {
+    "slug": "india-thyroid-profile-t3-t4-tsh",
+    "href": "/tests/india-thyroid-profile-t3-t4-tsh",
+    "name": "Thyroid Profile (T3, T4, TSH)",
+    "desc": "The Thyroid Profile Total (T3, T4 & TSH) is a blood test panel that assesses thyroid function.",
+    "price": "",
+    "was": "",
+    "priceIN": "₹610",
+    "wasIN": "",
+    "memberIN": "₹549",
+    "cat": "Hormones & thyroid",
+    "kind": "single",
+    "organs": [
+      "Thyroid"
+    ],
+    "conditions": [
+      "Thyroid disorders"
+    ],
+    "tags": [
+      "Thyroid Panel",
+      "TFT",
+      "Thyroid Function Test"
+    ],
+    "markers": [],
+    "markerCount": 0,
+    "chips": [
+      "Thyroid"
+    ],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/thyroid-profile-t3-t4-tsh/",
+    "sourceDate": "2026-10-12",
+    "reportsIn": "12 Hrs",
+    "sample": "Blood"
+  },
+  {
+    "slug": "india-healthy-ageing-60-gene-panel",
+    "href": "/tests/india-healthy-ageing-60-gene-panel",
+    "name": "Healthy Ageing 60+ Gene Panel",
+    "desc": "Finds lifestyle problems of later life and checks inherited risks and how your genes affect common medicines.",
+    "price": "",
+    "was": "",
+    "priceIN": "₹14,999",
+    "wasIN": "",
+    "memberIN": "₹13999",
+    "cat": "Foundational health",
+    "kind": "panel",
+    "organs": [],
+    "conditions": [
+      "General checkup"
+    ],
+    "tags": [
+      "Health Checkup",
+      "Diabetes",
+      "Genetic Disorders",
+      "Immune System",
+      "Metabolic Disorders"
+    ],
+    "markers": [
+      "CBC(Complete Blood Count)",
+      "CUE (Complete Urine Examination)",
+      "FBS (Glucose Fasting)",
+      "HbA1C",
+      "Lipid Profile",
+      "Liver Function Test(LFT)",
+      "Serum Urea",
+      "Serum Creatinine",
+      "Electrolytes Serum",
+      "ESR (Erythrocyte Sedimentation Rate)",
+      "Calcium - Total",
+      "25 Hydroxy Vitamin D",
+      "Uric Acid -Serum",
+      "Vitamin B12",
+      "Iron Profile -I",
+      "Ferritin",
+      "Thyroid Profile (T3T4TSH)",
+      "Apolipoprotein A1 & B",
+      "Cystatin  C",
+      "Microalbumin - Urine",
+      "NT PRO BNP (N- Terminal Pro  B Type Natriuretic Peptide)",
+      "Hs-CRP (High Sensitive Reactive Protein)",
+      "Phosphorus Serum",
+      "Magnesium Serum",
+      "Folate",
+      "Homocysteine",
+      "PSA (Prostate Specific Antigen) - Total",
+      "Whole Exome Sequencing"
+    ],
+    "markerCount": 28,
+    "chips": [],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/healthy-ageing-60-gene-panel/",
+    "sourceDate": "2026-10-12",
+    "reportsIn": "5 Weeks",
+    "sample": "Blood + urine\n"
+  },
+  {
+    "slug": "india-vitamin-b12",
+    "href": "/tests/india-vitamin-b12",
+    "name": "Vitamin B12",
+    "desc": "The Vitamin B12 test checks B12 levels in your body, essential for brain function, nerves, energy, and red blood cell production.",
+    "price": "",
+    "was": "",
+    "priceIN": "₹1,400",
+    "wasIN": "",
+    "memberIN": "₹1260",
+    "cat": "Nutrients & vitamins",
+    "kind": "single",
+    "organs": [
+      "Blood",
+      "Brain"
+    ],
+    "conditions": [
+      "Anemia"
+    ],
+    "tags": [
+      "Cyanocobalamin",
+      "Methylcobalamin",
+      "Cobalamin"
+    ],
+    "markers": [],
+    "markerCount": 0,
+    "chips": [
+      "Vitamin"
+    ],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/vitamin-b12/",
+    "sourceDate": "2026-10-12",
+    "reportsIn": "12 Hrs",
+    "sample": "Blood"
+  },
+  {
+    "slug": "india-yoda-suraksha-package",
+    "href": "/tests/india-yoda-suraksha-package",
+    "name": "Yoda Suraksha Package",
+    "desc": "Mr Yoda Suraksha Package includes essential full body health checkup tests for early detection.",
+    "price": "",
+    "was": "",
+    "priceIN": "₹999",
+    "wasIN": "",
+    "memberIN": "₹899",
+    "cat": "Foundational health",
+    "kind": "panel",
+    "organs": [
+      "Blood",
+      "Liver",
+      "Kidney",
+      "Thyroid"
+    ],
+    "conditions": [
+      "General checkup"
+    ],
+    "tags": [
+      "Health Checkup",
+      "Thyroid"
+    ],
+    "markers": [
+      "BLOOD UREA NITROGEN (BUN)",
+      "CALCIUM - TOTAL",
+      "CBC(COMPLETE BLOOD COUNT)",
+      "EGFR (ESTIMATED GLOMERULAR FILTRATION RATE) BY MDRD EQUATION",
+      "HBA1C",
+      "IRON / TIBC",
+      "LIPID PROFILE",
+      "LIVER FUNCTION TEST(LFT)",
+      "RANDOM BLOOD GLUCOSE (RBS)",
+      "SERUM CREATININE",
+      "SERUM UREA",
+      "THYROID PROFILE (T3",
+      "TSH)",
+      "URIC ACID -SERUM",
+      "FBS (Glucose Fasting)"
+    ],
+    "markerCount": 15,
+    "chips": [
+      "Full Body Checkup"
+    ],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/yoda-suraksha-package/",
+    "sourceDate": "2026-10-12",
+    "reportsIn": "Same day"
+  },
+  {
+    "slug": "india-c-reactive-protein-crp",
+    "href": "/tests/india-c-reactive-protein-crp",
+    "name": "C-Reactive Protein (CRP)",
+    "desc": "CRP is a protein produced by the liver in response to inflammation.",
+    "price": "",
+    "was": "",
+    "priceIN": "₹510",
+    "wasIN": "",
+    "memberIN": "₹459",
+    "cat": "Immunity & inflammation",
+    "kind": "single",
+    "organs": [
+      "Immune system"
+    ],
+    "conditions": [],
+    "tags": [
+      "CRP Test",
+      "C-Reactive Protein Quantitative",
+      "hs-CRP (High Sensitivity CRP)"
+    ],
+    "markers": [],
+    "markerCount": 0,
+    "chips": [],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/c-reactive-protein-crp/",
+    "sourceDate": "2026-10-12",
+    "reportsIn": "12–24 Hrs",
+    "sample": "Blood"
+  },
+  {
+    "slug": "india-vitamin-wellness-panel",
+    "href": "/tests/india-vitamin-wellness-panel",
+    "name": "Vitamin Wellness Panel",
+    "desc": "",
+    "price": "",
+    "was": "",
+    "priceIN": "₹1,999",
+    "wasIN": "₹12,710",
+    "memberIN": "₹1799",
+    "cat": "Nutrients & vitamins",
+    "kind": "panel",
+    "organs": [],
+    "conditions": [
+      "General checkup"
+    ],
+    "tags": [],
+    "markers": [
+      "CBC(Complete Blood Count)",
+      "ESR (Erythrocyte Sedimentation Rate)",
+      "HbA1C",
+      "FBS (Glucose Fasting)",
+      "TSH - Thyroid Stimulating Hormone",
+      "Liver Function Test(LFT)",
+      "Renal Function Tests",
+      "Lipid Profile",
+      "25 Hydroxy Vitamin D",
+      "Vitamin B12",
+      "Folate",
+      "Ferritin",
+      "Iron / TIBC",
+      "Magnesium Serum",
+      "Calcium - Total",
+      "Hs-CRP (High Sensitive Reactive Protein)",
+      "CUE (Complete Urine Examination)",
+      "Phosphorus Serum"
+    ],
+    "markerCount": 18,
+    "chips": [
+      "Vitamin"
+    ],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/vitamin-wellness-panel/",
+    "sourceDate": "2026-10-12"
+  },
+  {
+    "slug": "india-liver-function-testlft",
+    "href": "/tests/india-liver-function-testlft",
+    "name": "Liver Function Test(LFT)",
+    "desc": "LFTs measure enzymes, proteins, and waste products processed by the liver.",
+    "price": "",
+    "was": "",
+    "priceIN": "₹700",
+    "wasIN": "",
+    "memberIN": "₹630",
+    "cat": "Liver & kidney",
+    "kind": "single",
+    "organs": [
+      "Liver"
+    ],
+    "conditions": [
+      "Liver health"
+    ],
+    "tags": [
+      "Hepatic Panel"
+    ],
+    "markers": [],
+    "markerCount": 0,
+    "chips": [],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/liver-function-testlft/",
+    "sourceDate": "2026-10-12",
+    "reportsIn": "12–24 Hrs",
+    "sample": "Blood"
+  },
+  {
+    "slug": "india-liver-diabetes-heart",
+    "href": "/tests/india-liver-diabetes-heart",
+    "name": "Liver, Diabetes & Heart",
+    "desc": "Assesses fatty liver and liver-scarring risk, and the diabetes and heart risks that come with it.",
+    "price": "",
+    "was": "",
+    "priceIN": "₹14,999",
+    "wasIN": "",
+    "memberIN": "₹13999",
+    "cat": "Liver & kidney",
+    "kind": "panel",
+    "organs": [
+      "Liver",
+      "Heart"
+    ],
+    "conditions": [
+      "Liver health",
+      "Diabetes",
+      "Heart risk"
+    ],
+    "tags": [
+      "Liver",
+      "Heart",
+      "Health Checkup"
+    ],
+    "markers": [
+      "CBC(Complete Blood Count)",
+      "CUE",
+      "FBS",
+      "HBA1C",
+      "LIPID PROFI",
+      "Serum Urea",
+      "Serum Creatinine",
+      "Electrolytes Serum",
+      "Ferritin",
+      "Apolipoprotein A1 & B",
+      "CPK-MB"
+    ],
+    "markerCount": 11,
+    "chips": [
+      "Diabetes",
+      "Heart"
+    ],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/liver-diabetes-heart/",
+    "sourceDate": "2026-10-12",
+    "reportsIn": "5 weeks",
+    "sample": "Blood + urine"
+  },
+  {
+    "slug": "india-cue-complete-urine-examination",
+    "href": "/tests/india-cue-complete-urine-examination",
+    "name": "CUE (Complete Urine Examination)",
+    "desc": "The Complete Urine Examination is a non-invasive diagnostic test that evaluates the physical appearance, chemical composition, and microscopic elements of urine.",
+    "price": "",
+    "was": "",
+    "priceIN": "₹300",
+    "wasIN": "",
+    "memberIN": "₹270",
+    "cat": "Liver & kidney",
+    "kind": "single",
+    "organs": [
+      "Kidney"
+    ],
+    "conditions": [
+      "Kidney health"
+    ],
+    "tags": [
+      "Urinalysis",
+      "Routine Urine Test",
+      "Urine R/M"
+    ],
+    "markers": [],
+    "markerCount": 0,
+    "chips": [],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/cue-complete-urine-examination/",
+    "sourceDate": "2026-10-12",
+    "reportsIn": "12 Hrs",
+    "sample": "Urine"
+  },
+  {
+    "slug": "india-yoda-monsoon-fever-panel",
+    "href": "/tests/india-yoda-monsoon-fever-panel",
+    "name": "Yoda Monsoon Fever Panel",
+    "desc": "Stay protected this season with Mr Yoda Monsoon Fever Panel.",
+    "price": "",
+    "was": "",
+    "priceIN": "₹1,499",
+    "wasIN": "",
+    "memberIN": "₹1349",
+    "cat": "Immunity & inflammation",
+    "kind": "panel",
+    "organs": [
+      "Blood",
+      "Immune system"
+    ],
+    "conditions": [],
+    "tags": [
+      "Fever"
+    ],
+    "markers": [
+      "CBP(COMPLETE BLOOD PICTURE)",
+      "ESR (ERYTHROCYTE SEDIMENTATION RATE)",
+      "CUE (COMPLETE URINE EXAMINATION)",
+      "MALARIA ANTIGEN Vivax & Falciparum",
+      "DENGUE (IgG & IgM) RAPID",
+      "DENGUE ANTIGEN (NS1) RAPID",
+      "C-REACTIVE PROTEIN (CRP)",
+      "CHIKUNGUNYA- IgG ANTIBODY - RAPID",
+      "CHIKUNGUNYA- IgM ANTIBODIES -RAPID",
+      "WIDAL TEST (SLIDE METHOD)",
+      "LIVER FUNCTION TEST(LFT)"
+    ],
+    "markerCount": 11,
+    "chips": [
+      "Fever"
+    ],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/yoda-monsoon-fever-panel/",
+    "sourceDate": "2026-10-12",
+    "reportsIn": "Same day"
+  },
+  {
+    "slug": "india-serum-creatinine",
+    "href": "/tests/india-serum-creatinine",
+    "name": "Serum Creatinine",
+    "desc": "The Serum Creatinine test measures the level of creatinine (a waste product from normal muscle activity in your blood).",
+    "price": "",
+    "was": "",
+    "priceIN": "₹280",
+    "wasIN": "",
+    "memberIN": "₹252",
+    "cat": "Liver & kidney",
+    "kind": "single",
+    "organs": [
+      "Kidney"
+    ],
+    "conditions": [
+      "Kidney health"
+    ],
+    "tags": [
+      "Creatinine test",
+      "S. Creatinine"
+    ],
+    "markers": [],
+    "markerCount": 0,
+    "chips": [],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/serum-creatinine/",
+    "sourceDate": "2026-10-12",
+    "reportsIn": "13 Hrs",
+    "sample": "Blood"
+  },
+  {
+    "slug": "india-stroke-heart-attack-risk",
+    "href": "/tests/india-stroke-heart-attack-risk",
+    "name": "Stroke & Heart Attack Risk",
+    "desc": "Measures stroke, heart-attack and vascular memory-loss risk, including inherited clotting and small-vessel disease.",
+    "price": "",
+    "was": "",
+    "priceIN": "₹14,999",
+    "wasIN": "",
+    "memberIN": "₹13999",
+    "cat": "Heart & metabolic",
+    "kind": "panel",
+    "organs": [
+      "Heart",
+      "Brain"
+    ],
+    "conditions": [
+      "Heart risk"
+    ],
+    "tags": [
+      "Neurological Disorder",
+      "Heart",
+      "Hematologic Disorders"
+    ],
+    "markers": [
+      "CUE (Complete Urine Examination)",
+      "FBS (Glucose Fasting)",
+      "HbA1C",
+      "Lipid Profile",
+      "21 Hydroxylase Antibodies Serum",
+      "Serum Urea",
+      "Serum Creatinine",
+      "Magnesium Serum",
+      "Uric Acid -Serum",
+      "Homocysteine",
+      "25 Hydroxy Vitamin D",
+      "Thyroid Profile (T3T4TSH)",
+      "Calcium - Total",
+      "ESR (Erythrocyte Sedimentation Rate)",
+      "Iron Profile -I",
+      "Ferritin",
+      "Whole Exome Sequencing",
+      "APTT (Activated Partial Thromboplastin Time)",
+      "Hs-CRP (High Sensitive Reactive Protein)",
+      "APO-B (Apolipoprotein - B)",
+      "APO-A1 (Apolipoprotein-A1)",
+      "NT PRO BNP (N- Terminal Pro  B Type Natriuretic Peptide)",
+      "CPK-MB",
+      "Folate",
+      "CBC(Complete Blood Count)"
+    ],
+    "markerCount": 25,
+    "chips": [
+      "Heart"
+    ],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/stroke-heart-attack-risk/",
+    "sourceDate": "2026-10-12",
+    "reportsIn": "5 weeks",
+    "sample": "Blood + urine"
+  },
+  {
+    "slug": "india-lipid-profile",
+    "href": "/tests/india-lipid-profile",
+    "name": "Lipid Profile",
+    "desc": "The Lipid Profile evaluates the levels of fats (lipids) in your blood, which are crucial indicators of heart health.",
+    "price": "",
+    "was": "",
+    "priceIN": "₹700",
+    "wasIN": "",
+    "memberIN": "₹630",
+    "cat": "Heart & metabolic",
+    "kind": "single",
+    "organs": [
+      "Heart"
+    ],
+    "conditions": [
+      "Heart risk",
+      "High cholesterol"
+    ],
+    "tags": [
+      "Lipid Panel",
+      "Cholesterol Panel",
+      "Coronary Risk Panel"
+    ],
+    "markers": [],
+    "markerCount": 0,
+    "chips": [],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/lipid-profile/",
+    "sourceDate": "2026-10-12",
+    "reportsIn": "12–24 Hrs",
+    "sample": "Blood"
+  },
+  {
+    "slug": "india-yoda-suraksha-plus",
+    "href": "/tests/india-yoda-suraksha-plus",
+    "name": "Yoda Suraksha Plus",
+    "desc": "Mr Yoda Suraksha Plus offers advanced full body checkup with detailed diagnostic tests.",
+    "price": "",
+    "was": "",
+    "priceIN": "₹1,499",
+    "wasIN": "",
+    "memberIN": "₹1349",
+    "cat": "Foundational health",
+    "kind": "panel",
+    "organs": [
+      "Blood",
+      "Liver",
+      "Kidney",
+      "Thyroid"
+    ],
+    "conditions": [
+      "General checkup"
+    ],
+    "tags": [
+      "Thyroid"
+    ],
+    "markers": [
+      "BLOOD UREA NITROGEN (BUN)",
+      "CALCIUM - TOTAL",
+      "CBC(COMPLETE BLOOD COUNT)",
+      "C-REACTIVE PROTEIN (CRP)",
+      "CUE (COMPLETE URINE EXAMINATION)",
+      "EGFR (ESTIMATED GLOMERULAR FILTRATION RATE) BY MDRD EQUATION",
+      "ESR (ERYTHROCYTE SEDIMENTATION RATE)",
+      "FBS (GLUCOSE FASTING)",
+      "HBA1C",
+      "IRON / TIBC",
+      "LIPID PROFILE",
+      "LIVER FUNCTION TEST(LFT)",
+      "RANDOM BLOOD GLUCOSE (RBS)",
+      "SERUM CREATININE",
+      "SERUM UREA",
+      "THYROID PROFILE (T3",
+      "T4",
+      "TSH)",
+      "URIC ACID -SERUM"
+    ],
+    "markerCount": 19,
+    "chips": [
+      "Full Body Checkup"
+    ],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/yoda-suraksha-plus/",
+    "sourceDate": "2026-10-12"
+  },
+  {
+    "slug": "india-renal-function-tests",
+    "href": "/tests/india-renal-function-tests",
+    "name": "Renal Function Tests",
+    "desc": "RFTs test evaluate how well the kidneys filter waste and maintain fluid and electrolyte balance.",
+    "price": "",
+    "was": "",
+    "priceIN": "₹900",
+    "wasIN": "",
+    "memberIN": "₹810",
+    "cat": "Liver & kidney",
+    "kind": "single",
+    "organs": [
+      "Kidney"
+    ],
+    "conditions": [
+      "Kidney health"
+    ],
+    "tags": [
+      "Kidney Function Panel",
+      "RFT"
+    ],
+    "markers": [],
+    "markerCount": 0,
+    "chips": [],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/renal-function-tests/",
+    "sourceDate": "2026-10-12",
+    "reportsIn": "12 Hrs",
+    "sample": "Blood (and sometimes urine)"
+  },
+  {
+    "slug": "india-thyroid-anaemia-energy-gene-panel",
+    "href": "/tests/india-thyroid-anaemia-energy-gene-panel",
+    "name": "Thyroid, Anaemia & Energy Gene Panel",
+    "desc": "Finds the common causes of tiredness: Thyroid, anaemia, iron and B12 and screens for thalassaemia trait.",
+    "price": "",
+    "was": "",
+    "priceIN": "₹14,999",
+    "wasIN": "",
+    "memberIN": "₹13999",
+    "cat": "Hormones & thyroid",
+    "kind": "panel",
+    "organs": [
+      "Thyroid",
+      "Blood"
+    ],
+    "conditions": [
+      "Thyroid disorders",
+      "Anemia",
+      "Fatigue & energy"
+    ],
+    "tags": [
+      "Thyroid",
+      "Disorders of Blood",
+      "Endocrine System/Hormones"
+    ],
+    "markers": [
+      "CBC(Complete Blood Count)",
+      "CUE (Complete Urine Examination)",
+      "FBS (Glucose Fasting)",
+      "HbA1C",
+      "Lipid Profile",
+      "Liver Function Test(LFT)",
+      "Serum Urea",
+      "Serum Creatinine",
+      "Electrolytes Serum",
+      "Hs-CRP (High Sensitive Reactive Protein)",
+      "Apolipoprotein A1 & B",
+      "Lipoprotein (A)",
+      "NT PRO BNP (N- Terminal Pro  B Type Natriuretic Peptide)",
+      "CPK-MB",
+      "CPK-Total",
+      "Magnesium Serum",
+      "Uric Acid -Serum",
+      "Vitamin B12",
+      "Folate",
+      "Homocysteine",
+      "25 Hydroxy Vitamin D",
+      "Thyroid Profile (T3T4TSH)",
+      "Calcium - Total",
+      "ESR (Erythrocyte Sedimentation Rate)",
+      "Ferritin",
+      "Iron Profile -I",
+      "APTT (Activated Partial Thromboplastin Time)",
+      "PT(Prothrombin Time)",
+      "Blood Group Abo & Rh Typing",
+      "Whole Exome Sequencing"
+    ],
+    "markerCount": 30,
+    "chips": [
+      "Thyroid"
+    ],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/thyroid-anaemia-energy-gene-panel/",
+    "sourceDate": "2026-10-12",
+    "reportsIn": "5 Weeks",
+    "sample": "Blood + urine\n"
+  },
+  {
+    "slug": "india-esr-erythrocyte-sedimentation-rate",
+    "href": "/tests/india-esr-erythrocyte-sedimentation-rate",
+    "name": "ESR (Erythrocyte Sedimentation Rate)",
+    "desc": "ESR measures how quickly red blood cells settle at the bottom of a tube.",
+    "price": "",
+    "was": "",
+    "priceIN": "₹250",
+    "wasIN": "",
+    "memberIN": "₹225",
+    "cat": "Immunity & inflammation",
+    "kind": "single",
+    "organs": [
+      "Blood",
+      "Immune system"
+    ],
+    "conditions": [],
+    "tags": [
+      "Sed Rate",
+      "Westergren ESR"
+    ],
+    "markers": [],
+    "markerCount": 0,
+    "chips": [],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/esr-erythrocyte-sedimentation-rate/",
+    "sourceDate": "2026-10-12",
+    "reportsIn": "12–24 Hrs",
+    "sample": "Blood"
+  },
+  {
+    "slug": "india-yoda-suraksha-comprehensive",
+    "href": "/tests/india-yoda-suraksha-comprehensive",
+    "name": "Yoda Suraksha Comprehensive",
+    "desc": "Book Yoda Suraksha Comprehensive at Mr Yoda for advanced full body health checkup and preventive diagnostic tests.",
+    "price": "",
+    "was": "",
+    "priceIN": "₹2,499",
+    "wasIN": "",
+    "memberIN": "₹2249",
+    "cat": "Foundational health",
+    "kind": "panel",
+    "organs": [
+      "Blood",
+      "Liver",
+      "Kidney",
+      "Thyroid"
+    ],
+    "conditions": [
+      "General checkup"
+    ],
+    "tags": [
+      "Thyroid"
+    ],
+    "markers": [
+      "25 HYDROXY VITAMIN D",
+      "BLOOD UREA NITROGEN (BUN)",
+      "CALCIUM - TOTAL",
+      "CBC(COMPLETE BLOOD COUNT)",
+      "C-REACTIVE PROTEIN (CRP)",
+      "CUE (COMPLETE URINE EXAMINATION)",
+      "ECG (ELECTROCARDIOGRAPHY)",
+      "EGFR (ESTIMATED GLOMERULAR FILTRATION RATE) BY MDRD EQUATION",
+      "ELECTROLYTES SERUM",
+      "ESR (ERYTHROCYTE SEDIMENTATION RATE)",
+      "FBS (GLUCOSE FASTING)",
+      "GENERAL PHYSICIAN CONSULTATION",
+      "HBA1C",
+      "IRON / TIBC",
+      "LIPID PROFILE",
+      "LIVER FUNCTION TEST(LFT)",
+      "RANDOM BLOOD GLUCOSE (RBS)",
+      "SERUM CREATININE",
+      "SERUM UREA",
+      "THYROID PROFILE (T3",
+      "T4",
+      "TSH)",
+      "URIC ACID -SERUM",
+      "VITAMIN B12"
+    ],
+    "markerCount": 24,
+    "chips": [
+      "Full Body Checkup"
+    ],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/yoda-suraksha-comprehensive/",
+    "sourceDate": "2026-10-12",
+    "reportsIn": "SAME DAY"
+  },
+  {
+    "slug": "india-culture-sensitivity-urine",
+    "href": "/tests/india-culture-sensitivity-urine",
+    "name": "Culture & Sensitivity -Urine",
+    "desc": "This test detects bacterial or fungal infections in the urinary tract by culturing urine and testing the growth against various antibiotics.",
+    "price": "",
+    "was": "",
+    "priceIN": "₹1,000",
+    "wasIN": "",
+    "memberIN": "₹900",
+    "cat": "Liver & kidney",
+    "kind": "single",
+    "organs": [
+      "Kidney"
+    ],
+    "conditions": [
+      "Kidney health"
+    ],
+    "tags": [
+      "Urine C/S",
+      "Urine Culture"
+    ],
+    "markers": [],
+    "markerCount": 0,
+    "chips": [],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/culture-sensitivity-urine/",
+    "sourceDate": "2026-10-12",
+    "reportsIn": "48–72 Hrs",
+    "sample": "Urine"
+  },
+  {
+    "slug": "india-yoda-samraksha-female",
+    "href": "/tests/india-yoda-samraksha-female",
+    "name": "Yoda Samraksha (Female)",
+    "desc": "Mr Yoda Samraksha (Female) package offers complete health screening with essential diagnostic tests.",
+    "price": "",
+    "was": "",
+    "priceIN": "₹7,999",
+    "wasIN": "",
+    "memberIN": "₹7199",
+    "cat": "Women's health",
+    "kind": "panel",
+    "organs": [
+      "Blood",
+      "Thyroid"
+    ],
+    "conditions": [
+      "General checkup"
+    ],
+    "tags": [
+      "Thyroid"
+    ],
+    "markers": [
+      "25 HYDROXY VITAMIN D",
+      "2D ECHO",
+      "APOLIPOPROTEIN A1 & B",
+      "APTT (ACTIVATED PARTIAL THROMBOPLASTIN TIME)",
+      "CA - 125",
+      "CA 15.3",
+      "CALCIUM - TOTAL",
+      "CBP(COMPLETE BLOOD PICTURE)",
+      "CUE (COMPLETE URINE EXAMINATION)",
+      "ECG (ELECTROCARDIOGRAPHY)",
+      "EGFR (ESTIMATED GLOMERULAR FILTRATION RATE) BY MDRD EQUATION",
+      "ELECTROLYTES SERUM",
+      "ESR (ERYTHROCYTE SEDIMENTATION RATE)",
+      "ESTRADIOL (E2)",
+      "FBS (GLUCOSE FASTING)",
+      "FERRITIN",
+      "FOLATE",
+      "FSH(FOLLICLE STIMULATING HORMONE)",
+      "HBA1C",
+      "HS-CRP (HIGH SENSITIVE REACTIVE PROTEIN)",
+      "IRON / TIBC",
+      "LH (LUTEINIZING HORMONE)",
+      "LIPID PROFILE",
+      "LIVER FUNCTION TEST(LFT)",
+      "MAMMOGRAM BILATERAL",
+      "MICROALBUMIN - URINE",
+      "PAP SMEAR ABOVE 40",
+      "PHOSPHORUS SERUM",
+      "PPBS (POST PRANDIAL GLUCOSE)",
+      "PROGESTERONE",
+      "PT(PROTHROMBIN TIME)",
+      "SERUM CREATININE",
+      "SERUM PROLACTIN",
+      "SERUM UREA",
+      "TREAD MILL TEST (TMT)",
+      "URIC ACID -SERUM",
+      "USG WHOLE ABDOMEN",
+      "VITAMIN B12",
+      "X-RAY CHEST PA VIEW",
+      "Thyroid Profile (T3T4TSH)"
+    ],
+    "markerCount": 40,
+    "chips": [
+      "Full Body Checkup",
+      "Women's Health"
+    ],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/yoda-samraksha-female/",
+    "sourceDate": "2026-10-12",
+    "gender": "female"
+  },
+  {
+    "slug": "india-beta-hcg",
+    "href": "/tests/india-beta-hcg",
+    "name": "Beta HCG",
+    "desc": "Beta hCG is a hormone produced by the placenta shortly after fertilization.",
+    "price": "",
+    "was": "",
+    "priceIN": "₹950",
+    "wasIN": "",
+    "memberIN": "₹855",
+    "cat": "Women's health",
+    "kind": "single",
+    "organs": [
+      "Reproductive"
+    ],
+    "conditions": [],
+    "tags": [
+      "β-hCG",
+      "Quantitative hCG",
+      "Pregnancy Hormone Test"
+    ],
+    "markers": [],
+    "markerCount": 0,
+    "chips": [
+      "Women's Health"
+    ],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/beta-hcg/",
+    "sourceDate": "2026-10-12",
+    "reportsIn": "24–48 Hrs",
+    "sample": "Blood",
+    "gender": "female"
+  },
+  {
+    "slug": "india-gut-skin-joints-gene-panel",
+    "href": "/tests/india-gut-skin-joints-gene-panel",
+    "name": "Gut, Skin & Joints Gene Panel",
+    "desc": "Screens for linked inflammatory conditions of the gut, skin and joints, and for poor absorption of nutrients.",
+    "price": "",
+    "was": "",
+    "priceIN": "₹14,999",
+    "wasIN": "",
+    "memberIN": "₹13999",
+    "cat": "Bone & joint",
+    "kind": "panel",
+    "organs": [
+      "Abdomen",
+      "Bone"
+    ],
+    "conditions": [
+      "Joint pain"
+    ],
+    "tags": [
+      "Gastro",
+      "Bone",
+      "Acne",
+      "Auto Immune disorders",
+      "Disorders of Bone"
+    ],
+    "markers": [
+      "CBC(Complete Blood Count)",
+      "CUE (Complete Urine Examination)",
+      "FBS (Glucose Fasting)",
+      "HbA1C",
+      "Lipid Profile",
+      "Liver Function Test(LFT)",
+      "Serum Urea",
+      "Serum Creatinine",
+      "Electrolytes Serum",
+      "Iron Profile -I",
+      "Ferritin",
+      "Vitamin B12",
+      "25 Hydroxy Vitamin D",
+      "Calcium - Total",
+      "C-Reactive Protein (CRP)",
+      "ESR (Erythrocyte Sedimentation Rate)",
+      "Uric Acid -Serum",
+      "Thyroid Profile (T3T4TSH)",
+      "Testosterone Total",
+      "Folate",
+      "Calprotectin Fecal (Stool)",
+      "Whole Exome Sequencing",
+      "Rheumatoid Factor ( RA) -Quantitative",
+      "Magnesium Serum",
+      "Phosphorus Serum",
+      "CPK-Total"
+    ],
+    "markerCount": 26,
+    "chips": [],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/gut-skin-joints-gene-panel/",
+    "sourceDate": "2026-10-12",
+    "reportsIn": "5 Weeks",
+    "sample": "Blood + urine + stool\n"
+  },
+  {
+    "slug": "india-blood-group-abo-rh-typing",
+    "href": "/tests/india-blood-group-abo-rh-typing",
+    "name": "Blood Group Abo & Rh Typing",
+    "desc": "This test identifies your blood type based on the presence or absence of A and B antigens on red blood cells and the Rh factor.",
+    "price": "",
+    "was": "",
+    "priceIN": "₹200",
+    "wasIN": "",
+    "memberIN": "₹180",
+    "cat": "Foundational health",
+    "kind": "single",
+    "organs": [
+      "Blood"
+    ],
+    "conditions": [],
+    "tags": [
+      "Blood Typing",
+      "ABO Rh Test",
+      "Blood Grouping"
+    ],
+    "markers": [],
+    "markerCount": 0,
+    "chips": [],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/blood-group-abo-rh-typing/",
+    "sourceDate": "2026-10-12",
+    "reportsIn": "Same day",
+    "sample": "Blood"
+  },
+  {
+    "slug": "india-yoda-samraksha-male",
+    "href": "/tests/india-yoda-samraksha-male",
+    "name": "Yoda Samraksha (Male)",
+    "desc": "Mr Yoda Samraksha (Male) package provides full body health checkup with essential diagnostic tests.",
+    "price": "",
+    "was": "",
+    "priceIN": "₹7,999",
+    "wasIN": "",
+    "memberIN": "₹7199",
+    "cat": "Men's health",
+    "kind": "panel",
+    "organs": [
+      "Blood",
+      "Thyroid"
+    ],
+    "conditions": [
+      "General checkup"
+    ],
+    "tags": [
+      "Thyroid"
+    ],
+    "markers": [
+      "25 HYDROXY VITAMIN D",
+      "2D ECHO",
+      "APOLIPOPROTEIN A1 & B",
+      "APTT (ACTIVATED PARTIAL THROMBOPLASTIN TIME)",
+      "CA 19.9",
+      "CALCIUM - TOTAL",
+      "CBP(COMPLETE BLOOD PICTURE)",
+      "CEA (CARCINO EMBRYONIC ANTIGEN)",
+      "CUE (COMPLETE URINE EXAMINATION)",
+      "ECG (ELECTROCARDIOGRAPHY)",
+      "EGFR (ESTIMATED GLOMERULAR FILTRATION RATE) BY MDRD EQUATION",
+      "ELECTROLYTES SERUM",
+      "ESR (ERYTHROCYTE SEDIMENTATION RATE)",
+      "FBS (GLUCOSE FASTING)",
+      "FERRITIN",
+      "FOLATE",
+      "HBA1C",
+      "HS-CRP (HIGH SENSITIVE REACTIVE PROTEIN)",
+      "IRON / TIBC",
+      "LIPID PROFILE",
+      "LIVER FUNCTION TEST(LFT)",
+      "MICROALBUMIN - URINE",
+      "PHOSPHORUS SERUM",
+      "PPBS (POST PRANDIAL GLUCOSE)",
+      "PSA (PROSTATE SPECIFIC ANTIGEN) - TOTAL",
+      "PT(PROTHROMBIN TIME)",
+      "SERUM CREATININE",
+      "SERUM PROLACTIN",
+      "SERUM UREA",
+      "TESTOSTERONE TOTAL",
+      "TREAD MILL TEST (TMT)",
+      "URIC ACID -SERUM",
+      "USG WHOLE ABDOMEN",
+      "VITAMIN B12",
+      "X-RAY CHEST PA VIEW",
+      "Thyroid Profile (T3T4TSH)"
+    ],
+    "markerCount": 36,
+    "chips": [
+      "Full Body Checkup"
+    ],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/yoda-samraksha-male/",
+    "sourceDate": "2026-10-12",
+    "gender": "male"
+  },
+  {
+    "slug": "india-calcium-total",
+    "href": "/tests/india-calcium-total",
+    "name": "Calcium - Total",
+    "desc": "The Total Calcium test measures the overall calcium concentration in your blood.",
+    "price": "",
+    "was": "",
+    "priceIN": "₹250",
+    "wasIN": "",
+    "memberIN": "₹225",
+    "cat": "Bone & joint",
+    "kind": "single",
+    "organs": [
+      "Bone"
+    ],
+    "conditions": [
+      "Bone health"
+    ],
+    "tags": [
+      "Serum Calcium",
+      "Total Calcium"
+    ],
+    "markers": [],
+    "markerCount": 0,
+    "chips": [],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/calcium-total/",
+    "sourceDate": "2026-10-12",
+    "reportsIn": "12 Hrs",
+    "sample": "Blood"
+  },
+  {
+    "slug": "india-yoda-samraksha-plus-female-",
+    "href": "/tests/india-yoda-samraksha-plus-female-",
+    "name": "Yoda Samraksha Plus ( Female )",
+    "desc": "Mr Yoda Samraksha Plus (Female) provides advanced full body checkup with detailed diagnostic tests.",
+    "price": "",
+    "was": "",
+    "priceIN": "₹9,999",
+    "wasIN": "",
+    "memberIN": "₹8999",
+    "cat": "Women's health",
+    "kind": "panel",
+    "organs": [
+      "Blood",
+      "Thyroid"
+    ],
+    "conditions": [
+      "General checkup"
+    ],
+    "tags": [],
+    "markers": [
+      "25 HYDROXY VITAMIN D",
+      "2D ECHO",
+      "APOLIPOPROTEIN A1 & B",
+      "APTT (ACTIVATED PARTIAL THROMBOPLASTIN TIME)",
+      "ASO (ANTI STREPTOLYSIN - O) TITRE",
+      "BONE DENSITOMETRY THREE REGIONS / WHOLE BODY",
+      "CA - 125",
+      "CA 15.3",
+      "CALCIUM - TOTAL",
+      "CBP(COMPLETE BLOOD PICTURE)",
+      "C-REACTIVE PROTEIN (CRP)",
+      "CUE (COMPLETE URINE EXAMINATION)",
+      "ECG (ELECTROCARDIOGRAPHY)",
+      "EGFR (ESTIMATED GLOMERULAR FILTRATION RATE) BY MDRD EQUATION",
+      "ELECTROLYTES SERUM",
+      "ESR (ERYTHROCYTE SEDIMENTATION RATE)",
+      "ESTRADIOL (E2)",
+      "FBS (GLUCOSE FASTING)",
+      "FERRITIN",
+      "FOLATE",
+      "FSH(FOLLICLE STIMULATING HORMONE)",
+      "HBA1C",
+      "HS-CRP (HIGH SENSITIVE REACTIVE PROTEIN)",
+      "IRON / TIBC",
+      "LH (LUTEINIZING HORMONE)",
+      "LIPID PROFILE",
+      "LIVER FUNCTION TEST(LFT)",
+      "MAMMOGRAM BILATERAL",
+      "MICROALBUMIN - URINE",
+      "PAP SMEAR ABOVE 40",
+      "PHOSPHORUS SERUM",
+      "PPBS (POST PRANDIAL GLUCOSE)",
+      "PROGESTERONE",
+      "PT(PROTHROMBIN TIME)",
+      "SERUM CREATININE",
+      "SERUM PROLACTIN",
+      "SERUM UREA",
+      "TMT (TREAD MILL TEST)",
+      "TROPONIN - I",
+      "URIC ACID -SERUM",
+      "USG WHOLE ABDOMEN",
+      "VITAMIN B12",
+      "X-RAY CHEST PA VIEW"
+    ],
+    "markerCount": 43,
+    "chips": [
+      "Full Body Checkup",
+      "Women's Health"
+    ],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/yoda-samraksha-plus-female-/",
+    "sourceDate": "2026-10-12",
+    "gender": "female"
+  },
+  {
+    "slug": "india-aptt-activated-partial-thromboplastin-time",
+    "href": "/tests/india-aptt-activated-partial-thromboplastin-time",
+    "name": "APTT (Activated Partial Thromboplastin Time)",
+    "desc": "The APTT test evaluates the efficiency of the intrinsic coagulation cascade by adding activators (phospholipid and silica) to citrated plasma and timing clot formation.",
+    "price": "",
+    "was": "",
+    "priceIN": "₹590",
+    "wasIN": "",
+    "memberIN": "₹531",
+    "cat": "Foundational health",
+    "kind": "single",
+    "organs": [
+      "Blood"
+    ],
+    "conditions": [],
+    "tags": [
+      "aPTT",
+      "Partial Thromboplastin Time"
+    ],
+    "markers": [],
+    "markerCount": 0,
+    "chips": [],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/aptt-activated-partial-thromboplastin-time/",
+    "sourceDate": "2026-10-12",
+    "reportsIn": "Same Days (typically within Hrs)",
+    "sample": "Citrated plasma (blood)"
+  },
+  {
+    "slug": "india-pcod-pcos-gene-panel",
+    "href": "/tests/india-pcod-pcos-gene-panel",
+    "name": "PCOD / PCOS Gene Panel",
+    "desc": "Investigates PCOS, rules out look-alike conditions and measures its effect on blood sugar, liver and cholesterol.",
+    "price": "",
+    "was": "",
+    "priceIN": "₹16,999",
+    "wasIN": "",
+    "memberIN": "₹15999",
+    "cat": "Women's health",
+    "kind": "panel",
+    "organs": [
+      "Reproductive"
+    ],
+    "conditions": [
+      "PCOS & periods"
+    ],
+    "tags": [
+      "Nutritionist",
+      "Pregnancy",
+      "Thyroid",
+      "Health Checkup",
+      "Fertility"
+    ],
+    "markers": [
+      "CBC(Complete Blood Count)",
+      "CUE (Complete Urine Examination)",
+      "FBS (Glucose Fasting)",
+      "HbA1C",
+      "Lipid Profile",
+      "Liver Function Test(LFT)",
+      "Serum Urea",
+      "Serum Creatinine",
+      "Electrolytes Serum",
+      "FSH(Follicle Stimulating Hormone)",
+      "LH (Luteinizing Hormone)",
+      "SHBG ( Sex Hormone Binding Globulin)",
+      "Testosterone Total",
+      "Serum Prolactin",
+      "Thyroid Profile (T3T4TSH)",
+      "25 Hydroxy Vitamin D",
+      "Vitamin B12",
+      "Uric Acid -Serum",
+      "Iron Profile -I",
+      "Ferritin",
+      "17 Hydroxy Progesterone",
+      "DHEA - Sulphate",
+      "Free Testosterone",
+      "Insulin  Fasting",
+      "AMH (Anti Mullerian Hormone)",
+      "Hs-CRP (High Sensitive Reactive Protein)"
+    ],
+    "markerCount": 26,
+    "chips": [
+      "Women's Health"
+    ],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/pcod-pcos-gene-panel/",
+    "sourceDate": "2026-10-12",
+    "reportsIn": "5 Weeks",
+    "sample": "Blood + urine\n",
+    "gender": "female"
+  },
+  {
+    "slug": "india-ptprothrombin-time",
+    "href": "/tests/india-ptprothrombin-time",
+    "name": "PT(Prothrombin Time)",
+    "desc": "PT test measures how long it takes blood to clot by evaluating clotting factors produced in the liver.",
+    "price": "",
+    "was": "",
+    "priceIN": "₹400",
+    "wasIN": "",
+    "memberIN": "₹360",
+    "cat": "Foundational health",
+    "kind": "single",
+    "organs": [
+      "Blood"
+    ],
+    "conditions": [],
+    "tags": [
+      "PT",
+      "Pro Time",
+      "INR (International Normalized Ratio)"
+    ],
+    "markers": [],
+    "markerCount": 0,
+    "chips": [],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/ptprothrombin-time/",
+    "sourceDate": "2026-10-12",
+    "reportsIn": "Same day",
+    "sample": "Blood"
+  },
+  {
+    "slug": "india-yoda-samraksha-plus-male-",
+    "href": "/tests/india-yoda-samraksha-plus-male-",
+    "name": "Yoda Samraksha Plus ( Male )",
+    "desc": "Mr Yoda presents Yoda Samraksha Plus (Male) with complete health checkup and advanced blood tests.",
+    "price": "",
+    "was": "",
+    "priceIN": "₹9,999",
+    "wasIN": "",
+    "memberIN": "₹8999",
+    "cat": "Men's health",
+    "kind": "panel",
+    "organs": [
+      "Blood",
+      "Thyroid"
+    ],
+    "conditions": [
+      "General checkup"
+    ],
+    "tags": [],
+    "markers": [
+      "25 HYDROXY VITAMIN D",
+      "2D ECHO",
+      "APOLIPOPROTEIN A1 & B",
+      "APTT (ACTIVATED PARTIAL THROMBOPLASTIN TIME)",
+      "BONE DENSITOMETRY THREE REGIONS / WHOLE BODY",
+      "CA 19.9",
+      "CALCIUM - TOTAL",
+      "CBP(COMPLETE BLOOD PICTURE)",
+      "CEA (CARCINO EMBRYONIC ANTIGEN)",
+      "C-REACTIVE PROTEIN (CRP)",
+      "CUE (COMPLETE URINE EXAMINATION)",
+      "ECG (ELECTROCARDIOGRAPHY)",
+      "EGFR (ESTIMATED GLOMERULAR FILTRATION RATE) BY MDRD EQUATION",
+      "ELECTROLYTES SERUM",
+      "ESR (ERYTHROCYTE SEDIMENTATION RATE)",
+      "FBS (GLUCOSE FASTING)",
+      "FERRITIN",
+      "FOLATE",
+      "HBA1C",
+      "HS-CRP (HIGH SENSITIVE REACTIVE PROTEIN)",
+      "IRON / TIBC",
+      "LIPID PROFILE",
+      "LIVER FUNCTION TEST(LFT)",
+      "MICROALBUMIN - URINE",
+      "PHOSPHORUS SERUM",
+      "PPBS (POST PRANDIAL GLUCOSE)",
+      "PSA (PROSTATE SPECIFIC ANTIGEN) - TOTAL",
+      "PT(PROTHROMBIN TIME)",
+      "SERUM CREATININE",
+      "SERUM PROLACTIN",
+      "SERUM UREA",
+      "TESTOSTERONE TOTAL",
+      "TREAD MILL TEST (TMT)",
+      "TROPONIN - I",
+      "URIC ACID -SERUM",
+      "USG WHOLE ABDOMEN",
+      "VITAMIN B12",
+      "X-RAY CHEST PA VIEW"
+    ],
+    "markerCount": 38,
+    "chips": [
+      "Full Body Checkup"
+    ],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/yoda-samraksha-plus-male-/",
+    "sourceDate": "2026-10-12",
+    "gender": "male"
+  },
+  {
+    "slug": "india-double-marker-life-cycle",
+    "href": "/tests/india-double-marker-life-cycle",
+    "name": "Double Marker (Life Cycle)",
+    "desc": "This prenatal screening test evaluates the risk of genetic disorders in the fetus by measuring two markers.",
+    "price": "",
+    "was": "",
+    "priceIN": "₹2,500",
+    "wasIN": "",
+    "memberIN": "₹2250",
+    "cat": "Women's health",
+    "kind": "single",
+    "organs": [
+      "Reproductive"
+    ],
+    "conditions": [],
+    "tags": [
+      "Dual Marker Test",
+      "First Trimester Screening"
+    ],
+    "markers": [],
+    "markerCount": 0,
+    "chips": [
+      "Women's Health"
+    ],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/double-marker-life-cycle/",
+    "sourceDate": "2026-10-12",
+    "reportsIn": "24 - 48 Hrs",
+    "sample": "Blood",
+    "gender": "female"
+  },
+  {
+    "slug": "india-yoda-senior-citizen-male",
+    "href": "/tests/india-yoda-senior-citizen-male",
+    "name": "Yoda Senior Citizen Male",
+    "desc": "Mr Yoda Senior Citizen Male health checkup covers complete diagnostic tests for elderly men.",
+    "price": "",
+    "was": "",
+    "priceIN": "₹2,999",
+    "wasIN": "",
+    "memberIN": "₹2699",
+    "cat": "Men's health",
+    "kind": "panel",
+    "organs": [
+      "Blood"
+    ],
+    "conditions": [
+      "General checkup"
+    ],
+    "tags": [],
+    "markers": [
+      "25 HYDROXY VITAMIN D",
+      "BLOOD UREA NITROGEN (BUN)",
+      "CALCIUM - TOTAL",
+      "CBP(COMPLETE BLOOD PICTURE)",
+      "CUE (COMPLETE URINE EXAMINATION)",
+      "ELECTROLYTES SERUM",
+      "ESR (ERYTHROCYTE SEDIMENTATION RATE)",
+      "FBS (GLUCOSE FASTING)",
+      "HBA1C",
+      "IRON LEVEL - SERUM",
+      "LIPID PROFILE",
+      "LIVER FUNCTION TEST(LFT)",
+      "PSA (PROSTATE SPECIFIC ANTIGEN) - TOTAL",
+      "SERUM CREATININE",
+      "URIC ACID -SERUM",
+      "VITAMIN B12"
+    ],
+    "markerCount": 16,
+    "chips": [
+      "Senior Citizen"
+    ],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/yoda-senior-citizen-male/",
+    "sourceDate": "2026-10-12",
+    "gender": "male"
+  },
+  {
+    "slug": "india-testosterone-total",
+    "href": "/tests/india-testosterone-total",
+    "name": "Testosterone Total",
+    "desc": "Testosterone is a steroid hormone produced primarily in the testes (men) and ovaries (women), and in small amounts by adrenal glands.",
+    "price": "",
+    "was": "",
+    "priceIN": "₹780",
+    "wasIN": "",
+    "memberIN": "₹702",
+    "cat": "Hormones & thyroid",
+    "kind": "single",
+    "organs": [
+      "Reproductive"
+    ],
+    "conditions": [],
+    "tags": [
+      "Serum Testosterone",
+      "Total Testosterone"
+    ],
+    "markers": [],
+    "markerCount": 0,
+    "chips": [],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/testosterone-total/",
+    "sourceDate": "2026-10-12",
+    "reportsIn": "24 Hrs",
+    "sample": "Blood"
+  },
+  {
+    "slug": "india-yoda-senior-citizen-female",
+    "href": "/tests/india-yoda-senior-citizen-female",
+    "name": "Yoda Senior Citizen Female",
+    "desc": "Advanced Yoda senior citizen female health checkup with essential diagnostic tests.",
+    "price": "",
+    "was": "",
+    "priceIN": "₹2,999",
+    "wasIN": "",
+    "memberIN": "₹2699",
+    "cat": "Women's health",
+    "kind": "panel",
+    "organs": [
+      "Blood"
+    ],
+    "conditions": [
+      "General checkup"
+    ],
+    "tags": [],
+    "markers": [
+      "BLOOD UREA NITROGEN (BUN)",
+      "CA - 125",
+      "CALCIUM - TOTAL",
+      "CBP(COMPLETE BLOOD PICTURE)",
+      "CUE (COMPLETE URINE EXAMINATION)",
+      "ELECTROLYTES SERUM",
+      "ESR (ERYTHROCYTE SEDIMENTATION RATE)",
+      "FBS (GLUCOSE FASTING)",
+      "HBA1C",
+      "IRON LEVEL - SERUM",
+      "LIPID PROFILE",
+      "LIVER FUNCTION TEST(LFT)",
+      "SERUM CREATININE",
+      "THYROID PROFILE (T3T4TSH)",
+      "URIC ACID -SERUM",
+      "VITAMIN B12",
+      "125 DIHYDROXY VITAMIN D"
+    ],
+    "markerCount": 17,
+    "chips": [
+      "Senior Citizen",
+      "Women's Health"
+    ],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/yoda-senior-citizen-female/",
+    "sourceDate": "2026-10-12",
+    "reportsIn": "12",
+    "gender": "female"
+  },
+  {
+    "slug": "india-total-ige",
+    "href": "/tests/india-total-ige",
+    "name": "Total IgE",
+    "desc": "The Total IgE test evaluates the amount of immunoglobulin E antibodies in your blood, which are typically elevated in allergic conditions such as asthma, eczema, and rhinitis.",
+    "price": "",
+    "was": "",
+    "priceIN": "₹700",
+    "wasIN": "",
+    "memberIN": "₹630",
+    "cat": "Allergy & sensitivity",
+    "kind": "single",
+    "organs": [
+      "Immune system"
+    ],
+    "conditions": [
+      "Allergies"
+    ],
+    "tags": [
+      "IgE Total",
+      "Serum IgE"
+    ],
+    "markers": [],
+    "markerCount": 0,
+    "chips": [
+      "Allergy"
+    ],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/total-ige/",
+    "sourceDate": "2026-10-12",
+    "reportsIn": "12 Hrs",
+    "sample": "Blood"
+  },
+  {
+    "slug": "india-pregnancy-well-being-panel",
+    "href": "/tests/india-pregnancy-well-being-panel",
+    "name": "Pregnancy Well-Being Panel",
+    "desc": "This package can be used to assess the general well-being of the mother - Pre conception as well as during pregnancy .",
+    "price": "",
+    "was": "",
+    "priceIN": "₹9,000",
+    "wasIN": "",
+    "memberIN": "₹8100",
+    "cat": "Women's health",
+    "kind": "panel",
+    "organs": [
+      "Reproductive"
+    ],
+    "conditions": [],
+    "tags": [
+      "Pregnancy"
+    ],
+    "markers": [
+      "CALCIUM - TOTAL",
+      "CBP(COMPLETE BLOOD PICTURE)",
+      "CUE (COMPLETE URINE EXAMINATION)",
+      "DOUBLE MARKER (LIFE CYCLE)",
+      "ESR (ERYTHROCYTE SEDIMENTATION RATE)",
+      "FOLATE",
+      "IRON / TIBC",
+      "RANDOM BLOOD GLUCOSE (RBS)",
+      "TORCH 10 WITHOUT AVIDITY",
+      "VITAMIN B12"
+    ],
+    "markerCount": 10,
+    "chips": [
+      "Pregnancy",
+      "Women's Health"
+    ],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/pregnancy-well-being-panel/",
+    "sourceDate": "2026-10-12",
+    "gender": "female"
+  },
+  {
+    "slug": "india-triple-marker-life-cycle",
+    "href": "/tests/india-triple-marker-life-cycle",
+    "name": "Triple Marker (Life Cycle)",
+    "desc": "This test helps doctors estimate the chance of certain genetic conditions in the baby.",
+    "price": "",
+    "was": "",
+    "priceIN": "₹2,500",
+    "wasIN": "",
+    "memberIN": "₹2250",
+    "cat": "Women's health",
+    "kind": "single",
+    "organs": [
+      "Reproductive"
+    ],
+    "conditions": [],
+    "tags": [
+      "Triple Screen Test",
+      "AFP Plus Test",
+      "Multiple Marker Screening"
+    ],
+    "markers": [],
+    "markerCount": 0,
+    "chips": [
+      "Women's Health"
+    ],
+    "regions": [
+      "India"
+    ],
+    "sourceUrl": "https://www.mryoda.com/diagnostics/ameerpet-(hq)/triple-marker-life-cycle/",
+    "sourceDate": "2026-10-12",
+    "reportsIn": "3–5 Days",
+    "sample": "Blood",
+    "gender": "female"
+  }
+]

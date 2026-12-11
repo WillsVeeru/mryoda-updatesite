@@ -1,0 +1,654 @@
+/* India presentation, October 2026. Copy, fonts, palette and .ybtn-* remain authored elsewhere. */
+.yodaara-root[data-region="India"]:is([data-yodaara-page="home"], [data-yodaara-page="panel"], [data-yodaara-page="frat"], [data-yodaara-page="get-started"], [data-yodaara-page="checkout"]) {
+  /* User decision, 12 Oct: decorative section eyebrows stay off outside the locked home hero. */
+  & .yd-section-eyebrow,
+  & #faqs .t-eyebrow,
+  & .yd-checkout-section-title > .t-eyebrow,
+  & .yd-cart-product .t-eyebrow { display: none; }
+  & .yd-section-eyebrow + :is(h1,h2,h3,p),
+  & .reveal:has(> .yd-section-eyebrow) + .reveal > :is(h1,h2,h3,p),
+  & #faqs h2,
+  & .yd-checkout-section-title h2,
+  & .yd-cart-product .t-title-lg { margin-top: 0; }
+  & .reveal:has(> .yd-section-eyebrow) { display: none; }
+  & .yd-early-copy .t-h2 { margin-top: 0; }
+  & .yd-text-passage { display: block; }
+  & .yd-text-passage + .yd-text-passage { margin-top: 16px; }
+  & .yd-number { color: var(--color-accentink); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: .05em; }
+  & .yd-text-link { display: inline-flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; text-decoration: underline; text-decoration-color: var(--color-line); text-underline-offset: 6px; }
+  & .yd-text-link:hover { color: var(--color-accentink); }
+  & :is(.yd-editorial-heading, .yd-membership-layout, .yd-myhealth-layout, .yd-signs-layout) { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; align-items: center; }
+  & .yd-editorial-heading { align-items: end; }
+  & :is(.yd-editorial-heading,.yd-membership-layout,.yd-myhealth-layout,.yd-signs-layout) .t-h2 { max-width: 590px; }
+  & .yd-editorial-heading > p { max-width: 520px; }
+  & .yd-text-link svg { flex-shrink: 0; }
+
+  /* A booking is one clear package with two included parts. */
+  & .yd-booking-layout { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.45fr); gap: 48px; align-items: center; }
+  & .yd-booking-intro > p { margin-block: 24px 32px; max-width: 470px; font-size: 17px; }
+  & .yd-booking-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); position: relative; gap: 16px; }
+  & .yd-booking-pair article { background: var(--color-paper); border-radius: 24px; padding: 32px 28px; }
+  & .yd-booking-pair h3 { margin-block: 24px; min-height: 84px; font-size: 22px; line-height: 1.35; font-weight: 600; text-wrap: balance; }
+  & .yd-booking-pair li { padding-block: 14px; border-top: 1px solid var(--color-line); font-size: 15px; line-height: 1.6; }
+  & .yd-booking-plus { position: absolute; z-index: 1; top: 48%; left: 50%; translate: -50% -50%; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--color-cream); color: var(--color-accentink); font-size: 22px; }
+
+  /* Compact, intentional disclosure replaces a wall of equally weighted cards. */
+  & .yd-disclosure { border-bottom: 1px solid var(--color-line); min-width: 0; }
+  & .yd-disclosure-trigger { display: flex; gap: 16px; align-items: center; width: 100%; min-height: 88px; padding: 22px 0; text-align: left; border-radius: 8px; }
+  & .yd-disclosure-trigger:hover .yd-disclosure-title { color: var(--color-accentink); }
+  & :is(.yd-disclosure-trigger,.yd-explorer-trigger,.yd-category-check):focus-visible { outline: 2px solid var(--color-ink); outline-offset: 4px; }
+  & .yd-disclosure-title { flex: 1; min-width: 0; font-size: 18px; line-height: 1.4; font-weight: 500; transition: color .2s; }
+  & .yd-disclosure-meta { font-size: 12px; color: var(--color-ink-soft); white-space: nowrap; }
+  & .yd-disclosure-chevron { flex-shrink: 0; color: var(--color-ink-soft); transition: transform .3s; }
+  & .yd-disclosure[data-open="true"] .yd-disclosure-chevron { transform: rotate(180deg); }
+  & .yd-disclosure-body { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows .35s ease, opacity .25s ease, visibility .35s; }
+  & .yd-disclosure[data-open="true"] > .yd-disclosure-body { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
+  & .yd-disclosure-body > div { overflow: hidden; }
+  & .yd-disclosure-content { padding: 0 0 24px 32px; font-size: 16px; line-height: 1.65; color: var(--color-ink-soft); }
+  & .yd-system-directory { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 40px; margin-top: 48px; }
+  & .yd-system-directory .yd-disclosure { align-self: start; }
+  & .yd-system-detail { display: flex; gap: 24px; align-items: center; justify-content: space-between; }
+  & .yd-system-detail a { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; background: var(--color-cream); color: var(--color-ink); }
+  & .yd-membership-layout { align-items: start; }
+  & .yd-membership-layout > :first-child { padding-right: 40px; }
+  & .yd-membership-benefits { padding: 8px 32px; border-radius: 24px; background: var(--color-paper); }
+  & .yd-membership-benefits > :last-child { border: 0; }
+  & .yd-membership-footer { display: flex; align-items: center; justify-content: space-between; gap: 32px; margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--color-line); }
+  & .yd-membership-footer p { font-size: 14px; line-height: 1.65; color: var(--color-ink-soft); max-width: 660px; }
+  & .yd-membership-footer p + p { margin-top: 6px; }
+  & .yd-membership-footer .yd-text-link { max-width: 300px; flex-shrink: 0; }
+
+  /* A different visual pace: one image, two evidence blocks, one booking row. */
+  & .yd-frat-editorial .site-container { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 24px; }
+  & .yd-frat-intro { display: contents; }
+  & .yd-frat-intro > :first-child { padding-right: 24px; align-self: start; }
+  & .yd-frat-intro > :last-child { grid-column: 2; grid-row: 1 / span 4; height: 100%; min-height: 540px; aspect-ratio: auto; }
+  & .yd-frat-intro img { object-position: 50% 35%; }
+  & .yd-frat-editorial .t-lead { font-size: 17px; line-height: 1.7; }
+  & .yd-frat-stats { grid-column: 1; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 32px; gap: 24px; }
+  & .yd-frat-stats li > :first-child { font-size: clamp(36px,4vw,56px); }
+  & .yd-frat-stats li > p:last-child { font-size: 14px; line-height: 1.6; margin-top: 12px; }
+  & .yd-frat-source { grid-column: 1; padding-right: 24px; font-size: 11px; line-height: 1.65; }
+  & .yd-frat-disclaimer { grid-column: 1; font-size: 14px; }
+  & .yd-frat-booking { grid-column: 1 / -1; background: var(--color-cream); border-radius: 24px; padding: 28px 32px; }
+  & .yd-pregnancy-note { grid-column: 1 / -1; background: transparent; padding: 0; margin-top: 28px; border-radius: 0; }
+  & .yd-pregnancy-note p { font-size: 14px; max-width: 710px; }
+  & .yd-pregnancy-note a { font-size: 14px; }
+
+  /* The story reads in normal flow; motion supports the content, not the scroll. */
+  & .yd-early-editorial { padding-block: clamp(64px,7.8vw,112px); background: var(--color-paper); }
+  & .yd-early-layout { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); gap: 64px; align-items: center; }
+  & .yd-early-media { position: relative; overflow: hidden; border-radius: 28px; background: var(--color-cream); aspect-ratio: 4 / 5; max-height: 610px; }
+  & .yd-early-media img { object-position: 50% 50%; width: 100%; height: 100%; object-fit: cover; }
+  & .yd-early-copy .t-h2 { margin: 0 0 24px; }
+  & .yd-early-copy .t-lead { font-size: 17px; line-height: 1.7; }
+  & .yd-age-notes { margin-top: 24px; }
+  & .yd-age-notes .yd-disclosure-content { padding-left: 0; }
+  & .yd-early-steps { margin-top: 48px; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 32px; }
+  & .yd-early-steps li { display: flex; gap: 16px; padding-top: 24px; border-top: 1px solid var(--color-line); }
+  & .yd-early-steps h3 { font-size: 18px; font-weight: 600; }
+  & .yd-early-steps p { margin-top: 8px; font-size: 15px; line-height: 1.65; color: var(--color-ink-soft); }
+  & .yd-early-steps .yd-number { padding-top: 4px; }
+  & .yd-journey-editorial { background: var(--color-cream); }
+  & .yd-journey-rail { gap: 0; margin-top: 48px; }
+  & .yd-journey-rail li { padding: 28px 28px 0 0; position: relative; }
+  & .yd-journey-rail li:not(:first-child) { padding-left: 24px; }
+  & .yd-journey-rail li > span { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--color-paper); font-size: 15px; }
+  & .yd-journey-rail li > h3 { font-size: 18px; }
+  & .yd-journey-rail li > p { font-size: 15px; }
+  & .yd-myhealth-editorial { background: var(--color-cream); }
+  & .yd-myhealth-layout { gap: 64px; }
+  & .yd-health-timeline { display: grid; gap: 12px; padding: 16px 0; }
+  & .yd-health-timeline li { display: flex; align-items: center; gap: 24px; border-radius: 20px; background: var(--color-paper); padding: 30px; }
+  & .yd-health-timeline p { font-size: 18px; line-height: 1.5; font-weight: 500; }
+  & .yd-founder-editorial { background: var(--color-paper); }
+  & .yd-founder-editorial .site-container { gap: 48px; }
+  & .yd-founder-editorial .site-container > button { aspect-ratio: 4 / 5; max-height: 650px; }
+  & .yd-founder-editorial blockquote { font-size: 18px; line-height: 1.85; }
+  & .yd-specialists-editorial { background: var(--color-paper); }
+  & .yd-specialists-editorial ul { margin-top: 40px; }
+  & .yd-specialists-editorial li { display: flex; gap: 20px; padding: 24px; background: var(--color-cream); border-radius: 24px; }
+  & .yd-specialists-editorial li > :first-child { width: 100px; height: 120px; flex-shrink: 0; border-radius: 16px; }
+  & .yd-specialists-editorial li > :last-child { margin: 0; }
+  & .yd-specialists-editorial h3 { font-size: 17px; }
+  & .yd-specialists-editorial li p { font-size: 14px; line-height: 1.5; }
+  & .yd-signs-editorial { background: var(--color-cream); }
+  & .yd-signs-layout { align-items: start; gap: 64px; }
+  & .yd-signs-reassurance { margin: 24px 0 32px; max-width: 460px; line-height: 1.65; color: var(--color-ink-soft); font-size: 17px; }
+  & .yd-sign-list li { display: flex; gap: 20px; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--color-line); font-size: 18px; font-weight: 500; }
+  & .yd-sign-icon { display: grid; place-items: center; flex-shrink: 0; width: 48px; height: 48px; border-radius: 14px; background: var(--color-paper); }
+  & .yd-sign-list li:first-child { padding-top: 0; }
+
+  /* One category at a time, with all 21 original names and explanations preserved. */
+  & .yd-test-explorer { margin-top: 48px; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.55fr); grid-template-rows: repeat(8,auto); gap: 0 40px; align-items: start; }
+  & .yd-explorer-item { display: contents; }
+  & .yd-explorer-heading { grid-column: 1; min-width: 0; }
+  & .yd-explorer-trigger { width: 100%; display: grid; grid-template-columns: 24px minmax(0,1fr) 20px; align-items: center; gap: 12px; text-align: left; border-radius: 12px; padding: 17px 18px; transition: background .2s; scroll-margin-top: 112px; }
+  & .yd-explorer-trigger > span:nth-child(2) { font-size: 16px; font-weight: 500; line-height: 1.45; }
+  & .yd-explorer-trigger small { display: block; margin-top: 4px; color: var(--color-ink-soft); font-size: 12px; font-weight: 400; }
+  & .yd-explorer-trigger svg { color: var(--color-ink-soft); rotate: -90deg; }
+  /* the tests sit on paper (item 19, 14 Oct: between the cream panel reach and the configurator), so the open row and its detail are cream */
+  & .yd-panel-tests { background: var(--color-paper); }
+  & .yd-explorer-trigger[aria-expanded="true"] { background: var(--color-cream); }
+  & .yd-explorer-trigger[aria-expanded="true"] svg { color: var(--color-accentink); }
+  & .yd-explorer-trigger:hover { background: var(--color-cream); }
+  & .yd-explorer-detail { grid-column: 2; grid-row: 1 / span 8; align-self: start; min-height: 380px; border-radius: 24px; background: var(--color-cream); padding: 36px 40px; animation: yd-detail-enter .3s ease-out; }
+  & .yd-explorer-detail[hidden] { display: none; }
+  & .yd-explorer-description { font-size: 20px; line-height: 1.6; max-width: 540px; padding-bottom: 28px; }
+  & .yd-explorer-detail li { border-top: 1px solid var(--color-line); padding: 22px 0; }
+  & .yd-explorer-detail h4 { font-size: 17px; font-weight: 600; line-height: 1.5; }
+  & .yd-explorer-detail li p { margin-top: 8px; font-size: 15px; color: var(--color-ink-soft); line-height: 1.65; }
+  & .yd-panel-photo .p-band { height: 420px; min-height: 0; }
+  & .yd-panel-photo .p-band-media { inset: 0; }
+  & .yd-panel-photo .font-editorial { max-width: 750px; font-size: 26px; line-height: 1.5; }
+  & .yd-panel-reach .p-stagger { grid-template-columns: repeat(4,minmax(0,1fr)); grid-template-rows: auto auto; gap: 16px; }
+  & .yd-panel-reach .p-stagger > :first-child { grid-column: 1 / -1; grid-row: auto; padding: 32px; }
+  & .yd-panel-reach .p-stagger > :first-child > [aria-hidden] { display: none; }
+  & .yd-panel-reach .p-stagger > :first-child > .relative { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); column-gap: 56px; }
+  & .yd-panel-reach .p-stagger > :first-child h2 { font-size: 34px; grid-column: 1; margin-top: 0; }
+  & .yd-panel-reach .p-stagger > :first-child .grid { grid-column: 2; grid-row: 1 / 3; margin: 0; padding: 0; border: 0; align-items: center; }
+  & .yd-panel-reach .p-stagger > :not(:first-child) { min-height: 0; padding: 28px; }
+  & .yd-panel-reach .p-stagger > :not(:first-child) > [aria-hidden],
+  & .yd-panel-reach .p-stagger > :not(:first-child) .relative > span { display: none; }
+  & .yd-panel-reach .p-stagger > :not(:first-child) .mt-8 { margin-top: 0; }
+  & .yd-panel-reach .t-stat { font-size: 36px; }
+  & .yd-panel-reach .t-eyebrow { font-size: 11px; line-height: 1.6; }
+  & .yd-india-panel-hero .t-h1 { font-size: clamp(34px,3.8vw,54px); }
+  & .yd-india-panel-hero .t-lead { font-size: 18px; line-height: 1.7; }
+  & .yd-selection-category { position: relative; border-bottom: 1px solid var(--color-line); }
+  & .yd-selection-category .yd-disclosure { border: 0; }
+  & .yd-selection-category .yd-disclosure-trigger { padding-right: 52px; gap: 12px; }
+  & .yd-selection-category .yd-disclosure-title { font-size: 17px; }
+  & .yd-category-check { position: absolute; top: 24px; right: 0; height: 40px; width: 40px; display: grid; place-items: center; border: 1px solid var(--color-line); border-radius: 10px; background: var(--color-paper); }
+  & .yd-category-check[aria-checked="true"] { background: var(--color-cream-deep); color: var(--color-accentink); border-color: color-mix(in srgb, var(--color-accentink) 40%, var(--color-paper)); }
+  & .yd-category-check[aria-checked="false"] svg { opacity: 0; }
+  & .yd-category-check::before { display: none; }
+  & .yd-selection-description { font-size: 14px; margin-bottom: 16px; max-width: 540px; }
+  & .yd-selection-tests { display: grid; gap: 4px; }
+  & .yd-selection-tests button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; text-align: left; border-radius: 10px; padding: 12px; font-size: 15px; line-height: 1.5; color: var(--color-ink-soft); }
+  & .yd-selection-tests button:hover { background: var(--color-cream); }
+  & .yd-selection-check { display: grid; place-items: center; width: 20px; height: 20px; flex-shrink: 0; border: 1px solid var(--color-ink-soft); border-radius: 5px; }
+  & .yd-selection-tests [aria-pressed="true"] { color: var(--color-ink); }
+  & .yd-selection-tests [aria-pressed="true"] { background: var(--color-cream); }
+  & .yd-selection-tests [aria-pressed="true"] .yd-selection-check { color: var(--color-accentink); background: var(--color-cream-deep); border-color: color-mix(in srgb, var(--color-accentink) 40%, var(--color-paper)); }
+  & .yd-selection-tests [aria-pressed="false"] { background: var(--color-paper); }
+  & .yd-selection-check { width: 24px; height: 24px; border-radius: 7px; border-color: var(--color-ink-soft); }
+  & .yd-category-check, & .yd-selection-tests button, & .yd-selection-check { transition: background-color .2s, border-color .2s, color .2s; }
+  & .yd-tests-progress { height: 12px; margin-top: 12px; border-radius: 999px; background: rgb(250 245 236 / .18); }
+  & .yd-tests-progress > div { border-radius: 999px; background: linear-gradient(90deg,var(--color-apricot),var(--color-orange)); }
+
+  & .yd-selection-tests [aria-pressed="false"] svg { opacity: 0; }
+  & .yd-rx { font-size: 11px; color: var(--color-accentink); margin-left: auto; }
+  & .yd-configurator > :first-child > :first-child { padding: 0 0 20px; border-radius: 0; border: 0; border-bottom: 1px solid var(--color-line); background: transparent; }
+  & .yd-configurator { grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); gap: 48px; }
+  & .yd-configurator aside { order: initial; }
+  & .yd-configurator aside > div { border-radius: 24px; }
+  & .yd-configurator aside .p-7 { padding: 32px; }
+  & #configurator > .site-container > .p-stagger { gap: 32px; margin-top: 40px; }
+  & #configurator .p-stagger > div { background: transparent; padding: 24px 0 0; border-top: 1px solid var(--color-line); border-radius: 0; }
+  & #configurator .p-stagger [aria-hidden] { display: none; }
+
+  /* Compare the three starting points on a single desktop row. */
+  &[data-yodaara-page="get-started"] .yd-secondary-hero { padding-bottom: 40px; }
+  & #entry-points { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; padding-block: 24px 80px; }
+  & #entry-points > .reveal { min-width: 0; }
+  & .yd-entry-card { height: 100%; padding: 0; overflow: hidden; border-radius: 24px; background: var(--color-paper); }
+  & .yd-entry-card > .grid { display: flex; flex-direction: column; gap: 0; height: 100%; }
+  & .yd-entry-card > .grid > div { width: 100%; order: initial; }
+  & .yd-entry-card > .grid > :last-child { flex: 1; padding: 28px; display: flex; flex-direction: column; align-items: start; }
+  & .yd-entry-card .entry-price-card { aspect-ratio: auto; height: 220px; border-radius: 0; padding: 28px; }
+  & .yd-entry-card .entry-price-card .tabular-nums { font-size: clamp(30px,2.8vw,42px); }
+  & .yd-entry-card .entry-price-card > .flex > :first-child { font-size: 10px; letter-spacing: .08em; border: 0; padding: 0; background: transparent; }
+  & .yd-entry-card .entry-price-card > .flex > :last-child { font-size: 11px; }
+  & .yd-entry-card .entry-price-card p:last-of-type { min-height: 34px; font-size: 10px; line-height: 1.7; }
+  & .yd-entry-card .entry-price-card .mt-6 { display: none; }
+  & .yd-entry-card h2 { font-size: 27px; }
+  & .yd-entry-card .t-lead { font-size: 16px; margin-top: 16px; }
+  & .yd-entry-card > .grid > :last-child > .mt-8 { margin-top: auto; padding-top: 28px; display: flex; flex-direction: column; align-items: stretch; width: 100%; }
+  & .yd-entry-card > .grid > :last-child > .mt-8:not(:has(> a:not(.ybtn)))::after { content: ""; height: 20px; }
+  & .yd-entry-card > .grid > :last-child > .mt-8 > a:last-child:not(.ybtn) { font-size: 12px; align-self: flex-start; }
+  & .after-booking .t-title-lg { font-size: 20px; }
+  & .after-booking .t-secondary { font-size: 15px; }
+  & .after-booking-portal { box-shadow: none; }
+  & .after-booking-step { padding: 20px 0; }
+  & .after-booking .font-editorial { font-size: 18px; }
+
+  /* FRAT reads as an introduction followed by two clear supporting panels. */
+  & .yd-feature-stack { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; padding-block: 64px 96px; }
+  & .yd-feature-stack > :first-child { grid-column: 1 / -1; padding: 0 0 40px; background: transparent; }
+  & .yd-feature-stack > :first-child > .grid { gap: 48px; }
+  & .yd-feature-stack > :first-child img { object-position: 50% 35%; }
+  & .yd-feature-stack > :first-child .pointer-events-none { display: none; }
+  & .yd-feature-stack > :first-child .font-editorial { font-size: 20px; line-height: 1.8; }
+  & .yd-feature-stack > :not(:first-child) { padding: 36px; }
+  & .yd-feature-stack > :not(:first-child) > .grid { display: flex; flex-direction: column; gap: 32px; align-items: stretch; }
+  & .yd-feature-stack > :not(:first-child) > .grid > * { order: initial; }
+  & .yd-feature-stack > :not(:first-child) .aspect-\[4\/3\] { aspect-ratio: auto; min-height: 190px; }
+  & .yd-feature-stack > :not(:first-child) h2 { font-size: 32px; }
+  & .yd-feature-stack > :not(:first-child) .t-lead { font-size: 17px; line-height: 1.7; }
+
+  & .yd-back-link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px; font-weight: 500; color: var(--color-ink-soft); text-decoration: none; }
+  & .yd-back-link:hover { color: var(--color-accentink); }
+  & .yd-back-link:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 4px; border-radius: 4px; }
+  & .yd-india-panel-hero .yd-back-link { margin-bottom: 24px; }
+  & .yd-secondary-hero .yd-back-link { margin: -20px 0 24px; }
+
+  /* Checkout: a tidy receipt with a clear route back at every step. */
+  & .checkout-shell > [aria-hidden] { display: none; }
+  & .yd-checkout-heading { display: none; }
+  & .yd-checkout-heading h1 { font-size: clamp(30px,3.5vw,46px); }
+  & .yd-checkout-heading .t-lead { font-size: 17px; line-height: 1.7; }
+  & .yd-cart-product { border: 0; background: var(--color-cream); border-radius: 20px; }
+  & .yd-cart-product > .grid { grid-template-columns: minmax(0,1fr); padding: 24px; }
+  & .yd-cart-product > .grid > .yd-cart-details { min-width: 0; padding: 0; }
+  & .yd-cart-inclusions { padding: 24px 0 0; background: transparent; border-radius: 0; }
+  & .yd-cart-inclusions ul { grid-template-columns: 1fr; gap: 14px; }
+  & .yd-cart-inclusions li > span { color: var(--color-ink-soft); background: transparent; }
+  & .yd-cart-inclusions li svg { width: 16px; height: 16px; }
+  & .yd-checkout-columns > aside > div { background: var(--color-paper); border-radius: 24px; }
+  & .yd-checkout-columns > aside > div:first-child { background: var(--color-paper); }
+  & .checkout-shell > .site-container { max-width: 1240px; }
+  & .yd-checkout-back { margin-bottom: 24px; }
+  & .yd-checkout-progress { margin-bottom: 36px; }
+  & .yd-step-track { height: 10px; border-radius: 999px; background: var(--color-cream-deep); }
+  & .yd-step-fill { border-radius: 999px; }
+  & .yd-checkout-progress [data-step-state="complete"] .yd-step-fill { background: color-mix(in srgb, var(--color-orange) 40%, var(--color-cream-deep)); }
+  & .yd-checkout-progress [data-step-state="current"] .yd-step-fill { background: linear-gradient(90deg,var(--color-orange),var(--color-accentink)); }
+  & .yd-checkout-progress button > span:last-child > span:first-child { background: var(--color-cream-deep); color: var(--color-ink-soft); border: 0; box-shadow: none; width: 28px; height: 28px; }
+  & .yd-checkout-progress [data-step-state="current"] > span:last-child > span:first-child,
+  & .yd-checkout-progress [data-step-state="complete"] > span:last-child > span:first-child { color: var(--color-accentink); background: var(--color-apricot); }
+  & .yd-checkout-progress button:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 6px; border-radius: 6px; }
+
+  & .yd-checkout-heading { gap: 32px; margin-bottom: 24px; }
+  & .yd-checkout-heading h1 { font-size: clamp(30px,3vw,42px); }
+  & .yd-checkout-heading .t-lead { font-size: 16px; }
+  & .yd-checkout-columns { gap: 32px; }
+  & .yd-checkout-columns > .checkout-panel-in > :is(section,form) { padding: 36px; background: var(--color-paper); backdrop-filter: none; }
+  & .yd-checkout-section-title h2 { font-size: clamp(26px,2.5vw,34px); }
+  & .yd-checkout-section-title > p:last-child { font-size: 15px; line-height: 1.75; max-width: 56ch; }
+  & .yd-cart-product { margin-top: 32px; }
+  & .yd-cart-product .t-title-lg { font-size: 22px; line-height: 1.4; }
+  & .yd-cart-product .t-secondary { font-size: 15px; line-height: 1.7; }
+  & .yd-cart-inclusions { margin-top: 28px; padding-top: 0; }
+  & .yd-cart-inclusions li { line-height: 1.7; }
+  & .yd-checkout-summary > :first-child { padding: 32px; }
+  & .yd-checkout-summary h2 { font-size: 22px; line-height: 1.4; }
+  & .yd-checkout-summary .t-secondary { font-size: 15px; line-height: 1.75; }
+  & .yd-checkout-summary .t-caption { font-size: 13px; line-height: 1.7; margin-top: 16px; }
+  & .yd-membership-reward {
+    position: relative; isolation: isolate; overflow: hidden; margin-top: 28px; padding: 24px;
+    border: 1px solid rgb(111 154 115 / .6); border-radius: 20px; color: #e6f6e9;
+    background-color: #0d382b; background-size: cover; background-position: center;
+    text-align: center;
+  }
+  & .yd-membership-reward::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(180deg,rgb(0 0 0 / .35),rgb(0 0 0 / .05) 45%,rgb(0 0 0 / .3)), rgb(0 0 0 / .35); }
+  & .yd-reward-includes { display: block; padding-bottom: 16px; border-bottom: 1px solid rgb(255 255 255 / .15); font-size: 13px; line-height: 1.5; color: #ddf5e1; }
+  & .yd-reward-includes strong { font-weight: 600; }
+  & .yd-reward-name { display: block; margin-top: 18px; font-size: 12px; line-height: 1.5; color: #bfd8c4; }
+  & .yd-reward-tier { display: block; margin-top: 8px; font-size: 38px; line-height: 1.1; font-weight: 400; color: #e6f6e9; }
+  & .yd-reward-membership { display: block; margin-top: 8px; padding-left: .32em; font-size: 10px; font-weight: 600; line-height: 1.6; text-transform: uppercase; letter-spacing: .32em; color: #c8e4ce; }
+
+  & .yd-checkout-trust { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; margin-top: 20px; padding: 0 8px; list-style: none; color: var(--color-ink-soft); font-size: 11px; line-height: 1.7; }
+  & .yd-checkout-note { border: 0; padding: 24px; margin-top: 20px; }
+  & .yd-checkout-note .t-secondary { font-size: 14px; line-height: 1.75; }
+  & .yd-checkout-note .flex > span { display: none; }
+  & #checkout-details-form > .grid { gap: 28px 24px; }
+  & #checkout-details-form input:not([type="radio"]):not([type="file"]) { min-height: 54px; margin-top: 10px; }
+  & #checkout-details-form fieldset { margin-top: 40px; padding-top: 28px; }
+  & #checkout-details-form legend { font-size: 20px; line-height: 1.5; padding-right: 16px; }
+  & .yd-checkout-choice { gap: 14px; box-shadow: none; padding: 20px; }
+  & .yd-checkout-choice > span[aria-hidden] { display: none; }
+  & .yd-checkout-choice .t-secondary { font-size: 14px; line-height: 1.65; }
+  & .yd-checkout-choice:has(input:focus-visible) { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+  & .yd-checkout-columns > .checkout-panel-in .t-secondary { line-height: 1.7; }
+  & .yd-payment-options { grid-template-columns: 1fr; gap: 12px; }
+  & .yd-payment-choice { grid-template-columns: 48px minmax(0,1fr) 20px; align-items: center; padding: 24px; gap: 20px; box-shadow: none; border-radius: 16px; }
+  & .yd-payment-choice > span:first-of-type { width: 48px; height: 40px; background: transparent; border: 0; box-shadow: none; }
+  & .yd-payment-choice .t-secondary { font-size: 14px; }
+  & .yd-payment-choice:has(input:focus-visible) { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+  & .after-booking .reveal[data-effect="right"] { transform: translateY(16px); }
+  & .after-booking .reveal.in-view { transform: none; }
+
+
+  @media (max-width: 1199px) {
+    & .yd-checkout-columns { grid-template-columns: minmax(0,1fr) 310px; gap: 24px; }
+    & .yd-checkout-columns > .checkout-panel-in > :is(section,form) { padding: 28px; }
+    & .yd-checkout-summary > :first-child { padding: 28px; }
+    & .yd-checkout-choice { padding: 16px; }
+    & .yd-booking-layout { grid-template-columns: 1fr; gap: 32px; }
+    & .yd-booking-intro { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; align-items: start; }
+    & .yd-booking-intro > p { margin: 0; }
+    & .yd-booking-intro > .ybtn { justify-self: start; }
+    & .yd-booking-pair h3 { min-height: 0; }
+    & .yd-specialists-editorial li { display: block; }
+    & .yd-specialists-editorial li > :first-child { width: 100%; height: 180px; }
+    & .yd-specialists-editorial li > :last-child { margin-top: 20px; }
+    & .yd-early-layout, & .yd-myhealth-layout, & .yd-signs-layout { gap: 32px; }
+    & .yd-configurator { gap: 24px; }
+    & .yd-entry-card > .grid > :last-child { padding: 24px; }
+  }
+  @media (max-width: 899px) {
+    & .yd-checkout-columns { grid-template-columns: 1fr; }
+    & :is(.yd-editorial-heading,.yd-membership-layout,.yd-myhealth-layout,.yd-signs-layout,.yd-early-layout,.yd-configurator) { grid-template-columns: 1fr; gap: 28px; }
+    & .yd-system-directory { grid-template-columns: 1fr; margin-top: 32px; }
+    & .yd-membership-layout > :first-child { padding-right: 0; }
+    & .yd-membership-footer { align-items: start; flex-direction: column; gap: 20px; }
+    & .yd-frat-editorial .site-container { display: block; }
+    & .yd-frat-intro { display: flex; flex-direction: column; gap: 28px; }
+    & .yd-frat-intro > :first-child { padding: 0; }
+    & .yd-frat-intro > :last-child { aspect-ratio: 4 / 3; min-height: 0; width: 100%; }
+    & .yd-frat-stats { gap: 20px; }
+    & .yd-frat-booking { padding: 24px; }
+    & .yd-early-media { aspect-ratio: 4 / 5; max-height: 540px; }
+    & .yd-early-copy { order: -1; }
+    & .yd-early-steps { gap: 20px; }
+    & .yd-test-explorer { display: block; margin-top: 32px; }
+    & .yd-explorer-item { display: block; border-bottom: 1px solid var(--color-line); }
+    & .yd-explorer-trigger { padding: 20px 8px; }
+    & .yd-explorer-trigger svg { rotate: 0deg; }
+    & .yd-explorer-trigger[aria-expanded="true"] svg { rotate: 180deg; }
+    & .yd-explorer-detail { min-height: 0; padding: 24px; margin-bottom: 12px; border-radius: 16px; }
+    & .yd-explorer-description { font-size: 18px; }
+    & .yd-configurator aside { order: -1; }
+    & .yd-panel-reach .p-stagger { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    & .yd-panel-reach .p-stagger > :first-child > .relative { display: block; }
+    & .yd-panel-reach .p-stagger > :first-child .grid { margin-top: 28px; }
+    & .yd-panel-photo .p-band { height: 320px; }
+    & .yd-panel-photo .font-editorial { font-size: 22px; }
+    & #entry-points { grid-template-columns: 1fr; }
+    & .yd-entry-card > .grid { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); }
+    & .yd-entry-card .entry-price-card { height: 100%; min-height: 260px; }
+    & .yd-feature-stack { grid-template-columns: 1fr; }
+    & .yd-feature-stack > :first-child > .grid { gap: 28px; }
+  }
+  @media (max-width: 639px) {
+    & .yd-checkout-progress button > span:last-child { gap: 6px; }
+    & .yd-checkout-progress button > span:last-child > span:first-child { width: 24px; height: 24px; font-size: 11px; }
+    & .yd-checkout-progress button > span:last-child > span:last-child { font-size: 11px; letter-spacing: .06em; }
+    & .yd-checkout-columns > .checkout-panel-in > :is(section,form) { padding: 24px 20px; }
+    & .yd-checkout-heading { gap: 20px; }
+    & .yd-checkout-back { margin-bottom: 16px; }
+    & .yd-checkout-columns { gap: 24px; }
+    & .yd-checkout-summary > :first-child { padding: 24px; }
+    & .yd-checkout-choice { padding: 20px; }
+    & .yd-payment-choice { padding: 20px 16px; gap: 12px; }
+    & #checkout-details-form fieldset { margin-top: 32px; }
+    & .yd-checkout-section-title > p:last-child { margin-top: 16px; }
+    & .yd-cart-inclusions { margin-top: 28px; }
+
+    & .yd-booking-intro { display: block; }
+    & .yd-booking-intro > p { margin-block: 20px 28px; }
+    & .yd-booking-pair { grid-template-columns: 1fr; gap: 16px; }
+    & .yd-booking-pair article { padding: 24px; }
+    & .yd-booking-pair h3 { font-size: 22px; margin-block: 16px 20px; }
+    & .yd-booking-plus { position: relative; top: auto; left: auto; translate: none; width: 32px; height: 32px; margin: -24px auto; }
+    & .yd-disclosure-trigger { min-height: 86px; gap: 10px; }
+    & .yd-disclosure-title { font-size: 16px; }
+    & .yd-disclosure-meta { font-size: 12px; }
+    & .yd-disclosure-content { font-size: 15px; padding-left: 25px; }
+    & .yd-membership-benefits { padding: 0 20px; }
+    & .yd-membership-benefits .yd-disclosure-trigger { min-height: 80px; }
+    & .yd-frat-stats { grid-template-columns: 1fr; }
+    & .yd-frat-stats li { display: grid; grid-template-columns: 100px minmax(0,1fr); gap: 20px; align-items: start; }
+    & .yd-frat-stats li > p:last-child { margin-top: 0; }
+    & .yd-frat-stats li > :first-child { font-size: 34px; }
+    & .yd-frat-source { padding-right: 0; font-size: 12px; }
+    & .yd-early-steps { grid-template-columns: 1fr; gap: 20px; margin-top: 28px; }
+    & .yd-early-steps li { padding-top: 20px; }
+    & .yd-journey-rail { grid-template-columns: 1fr; gap: 0; }
+    & .yd-journey-rail li, & .yd-journey-rail li:not(:first-child) { display: grid; grid-template-columns: 44px minmax(0,1fr); gap: 6px 20px; padding: 24px 0; border: 0; border-bottom: 1px solid var(--color-line); }
+    & .yd-journey-rail li > span { grid-row: 1 / 3; }
+    & .yd-journey-rail li > h3, & .yd-journey-rail li > p { margin: 0; }
+    & .yd-health-timeline li { padding: 24px; gap: 20px; }
+    & .yd-health-timeline li:nth-child(2) { margin: 0; }
+    & .yd-health-timeline p { font-size: 17px; }
+    & .yd-founder-editorial .site-container { gap: 28px; }
+    & .yd-founder-editorial .site-container > button { aspect-ratio: 4 / 3; }
+    & .yd-founder-editorial blockquote { font-size: 16px; line-height: 1.85; }
+    & .yd-specialists-editorial li { display: flex; padding: 20px; }
+    & .yd-specialists-editorial li > :first-child { width: 88px; height: 104px; }
+    & .yd-specialists-editorial li > :last-child { margin: 0; }
+    & .yd-sign-list li { font-size: 17px; }
+    & .yd-selection-category .yd-disclosure-trigger { gap: 8px; padding-right: 42px; }
+    & .yd-selection-category .yd-disclosure-title { font-size: 15px; }
+    & .yd-selection-category .yd-number { display: none; }
+    & .yd-selection-category .yd-disclosure-chevron { width: 16px; }
+    & .yd-selection-category .yd-disclosure-content { padding-left: 0; }
+    & .yd-category-check { width: 32px; height: 32px; top: 27px; border-radius: 8px; }
+    & .yd-configurator aside .p-7 { padding: 24px; }
+    & .yd-panel-reach .p-stagger > :first-child { padding: 24px; }
+    & .yd-panel-reach .p-stagger > :first-child h2 { font-size: 28px; }
+    & .yd-panel-reach .p-stagger > :not(:first-child) { padding: 24px 20px; }
+    & .yd-panel-reach .t-stat { font-size: 30px; }
+    & .yd-entry-card > .grid { display: flex; }
+    & .yd-entry-card > .grid > :last-child > .mt-8:not(:has(> a:not(.ybtn)))::after { display: none; }
+    & .yd-entry-card .entry-price-card { min-height: 170px; height: 170px; padding: 24px; }
+    & .yd-feature-stack > :not(:first-child) { padding: 24px; }
+    & .yd-feature-stack > :first-child .font-editorial { font-size: 18px; line-height: 1.75; }
+    & .yd-feature-stack > :not(:first-child) h2 { font-size: 28px; }
+    & .yd-cart-product > .grid { padding: 20px; }
+  }
+
+  /* Light summaries use the same paper, cream and ink as the rest of the India pages. */
+  & .yd-checkout-columns > aside > .yd-checkout-summary { background: var(--color-paper); color: var(--color-ink); }
+  & .yd-configurator aside > .yd-panel-summary { background: var(--color-cream); color: var(--color-ink); }
+  & :is(.yd-panel-summary,.yd-checkout-summary) [class*="text-cream"] { color: var(--color-ink-soft); }
+  & :is(.yd-panel-summary,.yd-checkout-summary) :is(.t-price,h2,.tabular-nums) { color: var(--color-ink); }
+  & .yd-checkout-summary .t-price-was { color: var(--color-ink-soft) !important; }
+  & :is(.yd-panel-summary,.yd-checkout-summary) [class*="border-cream"] { border-color: var(--color-line); }
+  & :is(.yd-panel-summary,.yd-checkout-summary) > .grid { background: var(--color-line); }
+  & :is(.yd-panel-summary,.yd-checkout-summary) > .grid > span { color: var(--color-ink-soft); background: var(--color-cream-deep); }
+  & .yd-panel-summary p.rounded-2xl { background: var(--color-paper); border-color: var(--color-line); color: var(--color-ink-soft); }
+  & .yd-panel-summary .text-peach { color: var(--color-accentink); }
+  & .yd-tests-progress { background: var(--color-line); }
+  & .yd-tests-progress > div { background: linear-gradient(90deg,var(--color-orange),var(--color-accentink)); }
+  & .yd-home-booking-float { position: fixed; z-index: 75; left: 0; right: 0; bottom: 24px; width: max-content; max-width: calc(100% - 32px); margin-inline: auto; padding: 6px; border-radius: 999px; background: var(--color-paper); box-shadow: 0 8px 32px rgb(43 33 24 / .14); opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .3s, transform .3s, visibility .3s; }
+  & .yd-home-booking-float[data-visible="true"] { opacity: 1; visibility: visible; transform: none; }
+  & .yd-home-booking-float a { white-space: nowrap; }
+  @media (max-width: 639px) {
+    & .yd-home-booking-float { bottom: calc(16px + env(safe-area-inset-bottom,0px)); padding: 5px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    & :is(.yd-disclosure-body,.yd-disclosure-chevron,.yd-explorer-detail,.yd-home-booking-float) { transition: none; animation: none; }
+  }
+}
+@keyframes yd-detail-enter { from { opacity: .4; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* The existing callback/support stack clears the India booking pill on phones. */
+@media (max-width: 639px) {
+  body:has(.yodaara-root[data-region="India"] .yd-home-booking-float[data-visible="true"]) [data-yd-home-fabs] { bottom: calc(94px + env(safe-area-inset-bottom,0px)); }
+}
+
+/* Leave the footer's final links and accreditation marks above the floating action. */
+body:has(.yodaara-root[data-region="India"] .yd-home-booking-float) footer {
+  padding-bottom: calc(var(--footer-gap) + 96px + env(safe-area-inset-bottom,0px));
+}
+/* Hidden controls do not consume space when the support form is open. */
+[data-yd-fabs]:has([role="dialog"]) > button[aria-label="Back to top"] { display: none; }
+[data-yd-fabs] > [role="dialog"] { max-height: calc(100dvh - 194px); }
+[data-yd-home-fabs] > [role="dialog"] { max-height: calc(100dvh - 256px); }
+@media (max-width: 600px) {
+  [data-yd-fabs] > [role="dialog"] { max-height: calc(100dvh - 258px - env(safe-area-inset-bottom,0px)); }
+  [data-yd-home-fabs] > [role="dialog"] { max-height: calc(100dvh - 328px - env(safe-area-inset-bottom,0px)); }
+}
+@media (max-width: 1023px) {
+  body:has(.yodaara-root[data-region="India"] .checkout-sticky-bar) [data-yd-checkout-fabs] {
+    bottom: calc(var(--yd-checkout-dock-height, 110px) + 16px);
+  }
+  body:has(.yodaara-root[data-region="India"] .checkout-sticky-bar) footer {
+    padding-bottom: calc(var(--footer-gap) + var(--yd-checkout-dock-height, 110px));
+  }
+  body:has(.yodaara-root[data-region="India"] .checkout-sticky-bar) [data-yd-checkout-fabs] > [role="dialog"] {
+    max-height: calc(100dvh - var(--yd-checkout-dock-height, 110px) - 186px);
+  }
+}
+
+/* Breathing-space layout, India Yodaara home (user, 15 Oct, after roveia.com): the cream sections float as
+   rounded panels inset on a paper page, and stacked sections leave 80px (56px on phones) between the heading
+   and what follows. Brand colours, type sizes and copy are unchanged; nothing inside is cropped (no overflow
+   clipping is added, the hero already clips its own photo). */
+.yodaara-root[data-region="India"][data-yodaara-page="home"] {
+  background: var(--color-paper);
+  & #faqs, & .yd-final-cta { background: transparent; }
+  & :is(.gs-hero-section, .yd-booking-editorial, .yd-ways-editorial, .yd-myhealth-editorial, .yd-signs-editorial) {
+    margin-inline: 8px;
+    border-radius: 28px;
+  }
+  & .yd-editorial-heading + *,
+  & .yd-ways-editorial .site-container > ul { margin-top: 56px; }
+  @media (min-width: 1024px) {
+    & :is(.gs-hero-section, .yd-booking-editorial, .yd-ways-editorial, .yd-myhealth-editorial, .yd-signs-editorial) {
+      margin-inline: 20px;
+      border-radius: 40px;
+    }
+    & .yd-editorial-heading + *,
+    & .yd-ways-editorial .site-container > ul { margin-top: 80px; }
+  }
+}
+
+/* The same breathing-space layout on the India panel and FRAT pages (user, 15 Oct: "do panel + FRAT").
+   Panel rhythm: hero (cream panel) · Everything in one booking (paper) · The whole picture (cream panel) ·
+   Eight systems (paper) · Keep it whole, or shape it (cream panel; it was paper next to paper) · FAQ (page).
+   Its summary card turns paper so it still reads on the cream panel. */
+.yodaara-root[data-region="India"]:is([data-yodaara-page="panel"], [data-yodaara-page="frat"]) {
+  background: var(--color-paper);
+  & :is(.yd-india-panel-hero, .yd-panel-reach-in, #configurator, .yd-secondary-hero) {
+    margin-inline: 8px;
+    border-radius: 28px;
+  }
+  & #configurator { background: var(--color-cream); border-top: 0; }
+  & #configurator .yd-panel-summary { background: var(--color-paper); }
+  & .yd-panel-faq { background: transparent; }
+  @media (min-width: 1024px) {
+    & :is(.yd-india-panel-hero, .yd-panel-reach-in, #configurator, .yd-secondary-hero) {
+      margin-inline: 20px;
+      border-radius: 40px;
+    }
+  }
+}
+
+/* India home after roveia.com (user, 16 Oct: "pure 100% reference match"), IndiaReferenceHome.tsx.
+   The active body-system line fades in on change. */
+.rv-sys-line { animation: rv-line-in .6s cubic-bezier(.22,.7,.3,1) both; }
+@keyframes rv-line-in { from { opacity: 0; translate: 0 10px; } }
+@media (prefers-reduced-motion: reduce) { .rv-sys-line { animation: none; } }
+
+/* Body-system images (16 Oct): each melts into the panel along its top and left edges. */
+.rv-sys-art {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 30%), linear-gradient(to bottom, transparent, #000 48%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 30%), linear-gradient(to bottom, transparent, #000 48%);
+  mask-composite: intersect;
+}
+
+/* FRAT · My Health · founder on desktop with motion (16 Oct): the stack is pinned by GSAP and the cards sit on top of one
+   another at the same spot; the timeline slides each one up in turn. Without the class (phones, reduced motion) they
+   keep their sticky stacking. */
+@media (min-width: 1024px) {
+  .rv-stack.rv-stack-pinned { position: relative; height: 100svh; padding: 0; }
+  .rv-stack.rv-stack-pinned > .rv-card { position: absolute; top: 88px; left: 20px; right: 20px; margin: 0; }
+}
+
+/* The recommended "Start where you are" card's cream button takes the primary button's hover rainbow (16 Oct):
+   the same gradient, veil, drift and timing as .ybtn-primary::before, so the two read as one family. */
+.rv-btn-rainbow { position: relative; isolation: isolate; }
+.rv-btn-rainbow::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background-image:
+    linear-gradient(rgba(250, 245, 236, 0.2), rgba(250, 245, 236, 0.2)),
+    linear-gradient(90deg, #e4493b 0%, #ef8a3e 17%, #f2c04d 33%, #b9d96a 50%, #4fb7a0 67%, #3f8fcf 83%, #e4493b 100%);
+  background-size: 100% 100%, 200% 100%;
+  background-position: 0 0, 0% 0;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  animation: ybtn-flow 6s linear infinite paused;
+}
+.rv-btn-rainbow:is(:hover, :focus-visible) { color: #2b2118; }
+.rv-btn-rainbow:is(:hover, :focus-visible)::before { opacity: 1; animation-play-state: running; }
+@media (prefers-reduced-motion: reduce) { .rv-btn-rainbow::before { animation: none; } }
+
+/* FRAT + My Health stacked cards, 1024–1279: the card is too tall for its width there, so a full-bleed image would run its
+   objects into the copy. The still life takes a top-right box instead, feathered on its left and lower edges into the
+   card colour (its own backdrop), and the bottom wash is not needed. From 1280 the image fills the card again. */
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+  .rv-card-art {
+    inset: 0 0 auto auto;
+    width: 72%;
+    height: 50%;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 24%), linear-gradient(to top, transparent, #000 26%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent, #000 24%), linear-gradient(to top, transparent, #000 26%);
+    mask-composite: intersect;
+  }
+  .rv-card-art img { object-position: right top !important; }
+  .rv-card-art > [aria-hidden] { display: none !important; }
+}
+
+/* phones + tablets: the FRAT · My Health · founder deck (concept A, 16 Oct). Each card sticks under the header, or, when it is
+   taller than the screen, once its own end has scrolled into view (top = screen height − card height). The gap after a card
+   is how long it holds, fully readable, before the next one slides up over it. Every card fills at least one screen. */
+@media (max-width: 1023.98px) {
+  .rv-stack .rv-card {
+    position: sticky;
+    top: min(var(--rv-deck-top), calc(100svh - var(--rv-card-h, 0px) - 12px));
+    --rv-deck-top: 84px;
+  }
+  .rv-stack .rv-card:not(:last-child) { margin-bottom: 50svh; }
+  .rv-stack .rv-card-inner {
+    min-height: calc(100svh - var(--rv-deck-top) - 12px);
+    transform-origin: 50% 100%;
+  }
+  /* the covered card eases back and darkens a little (GSAP tweens --rv-dim 0 → 1) */
+  .rv-stack .rv-card-inner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    border-radius: inherit;
+    background: #2b2118;
+    opacity: calc(var(--rv-dim, 0) * 0.28);
+    pointer-events: none;
+  }
+}
+
+/* the narrowest phones (under 375px): every button label stays on one line; the arrow steps out and the side padding
+   tightens rather than the label wrapping (16 Oct audit, 320px) */
+@media (max-width: 374.98px) {
+  .rv-home .ybtn { padding-inline: 16px; white-space: nowrap; }
+  .rv-home .ybtn > svg { display: none; }
+}
+
+/* the hero CTA's rainbow by default (16 Oct): the same gradient, veil and drift as .ybtn-primary's hover, switched on
+   by data-lit once the hero photo has filled the panel (desktop) or the hero has settled in (phones, tablets).
+   Reduced motion: lit from the start, still (globals turns the drift off). */
+.rv-hero-cta[data-lit="true"] { color: #2b2118; }
+.rv-hero-cta[data-lit="true"]::before { opacity: 1; animation-play-state: running; }
+@media (prefers-reduced-motion: reduce) {
+  .rv-hero-cta { color: #2b2118; }
+  .rv-hero-cta::before { opacity: 1; }
+}
+
+/* the trust ticker under the hero (16 Oct): two identical runs, so -50% lands exactly on the start of the second */
+.rv-marquee { display: flex; width: max-content; animation: rv-marquee 42s linear infinite; }
+.rv-ticker:hover .rv-marquee { animation-play-state: paused; }
+@keyframes rv-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .rv-marquee { animation: none; } }
+
+/* Panel page item 20 (2026-10-19): the upload line under a switched-off test in the configurator */
+.yodaara-root[data-region="India"][data-yodaara-page="panel"] {
+  & .yd-upload { display: grid; gap: 10px; margin: 2px 0 10px 48px; padding: 14px 16px; border-radius: 12px; background: var(--color-cream); font-size: 14px; line-height: 1.5; color: var(--color-ink-soft); }
+  & .yd-upload p { margin: 0; }
+  & .yd-upload-pick { display: inline-flex; align-items: center; gap: 8px; justify-self: start; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--color-line); background: var(--color-paper); font-weight: 600; color: var(--color-ink); cursor: pointer; transition: border-color .2s; }
+  & .yd-upload-pick:hover { border-color: color-mix(in srgb, var(--color-ink) 30%, var(--color-paper)); }
+  & .yd-upload-pick:has(:focus-visible) { box-shadow: 0 0 0 4px rgba(226,86,30,.18); }
+  & .yd-upload-file { display: flex; align-items: center; gap: 8px; min-width: 0; color: var(--color-ink); font-weight: 500; }
+  & .yd-selection-tests .yd-upload-file button { width: auto; min-height: 44px; margin-left: auto; padding: 0 12px; border-radius: 999px; background: transparent; font-size: 14px; font-weight: 600; color: var(--color-accentink); }
+  & .yd-selection-tests .yd-upload-file button:hover { background: var(--color-cream-deep); }
+}
+@media (max-width: 640px) {
+  .yodaara-root[data-region="India"][data-yodaara-page="panel"] .yd-upload { margin-left: 0; }
+}

@@ -1,0 +1,47 @@
+{
+  "Instagram": {
+    "hash": "ico_4pfSKcSCsYSjfgX6",
+    "name": "Instagram Logo 2",
+    "family": "logos-solid",
+    "viewBox": "0 0 24 24",
+    "body": "<path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M7.5.75A6.75 6.75 0 0 0 .75 7.5v9a6.75 6.75 0 0 0 6.75 6.75h9a6.75 6.75 0 0 0 6.75-6.75v-9A6.75 6.75 0 0 0 16.5.75h-9ZM2.25 7.5c0-2.9 2.35-5.25 5.25-5.25h9c2.9 0 5.25 2.35 5.25 5.25v9c0 2.9-2.35 5.25-5.25 5.25h-9a5.25 5.25 0 0 1-5.25-5.25v-9ZM19.5 6.25a1.25 1.25 0 1 1-2.5 0 1.25 1.25 0 0 1 2.5 0ZM12 7.75a4.25 4.25 0 1 0 0 8.5 4.25 4.25 0 0 0 0-8.5ZM6.25 12a5.75 5.75 0 1 1 11.5 0 5.75 5.75 0 0 1-11.5 0Z\" clip-rule=\"evenodd\"></path>",
+    "webUrl": "https://www.streamlinehq.com/icons/download/instagram-2--22628",
+    "source": "{\"family\":\"logos-solid\",\"style\":\"solid\",\"queries\":[\"instagram logo 2\",\"instagram\"],\"hash\":null}"
+  },
+  "Facebook": {
+    "hash": "ico_TbACG0Pox6EAGLHC",
+    "name": "Facebook Logo 2",
+    "family": "logos-solid",
+    "viewBox": "0 0 24 24",
+    "body": "<path fill=\"currentColor\" d=\"M13.5 1A4.5 4.5 0 0 0 9 5.5V9H6.5a.5.5 0 0 0-.5.5v4a.5.5 0 0 0 .5.5H9v8.5a.5.5 0 0 0 .5.5h4a.5.5 0 0 0 .5-.5V14h2.5a.5.5 0 0 0 .485-.379l1-4A.5.5 0 0 0 17.5 9H14V7.5A1.5 1.5 0 0 1 15.5 6h2a.5.5 0 0 0 .5-.5v-4a.5.5 0 0 0-.5-.5h-4Z\"></path>",
+    "webUrl": "https://www.streamlinehq.com/icons/download/facebook-2--22616",
+    "source": "{\"family\":\"logos-solid\",\"style\":\"solid\",\"queries\":[\"facebook logo 2\",\"facebook\"],\"hash\":null}"
+  },
+  "X": {
+    "hash": "ico_jE2o5rdCI2xkjTdU",
+    "name": "X Twitter Logo",
+    "family": "logos-solid",
+    "viewBox": "0 0 24 24",
+    "body": "<path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"m13.458 9.12244 7.5158-7.9657h2.4916l-.0107.01176-8.8892 9.424 8.1385 10.8018c.2068.2744.2405.6422.0872.9498-.1435.2878-.4278.4764-.7453.4994h-5.0964c-.2598-.0188-.5001-.1488-.6582-.3585l-5.7269-7.6011-7.47199 7.9596H.534546l8.922324-9.4297L1.31843 2.61205c-.20678-.27444-.24055-.64223-.08721-.94974.15333-.30752.4674-.50186.81102-.50186h4.96503c.28455 0 .55258.13365.72381.36092L13.458 9.12244Zm-.7628 1.99966c-.0257-.0299-.0491-.0611-.0703-.0934L6.55538 2.97297H3.85973L17.467 21.0334h2.6957l-7.4675-9.9113Z\" clip-rule=\"evenodd\"></path>",
+    "webUrl": "https://www.streamlinehq.com/icons/download/x-twitter-logo--22616",
+    "source": "{\"family\":\"logos-solid\",\"style\":\"solid\",\"queries\":[\"x twitter logo\",\"x twitter\"],\"hash\":null}"
+  },
+  "YouTube": {
+    "hash": "ico_e2VKfBOFUoJBS9vV",
+    "name": "Youtube Logo",
+    "family": "micro-solid",
+    "viewBox": "0 0 10 10",
+    "body": "<path fill=\"currentColor\" d=\"M7.5 1h-5A2.5 2.5 0 0 0 0 3.5l0 3A2.5 2.5 0 0 0 2.5 9h5A2.5 2.5 0 0 0 10 6.5v-3A2.5 2.5 0 0 0 7.5 1Zm-.355 4.3L4.077 7.107a.341.341 0 0 1-.512-.3V3.19a.341.341 0 0 1 .512-.3L7.145 4.7a.346.346 0 0 1 0 .6Z\"></path>",
+    "webUrl": "https://www.streamlinehq.com/icons/download/youtube-logo--26618",
+    "source": "{\"family\":\"logos-solid\",\"style\":\"solid\",\"queries\":[\"youtube\"],\"hash\":\"ico_e2VKfBOFUoJBS9vV\"}"
+  },
+  "Threads": {
+    "hash": "ico_6hWXlgpRGGpr7ZPa",
+    "name": "Thread Logo Logo",
+    "family": "logos-solid",
+    "viewBox": "0 0 24 24",
+    "body": "<path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M4.584 3.235C6.464 1.04 9.067 0 11.888 0c2.693 0 5.074.645 6.911 1.963 1.857 1.332 3.07 3.287 3.502 5.712a1.25 1.25 0 1 1-2.461.438c-.325-1.822-1.202-3.19-2.497-4.118-1.314-.942-3.146-1.495-5.455-1.495-2.18 0-4.056.786-5.406 2.361-1.365 1.594-2.302 4.128-2.302 7.81 0 3.552 1.201 5.696 2.74 6.977 1.58 1.316 3.676 1.852 5.64 1.852 3.878 0 6.255-2.282 6.366-4.778.055-1.239-.462-2.24-1.422-2.973a4.85 4.85 0 0 0-.07-.053c-.193.878-.512 1.66-.952 2.328-.92 1.397-2.32 2.213-3.924 2.331-1.48.11-2.722-.246-3.63-.976a3.836 3.836 0 0 1-1.434-2.771c-.048-.823.09-2.038 1.028-3.043.943-1.01 2.463-1.561 4.635-1.561.641 0 1.268.047 1.872.143-.213-1.05-.693-1.56-1.109-1.836-.563-.375-1.21-.447-1.525-.447-.884 0-1.667.332-2.403 1.176a1.25 1.25 0 0 1-1.885-1.642c1.172-1.345 2.624-2.034 4.288-2.034.583 0 1.781.115 2.909.864 1.193.793 2.142 2.188 2.31 4.409l.018.289c.5.234.966.513 1.389.836 1.559 1.19 2.496 2.951 2.402 5.071C21.235 21.057 17.345 24 12.56 24c-2.367 0-5.088-.64-7.24-2.43-2.193-1.826-3.64-4.721-3.64-8.898 0-4.086 1.04-7.263 2.904-9.437Zm10.49 9.461a9.216 9.216 0 0 0-1.917-.192c-1.79 0-2.514.453-2.807.767-.297.318-.386.743-.36 1.19.02.354.182.709.507.97.32.259.899.503 1.877.431.82-.06 1.52-.455 2.02-1.213.312-.474.562-1.12.68-1.953Z\" clip-rule=\"evenodd\"></path>",
+    "webUrl": "https://www.streamlinehq.com/icons/download/thread-logo--22616",
+    "source": "{\"family\":\"logos-solid\",\"style\":\"solid\",\"queries\":[\"thread logo logo\",\"threads\"],\"hash\":null}"
+  }
+}

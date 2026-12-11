@@ -1,0 +1,1808 @@
+@import "tailwindcss";
+/* Build and Turbopack cache folders sit in the project root. Tailwind scans the whole tree for
+   class candidates and reads their binary cache files as text, which produced garbled classes
+   like `bg-[var(--B\0..-canvas)]` and broke the CSS compile, so they are excluded here. */
+@source not "../../.next";
+@source not "../../.next-build";
+@source not "../../.next-dev3000";
+@source not "../../out";
+
+/* ===========================================
+   TAILWIND v4 THEME TOKENS
+   Consuming CSS custom properties as semantic utilities
+=========================================== */
+@theme {
+  /* ── Surfaces ── */
+  --color-bg:               var(--bg);
+  --color-card:             var(--card);
+  --color-card-2:           var(--card-2);
+  --color-forest-top:       var(--forest-top);
+  --color-forest-bot:       var(--forest-bot);
+  --color-dark-1:           var(--dark-1);
+  --color-dark-2:           var(--dark-2);
+  --color-forest-text:      var(--forest-text);
+  --color-forest-text-dim:  var(--forest-text-dim);
+
+  /* ── Brand ── */
+  --color-brand:            var(--brand);
+  --color-brand-bright:     var(--brand-bright);
+  --color-emerald:          var(--emerald);
+
+  /* ── Yodaara ── */
+  --color-yo-accent:        var(--yo-accent);
+  --color-yo-accent-text:   var(--yo-accent-text);
+
+  /* ── Marketing brand green (readable on light surfaces) ── */
+  --color-accentink:        var(--accentink);
+
+  /* ── Status ── */
+  --color-optimal:          var(--st-optimal);
+  --color-range:            var(--st-range);
+  --color-fine:             var(--st-fine);
+  --color-attention:        var(--st-attention-ink); /* text/button red: the coral --st-attention stays for dots and arcs */
+
+  /* ── Status Tints ── */
+  --color-optimal-tint:     var(--st-optimal-tint);
+  --color-range-tint:       var(--st-range-tint);
+  --color-fine-tint:        var(--st-fine-tint);
+  --color-attention-tint:   var(--st-attention-tint);
+
+  /* ── Text ── */
+  --color-ink:              var(--ink);
+  --color-ink-2:            var(--ink-2);
+  --color-muted:            var(--muted);
+  --color-muted-2:          var(--muted-2);
+  --color-ink-3:            var(--ink-3);
+
+  /* ── Borders ── */
+  --color-hair:             var(--hair);
+  --color-hair-strong:      var(--hair-strong);
+
+  /* ── Typography ── */
+  --font-sans: var(--font-poppins);
+  /* the home hero keeps its pre-Poppins face (client request, 2026-09-15): `font-hero` */
+  --font-hero: var(--font-manrope), system-ui, sans-serif;
+  /* Poppins sits a step heavier than Manrope at the same number, so the named weights step down one
+     level to keep the site's hierarchy and the light look of the membership page */
+  --font-weight-semibold: 500;
+  --font-weight-bold: 600;
+  --font-weight-extrabold: 700;
+
+  /* ── Custom Breakpoints ── */
+  --breakpoint-3xl: 1920px;
+
+  /* ── Yodaara (ported from the yodaara-us project; used only under /yodaara) ── */
+  --color-cream:            #faf5ec;
+  --color-cream-deep:       #f2e7d5;
+  --color-paper:            #fffdf8;
+  --color-ink-soft:         #75634e;
+  --color-line:             #e8dcc7;
+  --color-orange:           #e2561e;
+  --color-orange-deep:      #bf4413;
+  --color-peach:            #f8e2c8;
+  --color-apricot:          #fdf3e4;
+  --font-display:           var(--font-poppins), system-ui, sans-serif;
+  --font-editorial:         var(--font-poppins), system-ui, sans-serif;
+  --shadow-soft:            0 24px 60px -28px rgba(43, 33, 24, 0.22);
+  --shadow-lift:            0 36px 90px -30px rgba(43, 33, 24, 0.32);
+}
+
+/* ===========================================
+   CSS CUSTOM PROPERTIES — SINGLE SOURCE OF TRUTH
+=========================================== */
+
+/* ── Light theme (DEFAULT :root) ────────────────── */
+:root {
+  --gutter:           clamp(20px, 4.5vw, 64px); /* horizontal padding of every page container */
+  --page-max:        1680px;                    /* page container width, gutters included */
+
+  /* Spacing system (2026-09-17, user brief "spacing, padding, layout balance, breathability"):
+     one controlled scale for desktop / laptop / tablet / mobile, so sections, cards and heads never
+     shrink at random on smaller screens. Values at 1440 / 1366 / 820 / 390:
+       --section-y   120 / 116 / 83 / 64   vertical padding of every page section
+       --head-gap     56 /  54 / 41 / 40   section head -> its content (also the gap between stacked blocks)
+       --card-pad     32 /  30 / 24 / 22   inner padding of every card
+       --card-pad-xl  49 /  46 / 28 / 24   inner padding of the footer card and other page-wide panels
+       --grid-gap     20 /  19 / 16 / 16   gap between sibling cards
+       --footer-gap   35 /  33 / 24 / 24   space above and below the footer card
+     Heading stacks are fixed, not fluid: eyebrow -> heading 16px, heading -> lead 24px, lead -> CTA
+     32px at section level; eyebrow -> title 12px, title -> body 12px (small titles) or 16px (H3
+     titles), body -> link 24px inside cards. */
+  --section-y:    clamp(64px, 6vw + 34px, 120px);
+  --head-gap:     clamp(40px, 2.5vw + 20px, 56px);
+  --card-pad:     clamp(22px, 1.2vw + 14px, 32px);
+  --card-pad-xl:  clamp(24px, 3.4vw, 56px);
+  --grid-gap:     clamp(16px, 1.4vw, 20px);
+  --footer-gap:   clamp(24px, 2.4vw, 36px);
+  /* Surfaces (light) */
+  --bg:               #F4F7F4;
+  --card:             #FFFFFF;
+  --card-2:           #F3F3F3;
+
+  /* Forest (sidebar — always dark, theme-independent) */
+  --forest-top:       #133024;
+  --forest-bot:       #0A1812;
+  --dark-1:           #103024;
+  --dark-2:           #08150F;
+  --forest-text:      #9FB3AA;
+  --forest-text-dim:  #6E827A;
+
+  /* Brand */
+  --brand:            #35B34A;
+  --brand-bright:     #57C46E;
+  --emerald:          #0D382B;
+
+  /* Yodaara */
+  --yo-accent:        #EA6447;
+  --yo-accent-text:   #B23E22;
+
+  /* Marketing brand green — darker green for eyebrow labels / text links */
+  --accentink:        #08711F; /* was #0A7A26; deepened 2026-09-17 so 13px eyebrows clear 4.5:1 on the grey section grounds (#e6e6e6 → 5.0:1) */
+  --yo-grad:          linear-gradient(to right, #405DE6, #833AB4, #E1306C, #F56040, #FCAF45, #FFDC80);
+  --yo-grad-hero:     linear-gradient(to right, #F77737, #405DE6);
+
+  /* Status */
+  --st-optimal:       #4FA877;
+  --st-range:         #6CBCA3;
+  --st-fine:          #D7A24A;
+  --st-attention:     #DD6E54;
+  --st-attention-ink: #B8453B; /* 5.3:1 on white; white on it 5.3:1 (coral was 3.1 / 3.3) */
+
+  /* Status Tints */
+  --st-optimal-tint:  #E4F3E8;
+  --st-range-tint:    #E5F4ED;
+  --st-fine-tint:     #FDF1DC;
+  --st-attention-tint:#FCE6E0;
+
+  /* Text (light) */
+  --ink:              #2D2D2D;
+  --ink-2:            #45504A;
+  --muted:            #6E756F;
+  --muted-2:          #99A09B;
+  --ink-3:            #5B655F; /* captions and small print: darker than --muted so 13px text keeps 4.5:1 on cream and sage */
+
+  /* Borders (light) */
+  --hair:             rgba(13, 56, 43, 0.08);
+  --hair-strong:      rgba(13, 56, 43, 0.14);
+
+  /* ---- App Layout ---- */
+  --sidebar-width:    240px;
+  --topbar-height:    56px;
+
+  /* ---- Fluid Type Scale (clamp)
+     Formula: clamp(min, preferred-vw, max)
+     Reference viewport: 1300px, so every step renders at its named size on
+     ordinary laptops (1366/1440) instead of only at 1920. Minimums raised so
+     small screens keep a readable hierarchy.
+  ---- */
+  --clamp-12:  clamp(11px,   0.923vw, 12px);
+  --clamp-13:  clamp(12px,   1vw,     13px);
+  --clamp-14:  clamp(13px,   1.077vw, 14px);
+  --clamp-15:  clamp(13.5px, 1.154vw, 15px);
+  --clamp-16:  clamp(14px,   1.231vw, 16px);
+  --clamp-17:  clamp(14.5px, 1.308vw, 17px);
+  --clamp-18:  clamp(15px,   1.385vw, 18px);
+  --clamp-20:  clamp(16px,   1.538vw, 20px);
+  --clamp-22:  clamp(17px,   1.692vw, 22px);
+  --clamp-24:  clamp(18px,   1.846vw, 24px);
+  --clamp-26:  clamp(19px,   2vw,     26px);
+  --clamp-28:  clamp(20px,   2.154vw, 28px);
+  --clamp-30:  clamp(21px,   2.308vw, 30px);
+  --clamp-32:  clamp(22px,   2.462vw, 32px);
+  --clamp-36:  clamp(24px,   2.769vw, 36px);
+  --clamp-40:  clamp(26px,   3.077vw, 40px);
+  --clamp-44:  clamp(27px,   3.385vw, 44px);
+  --clamp-48:  clamp(30px,   3.692vw, 48px);
+  --clamp-52:  clamp(31px,   4vw,     52px);
+  --clamp-56:  clamp(32px,   4.308vw, 56px);
+  --clamp-60:  clamp(33px,   4.615vw, 60px);
+  --clamp-64:  clamp(34px,   4.923vw, 64px);
+  --clamp-72:  clamp(36px,   5.538vw, 72px);
+  --clamp-80:  clamp(38px,   6.154vw, 80px);
+  --clamp-96:  clamp(42px,   7.385vw, 96px);
+  --clamp-120: clamp(54px,   9.231vw, 120px);
+
+  /* ---- Spacing / Layout ---- */
+  --page-max-max:     1210px;
+  --page-max-padding: clamp(16px, 4vw, 48px);
+
+  /* ---- Border Radius ---- */
+  --radius-sm:   8px;
+  --radius-md:   12px;
+  --radius-lg:   16px;
+  --radius-xl:   24px;
+  --radius-2xl:  32px;
+  --radius-full: 9999px;
+
+  /* ---- Shadows ---- */
+  --shadow-sm:   0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-md:   0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg:   0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl:   0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --shadow-auth: 0 32px 64px -12px rgb(14 21 18 / 0.25);
+
+  /* ---- Transition Timings ---- */
+  --transition-fast:   150ms ease;
+  --transition-base:   200ms ease;
+  --transition-slow:   300ms ease;
+  --transition-slower: 400ms ease;
+
+  /* ---- Z-index Strategy ---- */
+  --z-base:    0;
+  --z-above:   10;
+  --z-header:  100;
+  --z-overlay: 200;
+  --z-modal:   300;
+  --z-toast:   400;
+  --z-tooltip: 500;
+}
+
+/* ── Dark theme override ─────────────────────────── */
+[data-theme="dark"] {
+  --bg:               #0E1512;
+  --card:             #18201C;
+  --card-2:           #131A17;
+
+  --yo-accent-text:   #F0917A;
+
+  --ink:              #ECEEED;
+  --ink-2:            #C3C8C6;
+  --muted:            #8E9591;
+  --muted-2:          #6C726F;
+  --ink-3:            #A9B0AC;
+
+  --hair:             rgba(255, 255, 255, 0.07);
+  --hair-strong:      rgba(255, 255, 255, 0.12);
+}
+
+/* ── Yodaara child-space ─────────────────────────── */
+.yo {
+  --bg:     #FFFAF5;
+  --card-2: #FBF4EC;
+}
+
+/* Keep the pinned Yodaara story readable in short landscape windows. The path
+   remains measurable for scroll progress but leaves the layout, giving the
+   split card the usable viewport below the floating header. */
+@media (max-height: 620px) and (min-width: 560px) {
+  #journey .yo-journey-head {
+    padding-top: 76px;
+  }
+
+  #journey .yo-journey-path {
+    position: absolute;
+    inset: 0;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  #journey .yo-journey-path > svg {
+    height: 1px;
+    min-height: 1px;
+  }
+
+  #journey .yo-journey-card {
+    height: min(244px, calc(100svh - 142px));
+    min-height: 0;
+    grid-template-columns: 44% 1fr;
+    grid-template-rows: none;
+  }
+
+  #journey .yo-journey-card-copy {
+    padding: 14px 20px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+@media (max-height: 620px) and (max-width: 559px) {
+  #journey .yo-journey-path > svg {
+    height: 80px;
+    min-height: 80px;
+  }
+
+  #journey .yo-journey-card {
+    height: min(340px, calc(100svh - 240px));
+    min-height: 0;
+    grid-template-rows: 88px 1fr;
+  }
+
+  #journey .yo-journey-card-copy {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+/* ===========================================
+   FLUID TYPOGRAPHY UTILITIES
+=========================================== */
+@layer utilities {
+  .font-12  { font-size: var(--clamp-12);  }
+  .font-13  { font-size: var(--clamp-13);  }
+  .font-14  { font-size: var(--clamp-14);  }
+  .font-15  { font-size: var(--clamp-15);  }
+  .font-16  { font-size: var(--clamp-16);  }
+  .font-17  { font-size: var(--clamp-17);  }
+  .font-18  { font-size: var(--clamp-18);  }
+  .font-20  { font-size: var(--clamp-20);  }
+  .font-22  { font-size: var(--clamp-22);  }
+  .font-24  { font-size: var(--clamp-24);  }
+  .font-26  { font-size: var(--clamp-26);  }
+  .font-28  { font-size: var(--clamp-28);  }
+  .font-30  { font-size: var(--clamp-30);  }
+  .font-32  { font-size: var(--clamp-32);  }
+  .font-36  { font-size: var(--clamp-36);  }
+  .font-40  { font-size: var(--clamp-40);  }
+  .font-48  { font-size: var(--clamp-48);  }
+  .font-56  { font-size: var(--clamp-56);  }
+  .font-64  { font-size: var(--clamp-64);  }
+  .font-80  { font-size: var(--clamp-80);  }
+  .font-96  { font-size: var(--clamp-96);  }
+
+  /* Auth card glass panel */
+  .auth-glass {
+    background: rgba(105, 105, 105, 0.58);
+    backdrop-filter: blur(40px) saturate(200%) brightness(1.1);
+    -webkit-backdrop-filter: blur(40px) saturate(200%) brightness(1.1);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-top-color: rgba(255, 255, 255, 0.28);
+    border-radius: 28px;
+    box-shadow:
+      0 32px 80px rgba(0, 0, 0, 0.65),
+      0 1px 0 rgba(255, 255, 255, 0.12) inset,
+      0 -1px 0 rgba(0, 0, 0, 0.25) inset;
+    padding: clamp(20px, 3vw, 32px);
+    text-align: center;
+  }
+
+  /* Only inline-flow form elements stay left-aligned inside the card */
+  .auth-glass form,
+  .auth-glass .form-row {
+    text-align: left;
+  }
+
+  /* Frosted inputs inside the glass card */
+  .auth-glass input[type="text"],
+  .auth-glass input[type="email"],
+  .auth-glass input[type="password"],
+  .auth-glass input[type="tel"],
+  .auth-glass input[type="number"] {
+    background: rgba(255, 255, 255, 0.07) !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+    color: #ECEEED !important;
+  }
+  .auth-glass input::placeholder {
+    color: rgba(255, 255, 255, 0.38) !important;
+  }
+  .auth-glass input:focus {
+    background: rgba(255, 255, 255, 0.11) !important;
+    border-color: rgba(255, 255, 255, 0.32) !important;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.07) !important;
+  }
+
+}
+
+/* ===========================================
+   BASE RESET & GLOBAL STYLES
+   NOTE: kept inside @layer base so Tailwind utilities
+   (text-white, text-muted, font-*, …) win over these element
+   defaults. Unlayered rules would beat @layer utilities and
+   silently override classes like text-white on <a>/<h1>.
+=========================================== */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+    overflow-x: clip; /* clip (not hidden) so it doesn't break position: sticky */
+  }
+
+  body {
+    overflow-x: clip; /* clip (not hidden) so it doesn't break position: sticky */
+    --footer-canvas: #fff; /* what the footer paints and fades from: white, unless the page ends on the soft ground */
+    background-color: var(--bg);
+    color: var(--ink-2);
+    line-height: 1.6;
+    letter-spacing: -0.011em;
+  }
+
+  /* routes that opt into a pure-white canvas (covers the strip behind the floating header too) */
+  body:has(main[data-canvas="white"]) {
+    background-color: #fff;
+  }
+  /* pages whose last stretch is the soft ground itself (cart, checkout, account): the footer continues it */
+  body:has([data-canvas="soft"]) {
+    --footer-canvas: var(--bg);
+  }
+  /* the checkout sits on its own warm paper (#FAFAF7): the footer continues that exact tone */
+  body:has(main[data-canvas="paper"]) {
+    --footer-canvas: #fafaf7;
+  }
+
+  h1, h2, h3, h4 {
+    color: var(--ink);
+    line-height: 1.07;
+    margin: 0;
+    letter-spacing: -0.03em;
+    font-weight: 500;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  ::selection {
+    background: rgba(3, 193, 54, 0.16);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+}
+
+/* ===========================================
+   MARKETING ANIMATIONS & HELPERS
+=========================================== */
+@keyframes fabpulse {
+  0%   { opacity: 0.55; transform: scale(1); }
+  70%  { opacity: 0; transform: scale(1.4); }
+  100% { opacity: 0; }
+}
+
+@keyframes pop {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.5); }
+  100% { transform: scale(1); }
+}
+
+/* MedMatch banner illustration — capsules bob with a visible tilt, the report card
+   hovers, rows take turns lighting up (solid white + lift) so the sample report
+   reads itself, particles twinkle and the corner ripples swell. */
+@keyframes medfloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-22px) rotate(4deg); }
+}
+@keyframes medhover {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-14px); }
+}
+@keyframes medrow {
+  0%, 25%, 100% { background-color: transparent; box-shadow: none; transform: translateX(0); }
+  6%, 19% {
+    background-color: rgba(255, 255, 255, 0.45);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.65), 0 10px 24px -14px rgba(10, 23, 18, 0.35);
+    transform: translateX(6px);
+  }
+}
+@keyframes meddrift {
+  0%, 100% { transform: translateY(0); opacity: 0.5; }
+  50%      { transform: translateY(-18px); opacity: 1; }
+}
+@keyframes medripple {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50%      { transform: scale(1.09); opacity: 1; }
+}
+/* Yodaara journey — steps pulse a soft ring in sequence; the connector dots flow forward. */
+@keyframes medstep {
+  0%, 30%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); transform: scale(1); }
+  10%, 20%      { box-shadow: 0 0 0 10px rgba(255, 255, 255, 0.14); transform: scale(1.08); }
+}
+@keyframes meddash {
+  to { stroke-dashoffset: -22; }
+}
+
+/* the location dropdown's city list: a slim rounded scrollbar that is always visible, like the reference */
+.loc-scroll { scrollbar-width: thin; scrollbar-color: #cdd5cc #f1f3f0; }
+.loc-scroll::-webkit-scrollbar { width: 6px; }
+.loc-scroll::-webkit-scrollbar-track { background: #f1f3f0; border-radius: 999px; }
+.loc-scroll::-webkit-scrollbar-thumb { background: #cdd5cc; border-radius: 999px; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+
+/* DNA Decoder HUD hero */
+@keyframes hudfade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes hudspin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* DNA Decoder slide change: content rises in as the banner cross-dissolves */
+@keyframes riseIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+/* DNA hero photo: continuous slow drift so slide changes are a pure cross-fade */
+@keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.06); } }
+
+/* DNA comparison plate: the four soft bands drift in alternating directions so
+   the surface keeps moving without a visible reset at the end of each loop. */
+@keyframes dnaVsWaveForward {
+  0%, 100% { transform: translate(-7%, -1.5%) scaleX(1.08); opacity: 0.78; }
+  50%      { transform: translate(7%, 3.5%) scaleX(1.18); opacity: 1; }
+}
+@keyframes dnaVsWaveReverse {
+  0%, 100% { transform: translate(7%, 2.5%) scaleX(1.16); opacity: 0.82; }
+  50%      { transform: translate(-7%, -2.5%) scaleX(1.06); opacity: 1; }
+}
+
+/* MedMatch pricing: brand-green bands move independently behind the price. */
+.med-pricing-wave {
+  transform-box: view-box;
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+.med-pricing-wave-1 { animation: dnaVsWaveForward 8s ease-in-out infinite; }
+.med-pricing-wave-2 { animation: dnaVsWaveReverse 10s ease-in-out -4s infinite; }
+.med-pricing-wave-3 { animation: dnaVsWaveForward 12s ease-in-out -7s infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .med-pricing-wave { animation: none; }
+}
+
+/* Yodaara journey: slow drifting glow blobs behind the spotlit step */
+@keyframes yo-glow-a {
+  0%   { transform: translate3d(-8%, -6%, 0) scale(1); }
+  100% { transform: translate3d(10%, 8%, 0) scale(1.15); }
+}
+@keyframes yo-glow-b {
+  0%   { transform: translate3d(8%, 10%, 0) scale(1.1); }
+  100% { transform: translate3d(-10%, -6%, 0) scale(0.95); }
+}
+
+/* founder quote: words ink in as the reader scrolls */
+.fw { color: rgba(246, 234, 216, 0.18); transition: color 0.4s ease; }
+.fw-on { color: #f6ead8; }
+
+/* membership card: slow sheen sweep (marketing pages) */
+@keyframes hd-card-sheen {
+  0%, 55% { transform: translateX(-160%) skewX(-18deg); }
+  100% { transform: translateX(420%) skewX(-18deg); }
+}
+
+/* small utility fade, used by counters that swap their value */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ── Route loader: frosted page + white brand loader between pages ──
+   Hidden by default; shown by the component (.is-on) or, before hydration,
+   by the boot script's <html data-nav> mark so the first paint is already
+   covered. See components/marketing/RouteLoader.tsx. */
+.route-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 180;
+  display: grid;
+  place-items: center;
+  background: rgba(10, 23, 18, 0.46);
+  -webkit-backdrop-filter: blur(18px) saturate(1.15);
+  backdrop-filter: blur(18px) saturate(1.15);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.36s ease, visibility 0s linear 0.36s;
+}
+.route-loader.is-on,
+html[data-nav] .route-loader {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.22s ease, visibility 0s;
+}
+.route-loader.is-out {
+  opacity: 0;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.36s ease;
+}
+.route-loader__anim {
+  animation: fadeIn 0.35s ease both;
+}
+/* until the animation has drawn (pre-hydration, or while lottie loads) a thin ring stands in */
+.route-loader:not(.has-anim)::before {
+  content: "";
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #fff;
+  animation: rl-spin 0.9s linear infinite;
+}
+@keyframes rl-spin {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .route-loader,
+  .route-loader.is-on,
+  .route-loader.is-out { transition: none; }
+  .route-loader__anim,
+  .route-loader:not(.has-anim)::before { animation: none; }
+}
+
+/* ===========================================
+   YODAARA (ported from yodaara-us). Scoped to .yodaara-root: the warm ink,
+   the site container mapped onto this site's gutters, and the page styles.
+=========================================== */
+.yodaara-root {
+  --color-ink: #2b2118;                 /* warm ink for the Yodaara pages only */
+  /* the site type roles (t-eyebrow, t-h2, t-body …) read these; here they resolve to Yodaara's warm
+     palette so the roles keep their sizes and weights but never paint the host's cool greys or green.
+     Eyebrows take the deep orange (4.8:1 on the cream), body the warm mid-brown, captions ink-soft. */
+  --ink: #2b2118;
+  --ink-2: #5a4a3a;
+  --ink-3: var(--color-ink-soft);
+  --accentink: #b03e10; /* a step past orange-deep: 13px eyebrows clear 4.5:1 even on cream-deep (4.85) */
+  /* the matching Tailwind colour utilities (text-ink-2, text-ink-3, text-accentink) resolve their var()
+     on :root, so they need the same remap here to paint warm inside Yodaara */
+  --color-ink-2: #5a4a3a;
+  --color-ink-3: var(--color-ink-soft);
+  --color-accentink: #b03e10;
+  --font-editorial: var(--font-poppins), system-ui, sans-serif; /* one family across the site */
+  --site-gutter: var(--gutter);
+  --site-max: var(--page-max);
+  --site-edge: max(var(--gutter), calc((100% - var(--page-max)) / 2 + var(--gutter)));
+  background: var(--color-paper);        /* near-white base; sections bring their own cream */
+  color: var(--color-ink);
+}
+/* the host's base layer colours headings, sets them semibold and tightens tracking. The
+   original Yodaara inherited weight and tracking from the text around it, but the port
+   deliberately keeps the host's semibold, tight headings so its type matches the DNA Decoder
+   and MedMatch pages; only the colour is handed back to the surrounding text (warm ink, or
+   cream inside coloured cards). Same base layer, so Tailwind utilities on headings still win. */
+@layer base {
+  .yodaara-root { line-height: 1.5; letter-spacing: normal; }
+  .yodaara-root :where(h1, h2, h3, h4) { color: inherit; }
+}
+.yodaara-root ::selection { background: var(--color-orange); color: var(--color-cream); }
+/* Poppins' descenders extend below the tight display line boxes; give them room */
+.yodaara-root :where(h1, h2, h3, h4, p).font-display { padding-block-end: 0.12em; overflow: visible; }
+.yodaara-root .site-container { width: 100%; max-width: var(--site-max); margin-inline: auto; padding-inline: var(--site-gutter); }
+.yodaara-root .site-edge { padding-inline: var(--site-edge); }
+
+/* ---------- why-early story stage (scroll-scrubbed video) ---------- */
+/* The section is pinned by GSAP (pin: true) while running-boy.mp4 scrubs with
+   scroll. Chapters live in the upper area so the child stays visible below.
+   Base styles = natural flow (no-JS / reduced motion). */
+.early-matters-section {
+  background-color: #f9f3ea;
+}
+
+.early-matters-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .early-matters-video {
+    /* keep the running child in frame on portrait crops */
+    object-position: 50% 78%;
+  }
+}
+
+.early-matters-content {
+  padding-block: 3.5rem;
+}
+
+.story-chrome-top {
+  margin-bottom: 3rem;
+}
+
+.story-hint {
+  display: none;
+}
+
+.story-chrome-bottom {
+  display: none;
+}
+
+.story-stage {
+  display: grid;
+  gap: clamp(3.5rem, 9vw, 6rem);
+}
+
+.story-steps {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.story-step {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 1.75rem;
+  background: var(--color-paper);
+  padding: 1.75rem;
+}
+
+.story-ghost {
+  position: absolute;
+  right: -0.04em;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: clamp(6rem, 24vw, 9rem);
+  line-height: 1;
+  color: rgba(43, 33, 24, 0.06);
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Pinned mode: applied by the component once GSAP takes over (JS + motion). */
+.early-matters-section[data-pinned="true"] {
+  height: 100svh;
+}
+
+.early-matters-section[data-pinned="true"] .early-matters-content {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  padding-block: 2.25rem;
+}
+
+.early-matters-section[data-pinned="true"] .story-chrome-top {
+  margin-bottom: 0;
+  flex-wrap: wrap;
+  column-gap: 1rem;
+  row-gap: 0.35rem;
+}
+.early-matters-section[data-pinned="true"] .story-hint {
+  margin-left: auto;
+}
+
+.early-matters-section[data-pinned="true"] .story-hint {
+  display: inline;
+}
+
+.early-matters-section[data-pinned="true"] .story-chrome-bottom {
+  display: flex;
+  margin-top: auto;
+}
+
+.early-matters-section[data-pinned="true"] .story-stage {
+  position: relative;
+  display: block;
+  height: min(46svh, 30rem);
+  margin-top: clamp(1rem, 3svh, 2.5rem);
+}
+
+.early-matters-section[data-pinned="true"] .story-chapter {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  /* top-anchored so chapter copy stays clear of the running child below */
+  justify-content: flex-start;
+  padding-top: clamp(0.5rem, 4svh, 2.5rem);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.early-matters-section[data-pinned="true"] .story-steps {
+  position: relative;
+  display: block;
+  height: 100%;
+}
+
+.early-matters-section[data-pinned="true"] .story-step {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+  opacity: 0;
+}
+
+.early-matters-section[data-pinned="true"] .story-ghost {
+  right: 0;
+  font-size: clamp(10rem, 30svh, 18rem);
+  color: rgba(43, 33, 24, 0.055);
+}
+
+
+.early-matters-section[data-pinned="true"] .story-counter {
+  opacity: 0;
+}
+
+/* ---------- film grain ---------- */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+
+
+
+.signs-orb {
+  background: radial-gradient(
+    circle,
+    rgba(226, 86, 30, 0.2) 0%,
+    rgba(226, 86, 30, 0.08) 42%,
+    transparent 72%
+  );
+}
+
+
+
+
+/* ---------- scroll reveals ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    clip-path 1.15s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+
+.reveal[data-effect="fade"] {
+  transform: none;
+}
+
+.reveal[data-effect="left"] {
+  transform: translateX(-44px);
+}
+
+.reveal[data-effect="right"] {
+  transform: translateX(44px);
+}
+
+.reveal[data-effect="scale"] {
+  transform: scale(0.93) translateY(20px);
+}
+
+.reveal[data-effect="clip"] {
+  clip-path: inset(10% 8% 10% 8% round 32px);
+  transform: scale(1.06);
+}
+
+.reveal.in-view {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 0 0 round 0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+
+  .acc-panel,
+  .acc-panel * {
+    transition: none !important;
+  }
+}
+
+/* ---------- buttons ---------- */
+/* In the components layer so Tailwind utilities (e.g. `hidden`, `text-*`)
+   can override button styles per-instance. */
+@layer components {
+  .ybtn {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-full border border-transparent px-7 py-4 text-[0.9rem] font-semibold tracking-wide transition-all duration-300 ease-out select-none;
+  }
+
+  /* The primary button (user, 2026-10-12: "no glow, no gradient button; a dark charcoal button, and on
+     hover a smooth gradient animation"): warm charcoal (the brand ink) with a cream label at rest, no
+     shadow. On hover or keyboard focus the brand rainbow fades in under the label and drifts slowly,
+     and the label turns ink. A 20% cream veil sits on the rainbow so the ink label keeps 5:1 even at
+     the red end (raw rainbow: 4.0:1); at rest cream on charcoal is 14.5:1. Reduced motion: the rainbow
+     still fades in, it just does not drift. */
+  .ybtn-primary {
+    @apply hover:-translate-y-0.5 active:translate-y-0;
+    position: relative;
+    isolation: isolate;
+    border-color: transparent;
+    background-color: #2b2118;
+    color: #faf5ec;
+    box-shadow: none;
+  }
+
+  .ybtn-primary::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    border-radius: inherit;
+    background-image:
+      linear-gradient(rgba(250, 245, 236, 0.2), rgba(250, 245, 236, 0.2)),
+      linear-gradient(90deg, #e4493b 0%, #ef8a3e 17%, #f2c04d 33%, #b9d96a 50%, #4fb7a0 67%, #3f8fcf 83%, #e4493b 100%);
+    background-size: 100% 100%, 200% 100%;
+    background-position: 0 0, 0% 0;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    animation: ybtn-flow 6s linear infinite paused;
+  }
+
+  .ybtn-primary:is(:hover, :focus-visible) {
+    color: #2b2118;
+  }
+
+  .ybtn-primary:is(:hover, :focus-visible)::before {
+    opacity: 1;
+    animation-play-state: running;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ybtn-primary::before {
+      animation: none;
+    }
+  }
+
+  .ybtn-ghost {
+    @apply border border-ink/20 text-ink hover:border-ink hover:-translate-y-0.5 active:translate-y-0 bg-transparent;
+  }
+
+  .ybtn-light {
+    @apply bg-cream text-ink hover:bg-paper hover:-translate-y-0.5 active:translate-y-0;
+    box-shadow: 0 14px 34px -18px rgba(43, 33, 24, 0.5);
+  }
+
+  .checkout-shell .ybtn {
+    @apply text-[0.96rem];
+  }
+
+}
+
+/* ---------- nav underline ---------- */
+.nav-link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1.5px;
+  background-position: 0 calc(100% - 1px);
+  background-repeat: no-repeat;
+  transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  padding-bottom: 3px;
+}
+
+.nav-link:hover,
+.nav-link[data-active="true"] {
+  background-size: 100% 1.5px;
+}
+
+/* ---------- accordion ---------- */
+.acc-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.acc-panel.open {
+  grid-template-rows: 1fr;
+}
+
+.acc-panel > div {
+  overflow: hidden;
+}
+
+@media (max-width: 767px) {
+  .grain::before {
+    display: none;
+  }
+}
+
+/* ---------- the primary button's hover rainbow: one gradient width per loop, so it never jumps ---------- */
+@keyframes ybtn-flow {
+  from { background-position: 0 0, 0% 0; }
+  to { background-position: 0 0, 200% 0; }
+}
+
+/* ---------- checkout step transition ---------- */
+@keyframes stepIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.step-in {
+  animation: stepIn 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes checkoutPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.988);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.checkout-panel-in {
+  animation: checkoutPanelIn 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center top;
+}
+
+@keyframes checkoutSuccess {
+  0% {
+    opacity: 0;
+    transform: scale(0.7) rotate(-10deg);
+    box-shadow: 0 0 0 0 rgba(226, 86, 30, 0.25);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.08) rotate(2deg);
+    box-shadow: 0 0 0 14px rgba(226, 86, 30, 0.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+    box-shadow: 0 0 0 8px rgba(226, 86, 30, 0.05);
+  }
+}
+
+.checkout-success-mark {
+  animation: checkoutSuccess 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step-in,
+  .checkout-panel-in,
+  .checkout-success-mark {
+    animation: none;
+    filter: none;
+  }
+}
+
+/* ---------- restrained aurora entry-point price scenes ---------- */
+.entry-price-card {
+  --entry-base: #fbf5eb;
+  --entry-a: rgba(226, 86, 30, 0.54);
+  --entry-b: rgba(92, 166, 207, 0.42);
+  --entry-c: rgba(242, 181, 79, 0.46);
+  background: var(--entry-base);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.2),
+    0 28px 70px -42px rgba(43, 33, 24, 0.4);
+  transition:
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.entry-price-screening {
+  --entry-base: #fbf5eb;
+  --entry-a: rgba(226, 86, 30, 0.52);
+  --entry-b: rgba(83, 158, 204, 0.4);
+  --entry-c: rgba(246, 185, 78, 0.44);
+}
+
+.entry-price-frat {
+  --entry-base: #f8e6d0;
+  --entry-a: rgba(218, 76, 45, 0.5);
+  --entry-b: rgba(137, 94, 174, 0.4);
+  --entry-c: rgba(239, 162, 67, 0.46);
+}
+
+.entry-price-panel {
+  --entry-base: #d9501b;
+  --entry-a: rgba(255, 192, 80, 0.62);
+  --entry-b: rgba(50, 153, 207, 0.58);
+  --entry-c: rgba(172, 87, 187, 0.52);
+}
+
+.entry-price-aurora {
+  background:
+    radial-gradient(circle at 24% 32%, var(--entry-a) 0 13%, transparent 36%),
+    radial-gradient(circle at 76% 26%, var(--entry-b) 0 14%, transparent 38%),
+    radial-gradient(circle at 56% 78%, var(--entry-c) 0 16%, transparent 40%);
+  filter: blur(28px) saturate(112%);
+  opacity: 0.82;
+  will-change: transform;
+  animation: entryAuroraDrift 16s ease-in-out infinite alternate;
+}
+
+.entry-price-light {
+  background: linear-gradient(
+    112deg,
+    transparent 34%,
+    rgba(255, 255, 255, 0.42) 48%,
+    transparent 62%
+  );
+  filter: blur(20px);
+  opacity: 0.62;
+  will-change: transform;
+  animation: entryAuroraLight 11s ease-in-out infinite;
+}
+
+.entry-price-glass {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.18), transparent 42%),
+    linear-gradient(to top, rgba(43, 33, 24, 0.05), transparent 48%);
+}
+
+.entry-price-panel .entry-price-glass {
+  /* the panel tile carries cream type at 13px top and bottom; the aurora's yellow and mauve patches left
+     it near 3.8:1, so the glass now shades both edges (≈6:1 behind the labels) and keeps the middle open */
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.08), transparent 42%),
+    linear-gradient(to bottom, rgba(43, 33, 24, 0.26), transparent 34%),
+    linear-gradient(to top, rgba(43, 33, 24, 0.36), transparent 56%);
+}
+
+.entry-price-signal {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--entry-a),
+    var(--entry-b),
+    transparent
+  );
+  transform-origin: left center;
+  animation: entryAuroraSignal 5.5s ease-in-out infinite;
+}
+
+.entry-price-card:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.28),
+    0 40px 88px -42px rgba(43, 33, 24, 0.5);
+}
+
+@keyframes entryAuroraDrift {
+  0% {
+    transform: translate3d(-6%, -3%, 0) rotate(-3deg) scale(1.02);
+  }
+  48% {
+    transform: translate3d(5%, 2%, 0) rotate(2deg) scale(1.11);
+  }
+  100% {
+    transform: translate3d(-1%, 7%, 0) rotate(-1deg) scale(1.06);
+  }
+}
+
+@keyframes entryAuroraLight {
+  0%,
+  100% {
+    transform: translate3d(-22%, 0, 0) rotate(-4deg);
+    opacity: 0.28;
+  }
+  50% {
+    transform: translate3d(24%, 0, 0) rotate(4deg);
+    opacity: 0.7;
+  }
+}
+
+@keyframes entryAuroraSignal {
+  0%,
+  100% {
+    transform: translateX(-35%) scaleX(0.3);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translateX(210%) scaleX(1.1);
+    opacity: 0.85;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entry-price-card,
+  .entry-price-aurora,
+  .entry-price-light,
+  .entry-price-signal {
+    animation: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------- after-booking report journey ---------- */
+.after-booking-grid {
+  background-image:
+    linear-gradient(rgba(255, 248, 238, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 248, 238, 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
+  opacity: 0.45;
+}
+
+.after-booking-orb {
+  background: radial-gradient(
+    circle,
+    rgba(226, 86, 30, 0.2) 0,
+    rgba(226, 86, 30, 0.07) 38%,
+    transparent 70%
+  );
+  filter: blur(16px);
+  animation: afterBookingOrb 15s ease-in-out infinite alternate;
+}
+
+.after-booking-orb-secondary {
+  background: radial-gradient(
+    circle,
+    rgba(85, 158, 199, 0.17) 0,
+    rgba(85, 158, 199, 0.05) 42%,
+    transparent 72%
+  );
+  animation-delay: -6s;
+  animation-duration: 18s;
+}
+
+.after-booking-portal {
+  box-shadow:
+    0 54px 120px -58px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(255, 255, 255, 0.04);
+  transition:
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.after-booking-portal:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 64px 135px -58px rgba(0, 0, 0, 0.92),
+    0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+
+.after-booking-sheen {
+  z-index: 2;
+  background: linear-gradient(
+    105deg,
+    transparent 16%,
+    rgba(255, 255, 255, 0.26) 48%,
+    transparent 78%
+  );
+  filter: blur(18px);
+  opacity: 0.35;
+  transform: translateX(-110%);
+  animation: afterBookingSheen 9s ease-in-out infinite;
+}
+
+.after-booking-status-dot {
+  animation: afterBookingStatus 2.4s ease-out infinite;
+}
+
+.after-booking-fill {
+  width: 100%;
+  transform-origin: left center;
+}
+
+.reveal:not(.in-view) .after-booking-fill {
+  transform: scaleX(0);
+}
+
+.reveal.in-view .after-booking-fill {
+  animation: afterBookingFill 1.15s 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes afterBookingOrb {
+  from {
+    transform: translate3d(-3%, -2%, 0) scale(0.96);
+  }
+  to {
+    transform: translate3d(7%, 6%, 0) scale(1.08);
+  }
+}
+
+@keyframes afterBookingSheen {
+  0%,
+  22% {
+    transform: translateX(-120%);
+    opacity: 0;
+  }
+  42% {
+    opacity: 0.34;
+  }
+  62%,
+  100% {
+    transform: translateX(330%);
+    opacity: 0;
+  }
+}
+
+@keyframes afterBookingStatus {
+  0% {
+    box-shadow: 0 0 0 0 rgba(90, 141, 100, 0.38);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 7px rgba(90, 141, 100, 0);
+  }
+}
+
+@keyframes afterBookingFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .after-booking-orb,
+  .after-booking-sheen,
+  .after-booking-status-dot,
+  .reveal.in-view .after-booking-fill {
+    animation: none !important;
+  }
+
+  .after-booking-portal,
+  .after-booking-step {
+    transition: none !important;
+  }
+
+  .after-booking-fill {
+    transform: scaleX(1) !important;
+  }
+}
+
+/* ---------- team horizontal story ---------- */
+.team-stage {
+  padding-block: 4.5rem;
+}
+
+.team-rail-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.team-rail-viewport {
+  width: 100%;
+  overflow-x: auto;
+  padding-inline: var(--site-gutter);
+  scroll-padding-inline: var(--site-gutter);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-inline: contain;
+}
+
+.team-rail-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.team-rail-track {
+  display: flex;
+  width: max-content;
+  gap: 1rem;
+}
+
+.team-member-card {
+  display: grid;
+  width: min(88vw, 38rem);
+  flex: 0 0 auto;
+  scroll-snap-align: center;
+  transition:
+    box-shadow 0.5s ease,
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.team-member-card[data-active="true"] {
+  box-shadow: 0 50px 130px -58px rgba(0, 0, 0, 0.95);
+}
+
+.team-card-image {
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.team-member-card:hover .team-card-image {
+  transform: scale(1.035);
+}
+
+@media (min-width: 1024px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
+  .team-stage {
+    display: flex;
+    height: 100svh;
+    min-height: 720px;
+    flex-direction: column;
+    padding-block: 6rem 1.5rem;
+  }
+
+  /* The rail claims whatever height the heading and footer leave, so the cards
+     can never be taller than the pinned stage and get cut off at the bottom. */
+  .team-rail-viewport {
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+    align-items: center;
+    overflow: hidden;
+    padding-inline: 0;
+    scroll-snap-type: none;
+  }
+
+  .team-rail-track {
+    height: 100%;
+    max-height: 40rem;
+    align-items: stretch;
+    gap: 1.75rem;
+    padding-inline: var(--site-edge);
+    will-change: transform;
+  }
+
+  .team-member-card {
+    grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+    width: clamp(52rem, 72vw, 68rem);
+    height: 100%;
+    min-height: 0;
+    scroll-snap-align: none;
+    will-change: transform;
+  }
+
+  .team-card-media {
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .team-member-card,
+  .team-card-image {
+    transition: none !important;
+  }
+}
+
+/* ---------- login ---------- */
+.login-field {
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.login-field:focus-within {
+  border-color: var(--color-orange);
+  box-shadow: 0 0 0 4px rgba(226, 86, 30, 0.11);
+}
+
+@keyframes loginSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.login-spinner {
+  display: inline-block;
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 999px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  animation: loginSpin 0.7s linear infinite;
+}
+
+@keyframes loginPop {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.login-success-badge {
+  animation: loginPop 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 0 0 10px rgba(226, 86, 30, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-spinner {
+    animation-duration: 2s;
+  }
+
+  .login-success-badge {
+    animation: none;
+  }
+}
+
+/* ---------- account handoff progress ---------- */
+@keyframes accountHandoff {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.account-handoff-bar {
+  animation: accountHandoff 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .account-handoff-bar {
+    animation: none;
+    transform: scaleX(1);
+  }
+}
+
+/* ---------- checkout sticky CTA (mobile) ---------- */
+.checkout-sticky-bar {
+  padding-bottom: env(safe-area-inset-bottom);
+  box-shadow: 0 -18px 40px -30px rgba(43, 33, 24, 0.5);
+}
+
+/* ---------- price pulse ---------- */
+@keyframes pricepop {
+  from {
+    transform: scale(1.08);
+    opacity: 0.4;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.price-pop {
+  display: inline-block;
+  animation: pricepop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- image zoom card ---------- */
+.img-zoom img {
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.img-zoom:hover img {
+  transform: scale(1.045);
+}
+
+/* The host's floating header (~80px pill plus its margin) sits over Yodaara's
+   pinned stages, which the original site never had to allow for: give their
+   top chrome room to clear it. */
+.yodaara-root { --host-header: 84px; }
+.yodaara-root .early-matters-section[data-pinned="true"] .early-matters-content { padding-top: calc(2.25rem + var(--host-header)); }
+.yodaara-root .team-stage { padding-top: calc(4.5rem + var(--host-header)); }
+
+
+/* Light treatment for Yodaara's full-width dark sections (hooked with .yd-light):
+   the deep-ink ground becomes the deeper cream, cream type becomes ink, cream
+   hairlines become the line colour, and the "light" button inverts so it still
+   reads. Small dark cards inside keep their own cream type. */
+.yodaara-root .yd-light { background-color: var(--color-cream); color: var(--color-ink); }
+/* utilities are matched as whole class tokens (plain or with an opacity suffix), so hover:/group-hover:
+   variants are left alone and keep working */
+.yodaara-root .yd-light :is([class~="text-cream"], [class^="text-cream/"], [class*=" text-cream/"]) { color: var(--color-ink-soft); }
+.yodaara-root .yd-light :is(h1, h2, h3, h4, .font-display):is([class~="text-cream"], [class^="text-cream/"], [class*=" text-cream/"]) { color: var(--color-ink); }
+.yodaara-root .yd-light :is([class~="border-cream"], [class^="border-cream/"], [class*=" border-cream/"]) { border-color: var(--color-line); }
+.yodaara-root .yd-light :is([class^="bg-cream/"], [class*=" bg-cream/"]) { background-color: rgba(43, 33, 24, 0.08); }
+/* the light button on a light ground used to invert to solid ink, which read as a black button; it is the
+   outline here now (2026-09-17 type pass: no black buttons) */
+.yodaara-root .yd-light .ybtn-light { background-color: transparent; border-color: rgba(43, 33, 24, 0.22); color: var(--color-ink); box-shadow: none; }
+.yodaara-root .yd-light .ybtn-light:hover { border-color: var(--color-ink); background-color: rgba(43, 33, 24, 0.04); }
+.yodaara-root .yd-light .ybtn-ghost { border-color: rgba(43, 33, 24, 0.2); color: var(--color-ink); }
+/* hover states that brightened cream type or hairlines on the dark ground darken them here instead */
+.yodaara-root .yd-light [class*="hover:text-cream"]:hover,
+.yodaara-root .yd-light .group:hover [class*="group-hover:text-cream"] { color: var(--color-ink); }
+.yodaara-root .yd-light [class*="hover:border-cream"]:hover,
+.yodaara-root .yd-light .group:hover [class*="group-hover:border-cream"] { border-color: rgba(43, 33, 24, 0.35); }
+.yodaara-root .yd-light [class*="hover:bg-cream/"]:hover { background-color: rgba(43, 33, 24, 0.12); }
+/* coloured cards inside a light section keep their own cream type, hairlines and tiles
+   (the card element itself, and everything inside it) */
+.yodaara-root .yd-light :is([class*="bg-ink"], [class*="bg-orange"], [class*="bg-[#3b"]):is([class~="text-cream"], [class^="text-cream/"], [class*=" text-cream/"]) { color: var(--color-cream); }
+.yodaara-root .yd-light :is([class*="bg-ink"], [class*="bg-orange"], [class*="bg-[#3b"]) :is([class~="text-cream"], [class^="text-cream/"], [class*=" text-cream/"]) { color: var(--color-cream); }
+.yodaara-root .yd-light :is([class*="bg-ink"], [class*="bg-orange"], [class*="bg-[#3b"]) :is(h1, h2, h3, h4, .font-display):is([class~="text-cream"], [class^="text-cream/"], [class*=" text-cream/"]) { color: var(--color-cream); }
+.yodaara-root .yd-light :is([class*="bg-ink"], [class*="bg-orange"], [class*="bg-[#3b"]) :is([class~="border-cream"], [class^="border-cream/"], [class*=" border-cream/"]) { border-color: rgba(250, 245, 236, 0.28); }
+.yodaara-root .yd-light :is([class*="bg-ink"], [class*="bg-orange"], [class*="bg-[#3b"]) :is([class^="bg-cream/"], [class*=" bg-cream/"]) { background-color: rgba(250, 245, 236, 0.2); }
+.yodaara-root .yd-light .team-backdrop-word { color: rgba(43, 33, 24, 0.05); }
+
+/* white variants: the home FAQ block runs straight into the site footer; callout cards */
+.yodaara-root .yd-light.yd-faq, .yodaara-root .yd-light.yd-white { background-color: #fff; }
+
+/* pinned story: the header clearance above pushed the chapter copy down into the running
+   child, so the copy sits tight under the top chrome again and the video rides a little lower */
+.yodaara-root .early-matters-section[data-pinned="true"] .story-stage { margin-top: 0; }
+.yodaara-root .early-matters-section[data-pinned="true"] .story-chapter { padding-top: 0.25rem; }
+.yodaara-root .early-matters-section[data-pinned="true"] .early-matters-video { transform: translateY(9vh) scale(1.2); transform-origin: 50% 50%; }
+
+/* My Health action-plan bento: --u is one pixel of the approved 1610px-wide design, scaled to
+   the bento's width (container query units on the wrapper, so both the grid's tracks and the
+   cards' contents resolve against the same box), never smaller than .68px; under 1000px the
+   grid stacks two-up (one-up under 600px) at a fixed comfortable scale */
+.plan-bento { container-type: inline-size; --u: max(calc(1cqw / 16.1), 0.68px); }
+@media (max-width: 999px) {
+  .plan-bento { --u: 0.78px; }
+  .plan-bento-grid { grid-template-columns: 1fr 1fr !important; grid-template-rows: none !important; gap: 16px; }
+  .plan-bento-grid > * { grid-column: auto !important; grid-row: auto !important; min-height: calc(265 * var(--u)); }
+  .plan-bento-grid > [data-wide] { grid-column: 1 / -1 !important; }
+  .plan-bento-grid > [data-key="roadmap"] { min-height: calc(559 * var(--u)); }
+  .plan-bento-grid > [data-key="wearables"] { min-height: calc(295 * var(--u)); }
+}
+@media (max-width: 599px) {
+  .plan-bento-grid { grid-template-columns: 1fr !important; }
+  .plan-bento-grid br:not([data-keep]) { display: none; } /* the design's line breaks are for its wide cards; phones wrap on their own */
+  .plan-bento-grid > [data-key="roadmap"] { --roadmap-hl: 48; } /* the roadmap headline steps down so "And the reason" fits a phone column */
+  .plan-bento-grid > [data-key="genetics"] { min-height: calc(320 * var(--u)); }
+}
+
+/* the membership hero's uneven join ring turns slowly (it rounds to a circle on hover via border-radius) */
+@keyframes ring-turn { to { transform: rotate(360deg); } }
+/* the membership hero's hover fill wanders a little inside the ring (its centring translate is -50% -50%) */
+@keyframes fill-drift { 0%, 100% { translate: -50% -50%; } 33% { translate: -47% -53%; } 66% { translate: -53% -48%; } }
+
+/* membership page: the glass data cards over the 3D figure drift, and their graphics draw in */
+@keyframes mh-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+@keyframes mh-ring { to { stroke-dashoffset: var(--ring-to); } }
+@keyframes mh-draw { to { stroke-dashoffset: 0; } }
+@keyframes mh-grow { to { transform: scaleY(1); } }
+/* My Health use cases (home): each tab's copy and screen settle in softly when the tab changes */
+@keyframes mh-case-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.mh-case-copy, .mh-case-screen { animation: mh-case-in .5s cubic-bezier(.22,.7,.3,1) both; }
+@media (prefers-reduced-motion: reduce) { .mh-case-copy, .mh-case-screen { animation: none; } }
+/* the iPhone Pro Max front view the use-case screens sit in, from 1024px: titanium edge, black bezel,
+   Dynamic Island, status bar, side buttons. Below 1024px it collapses to a plain hairline card. */
+.mh-iphone-screen { background: #f5f2eb; border: 1px solid rgba(28,24,20,.10); border-radius: 28px; overflow: hidden; }
+/* inside the home card the phone-width screen is not a second box: it sits on the card's paper under a hairline */
+@media (max-width: 1023px) { .mh-cases-card .mh-iphone-screen { background: transparent; border: 0; border-top: 1px solid rgba(28,24,20,.10); border-radius: 0; } }
+.mh-iphone-status, .mh-iphone-btn { display: none; }
+/* the My Health section's backdrop, one film still per case (MyHealthUseCases): right of the card behind the phone on
+   laptops, faded out before the words; behind the solid screen card on phones */
+.mh-case-film { overflow: hidden; border-radius: inherit; left: 44%; -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.45) 16%, #000 34%); mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.45) 16%, #000 34%); }
+.mh-case-film img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 35% 50%; opacity: 0; transform: scale(1.07); transition: opacity 1.1s ease, transform 1.1s ease; }
+.mh-case-film img.is-on { opacity: 1; transform: scale(1); transition: opacity 1.1s ease, transform 8s cubic-bezier(.2,.6,.2,1); }
+@media (max-width: 1023px) {
+  .mh-case-film { left: 0; -webkit-mask-image: linear-gradient(180deg, transparent 30%, rgba(0,0,0,.6) 46%, #000 62%); mask-image: linear-gradient(180deg, transparent 30%, rgba(0,0,0,.6) 46%, #000 62%); }
+  .mh-case-film img { object-position: 50% 60%; }
+  .mh-cases-card .mh-iphone-screen { background: #fbf9f4; border-top: 0; border-radius: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .mh-case-film img, .mh-case-film img.is-on { transform: none; transition: opacity .4s ease; } }
+
+@media (min-width: 1024px) {
+  .mh-iphone { position: relative; width: clamp(330px, 26vw, 384px); aspect-ratio: 77.6 / 163; box-sizing: border-box; padding: 4px; border-radius: 17.5% / 8.4%;
+    background: linear-gradient(150deg, #e6e3dd 0%, #b8b3ab 26%, #f3f1ed 48%, #a29d95 72%, #dcd8d1 100%);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.55), inset 0 0 0 2px rgba(0,0,0,.06), 0 44px 70px -46px rgba(28,24,20,.5); }
+  .mh-iphone-bezel { height: 100%; box-sizing: border-box; padding: 2.2%; border-radius: 16.6% / 8%; background: #060606; }
+  .mh-iphone-screen { position: relative; height: 100%; border: 0; border-radius: 14.4% / 6.9%; }
+  .mh-iphone-status { display: flex; align-items: center; justify-content: space-between; height: 54px; padding: 0 26px 0 34px; color: #1c1814;
+    font: 600 15px/1 -apple-system, 'SF Pro Text', 'Poppins', sans-serif; letter-spacing: -.01em; }
+  .mh-iphone-island { position: absolute; left: 50%; top: 10px; width: 33%; height: 33px; transform: translateX(-50%); border-radius: 20px; background: #000; }
+  .mh-iphone-btn { display: block; position: absolute; width: 4px; border-radius: 2px; background: linear-gradient(90deg, #8f8a83, #dad6cf 60%, #a7a29a); }
+  .mh-btn-action { left: -3px; top: 16.5%; height: 3.6%; }
+  .mh-btn-vol-up { left: -3px; top: 23%; height: 6.4%; }
+  .mh-btn-vol-down { left: -3px; top: 31.2%; height: 6.4%; }
+  .mh-btn-side { right: -3px; top: 25%; height: 10.5%; }
+  .mh-btn-camera { right: -3px; top: 55%; height: 7.5%; border-radius: 2px; }
+}
+
+
+/* ===========================================
+   TYPE SYSTEM (2026-09-17)
+   One scale for the whole site, applied section by section starting with the home page. Every text
+   node picks one role; a section never sets its own size, weight or grey. Weights: display and
+   section heads medium (500), card and list titles semibold (600), everything else regular (400),
+   captions medium. Colours: headings --ink, body --ink-2, captions --ink-3; nothing lighter than
+   --ink-3 carries words, and no text sits below 13px. On dark or photo grounds a utility such as
+   text-white follows the role class (utilities layer wins).
+   Tokens live here as plain component classes so they compile the same in dev and the export.
+=========================================== */
+@layer components {
+  .t-eyebrow  { font-size: 13px; line-height: 1.2; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--accentink); }
+  .t-h1       { font-weight: 500; line-height: .98; letter-spacing: -.02em; color: var(--ink); }
+  .t-h2       { font-size: clamp(34px, 3.6vw, 52px); font-weight: 500; line-height: 1.08; letter-spacing: -.02em; color: var(--ink); }
+  .t-h3       { font-size: clamp(26px, 2.4vw, 36px); font-weight: 500; line-height: 1.15; letter-spacing: -.015em; color: var(--ink); }
+  .t-title    { font-size: clamp(19px, 1.5vw, 22px); font-weight: 600; line-height: 1.25; letter-spacing: -.01em; color: var(--ink); }
+  .t-title-lg { font-size: clamp(22px, 1.8vw, 26px); font-weight: 600; line-height: 1.15; letter-spacing: -.015em; color: var(--ink); }
+  .t-title-sm { font-size: 18px; font-weight: 600; line-height: 1.3; letter-spacing: -.01em; color: var(--ink); }
+  .t-label    { font-size: 15px; font-weight: 500; line-height: 1.3; color: var(--ink); }
+  .t-chip     { font-size: 13px; font-weight: 600; line-height: 1.2; color: var(--ink-2); }
+
+  /* a card header that reserves two lines of its title from the 2-up breakpoint, so the rows below
+     line up across a grid row (plain CSS: the arbitrary `min-[601px]:min-h-[…]` utility was not emitted) */
+  .card-head-2 { display: flex; flex-direction: column; }
+  @media (min-width: 601px) { .card-head-2 { min-height: 3.5rem; } }
+  .t-lead     { font-size: clamp(17px, 1.25vw, 19px); font-weight: 400; line-height: 1.55; color: var(--ink-2); }
+  .t-body     { font-size: 16px; font-weight: 400; line-height: 1.65; color: var(--ink-2); }
+  .t-secondary{ font-size: 15px; font-weight: 400; line-height: 1.55; color: var(--ink-2); }
+  .t-caption  { font-size: 13px; font-weight: 500; line-height: 1.5; color: var(--ink-3); }
+  .t-price    { font-weight: 600; letter-spacing: -.02em; line-height: 1; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .t-price-was{ font-size: 14px; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; color: var(--ink-3); text-decoration: line-through; }
+  .t-stat     { font-size: clamp(26px, 2.2vw, 34px); font-weight: 500; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--ink); }
+
+  /* buttons: one green primary per page (the hero's Join), everything else the quiet outline */
+  .btn-primary   { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: 9999px; background: var(--brand); color: #fff; font-size: 15px; font-weight: 500; line-height: 1; padding: 14px 26px; transition: background-color .2s; }
+  .btn-primary:hover { background: #2a9d40; }
+  /* booking buttons on the Yoda Longevity pages: the brand's deep green (accentink), so white 15px text is
+     6.2:1 (the brand green is 2.7:1, under the 4.5:1 needed). Hover is the same green at 88%, 4.9:1. */
+  .btn-primary.btn-deep { background: var(--accentink); }
+  .btn-primary.btn-deep:hover { background: rgb(8 113 31 / .88); }
+  .btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: 9999px; border: 1px solid var(--hair-strong); background: #fff; color: var(--ink); font-size: 15px; font-weight: 500; line-height: 1; padding: 13px 24px; transition: background-color .2s, border-color .2s; }
+  .btn-secondary:hover { background: #ecf7ee; border-color: rgba(53, 179, 74, .55); } /* hover fills are green only (user, 2026-09-17) */
+  .btn-secondary-dark { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: 9999px; border: 1px solid rgba(255,255,255,.45); background: rgba(255,255,255,.06); color: #fff; font-size: 15px; font-weight: 500; line-height: 1; padding: 13px 24px; backdrop-filter: blur(8px); transition: background-color .2s, border-color .2s; }
+  .btn-secondary-dark:hover { background: rgba(53,179,74,.28); border-color: rgba(120,220,140,.8); }
+}
+
+/* My Health use cases (home): the case photo behind the phone, faded into the card's paper on every edge */
+
+/* the Lounge hero's photographs dissolve into each other (components/marketing/Lounge.tsx) */
+@keyframes lounge-hero-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- the Lounge hero (components/marketing/Lounge.tsx, BandHero) ----------
+   Tall screens: the photograph fills the screen down to a slim band (headline | line and actions, then the
+   facts in one row). Short laptop screens (up to 800px tall): a photograph that wide and that short reads
+   as a strip, so the photograph stands beside the words instead and both take the full height.
+   Phones and tablets: the photograph, then the words. */
+.lg-hero { --lg-frame: clamp(8px, 1.3vw, 20px); --lg-inset: max(12px, calc(var(--gutter) - var(--lg-frame))); display: flex; min-height: max(560px, 100svh); margin-top: -5rem; padding: var(--lg-frame); background: var(--card); }
+/* the frame: the photograph fills it; the card rests at its lower left, level with the page's left edge */
+.lg-hero-scene { position: relative; flex: 1 1 auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; min-width: 0; padding: 7rem var(--lg-inset) var(--lg-inset); padding-left: max(var(--lg-inset), calc((100vw - var(--page-max)) / 2 + var(--gutter) - var(--lg-frame))); border-radius: 28px; overflow: hidden; background: #d9d2cb; }
+.lg-hero-photo { position: absolute; inset: 0; }
+.lg-hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.lg-hero-card { position: relative; width: clamp(380px, 35vw, 500px); padding: clamp(26px, 2.5vw, 38px); border-radius: 24px; background: var(--card); }
+/* the page headline is the size of the section headings (t-h2) at every width, never smaller */
+.lg-hero-card h1 { font-size: clamp(34px, 3.6vw, 52px); line-height: 1.06; text-wrap: balance; }
+.lg-hero-words { margin-top: clamp(14px, 1.3vw, 20px); }
+.lg-hero-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 20px; margin: clamp(20px, 2vw, 28px) 0 0; padding: clamp(16px, 1.6vw, 22px) 0 0; list-style: none; border-top: 1px solid var(--hair-strong); }
+.lg-hero-facts .t-label { font-size: 14px; }
+.lg-hero-place { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; margin: 0; padding: 0 16px 0 12px; border-radius: 999px; background: var(--card); color: var(--ink); font-size: 14px; font-weight: 500; white-space: nowrap; }
+/* short laptop screens: a tighter card, so the whole hero still sits on one screen */
+@media (min-width: 901px) and (max-height: 800px) {
+  .lg-hero-scene { padding-top: 6.25rem; }
+  .lg-hero-card { padding: 26px; }
+  .lg-hero-words { margin-top: 12px; }
+  .lg-hero-words .t-lead { font-size: 16px; line-height: 1.5; }
+  .lg-hero-facts { gap: 6px 20px; margin-top: 16px; padding-top: 14px; }
+}
+/* tablets and phones: the photograph keeps the top of the screen, with its subject in view, and the card
+   rises over its lower edge as one white sheet, its words on the page's own left edge. The place sits on
+   the picture under the header. */
+@media (max-width: 900px) {
+  .lg-hero { min-height: 0; }
+  .lg-hero-scene { display: block; padding: 0; overflow: visible; border-radius: 0; background: none; }
+  .lg-hero-photo { position: relative; inset: auto; height: clamp(300px, 50svh, 560px); border-radius: 24px; overflow: hidden; background: #d9d2cb; }
+  .lg-hero-card { width: auto; margin-top: -64px; padding: 28px calc(var(--gutter) - var(--lg-frame)) 20px; border-radius: 24px 24px 0 0; }
+  .lg-hero-place { position: absolute; top: 5.75rem; left: calc(var(--gutter) - var(--lg-frame)); }
+}
+@media (max-width: 600px) {
+  .lg-hero { margin-top: -4.75rem; }
+  .lg-hero-photo { height: clamp(280px, 46svh, 480px); }
+  /* on a phone the picture is small and the place would sit on its subject (the wall sign); the address is
+     in the booking band lower down */
+  .lg-hero-place { display: none; }
+}
+/* the Horizon portraits: keep the face in frame in each hero shape */
+.lg-hero-photo img.lg-hero-model { object-position: 72% 22%; }
+@media (max-width: 767px) { .lg-hero-photo img.lg-hero-model { object-position: 50% 0; } }
+@media (min-width: 1001px) and (max-height: 800px) { .lg-hero-photo img.lg-hero-model { object-position: 78% 20%; } }
+/* Fit navigation to its available space, including browser zoom and page gutters. */
+.site-header-container { container: site-header / inline-size; }
+@container site-header (max-width: 1399px) {
+  .site-header-links { display: none; }
+}
+@container site-header (min-width: 1480px) {
+  .site-header-search-bar { display: flex; }
+  .site-header-search-icon { display: none; }
+}

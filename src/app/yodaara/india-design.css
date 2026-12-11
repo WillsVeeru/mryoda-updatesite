@@ -1,0 +1,352 @@
+/* India only. Keep the palette, .ybtn-* definitions and IndiaHero untouched. */
+.yodaara-root[data-region="India"]:is([data-yodaara-page="home"], [data-yodaara-page="panel"], [data-yodaara-page="frat"], [data-yodaara-page="get-started"], [data-yodaara-page="checkout"]) {
+  /* The same type and spacing rhythm as the approved landing sections. */
+  & .t-h2 {
+    font-size: clamp(28px, 3.4vw, 48px);
+    text-wrap: balance;
+  }
+
+  & :is(.yd-secondary-hero, .yd-checkout-heading) h1,
+  & #yd-panel-h1 {
+    text-wrap: balance;
+  }
+
+  & :is(.yd-panel-tests, #configurator, .after-booking) {
+    padding-block: clamp(64px, 7.8vw, 112px);
+  }
+
+  /* Flat surfaces; keep borders on controls and internal row dividers. */
+  & :is(.yd-feature-stack > div, .yd-entry-card, .yd-panel-tests article,
+    .yd-configurator article, .checkout-panel-in > section,
+    .checkout-panel-in > form, .after-booking-portal) {
+    border: 0;
+    border-radius: 24px;
+    box-shadow: none;
+  }
+
+  & :is(.yd-feature-stack > div, .yd-entry-card) {
+    background: var(--color-cream);
+  }
+
+  & .yd-feature-stack > div {
+    position: relative;
+    top: auto !important;
+  }
+
+  & :is(.yd-feature-stack, #entry-points) {
+    gap: 24px;
+    padding-block: 64px;
+  }
+
+  & :is(.entry-price-card, .yd-configurator aside > div,
+    .yd-checkout-columns > aside > div, .after-booking + section .img-zoom) {
+    box-shadow: none;
+  }
+
+  & .entry-price-card > .flex > span:last-child {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  & .entry-price-panel .opacity-85 {
+    opacity: 1;
+  }
+
+  & .entry-price-card {
+    background: var(--color-cream-deep);
+  }
+
+  & .entry-price-panel {
+    background: var(--color-ink);
+  }
+
+  & .entry-price-card > [aria-hidden],
+  & .after-booking > [aria-hidden] {
+    display: none;
+  }
+
+  & .after-booking + section {
+    background: var(--color-paper);
+  }
+
+  & .yd-panel-reach {
+    margin-top: 0;
+    padding-block: 64px;
+    background: var(--color-paper);
+  }
+
+  & .yd-panel-reach .p-stagger {
+    padding: 0;
+    gap: 24px;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  & .yd-panel-reach .p-stagger > div:not(:first-child) {
+    border: 0;
+    background: var(--color-cream);
+  }
+
+  & .yd-panel-tests article > header {
+    background: var(--color-paper);
+  }
+
+  & #configurator {
+    border: 0;
+    background: var(--color-paper);
+  }
+
+  & .yd-configurator article {
+    background: var(--color-cream);
+  }
+
+  & #configurator .p-stagger > div {
+    border: 0;
+    background: var(--color-cream);
+  }
+
+  & .yd-panel-faq {
+    background: white;
+  }
+
+  & .yd-panel-faq > [aria-hidden] {
+    display: none;
+  }
+
+  & .yd-panel-faq .font-display {
+    font-size: clamp(18px, 1.5vw, 22px);
+    line-height: 1.4;
+    font-weight: 500;
+    text-wrap: balance;
+  }
+
+  /* Keep the category index available on phones, without narrowing the list. */
+  & .yd-category-index {
+    min-width: 0;
+  }
+
+  & .yd-category-index a {
+    scroll-margin-top: 112px;
+  }
+
+  & .yd-configurator button[aria-pressed] {
+    min-height: 44px;
+    text-align: left;
+    white-space: normal;
+  }
+
+  & .yd-configurator button[role="switch"]::before {
+    content: "";
+    position: absolute;
+    inset: -9px 0;
+  }
+
+  & .yd-checkout-columns,
+  & .yd-configurator {
+    gap: 24px;
+  }
+
+  & .yd-checkout-columns > * {
+    min-width: 0;
+  }
+
+  & .checkout-panel-in .t-h2 {
+    font-size: clamp(26px, 2.4vw, 36px);
+  }
+
+  & .checkout-panel-in :is(input, textarea)::placeholder {
+    color: var(--color-ink-soft);
+    opacity: 1;
+  }
+
+  & .checkout-panel-in label:has(input:focus-visible) {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 4px;
+  }
+
+  /* Text sits on a stable cream ground even before the video has decoded. */
+  & .early-matters-section::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(var(--color-cream) 0%, var(--color-cream) 48%, transparent 78%);
+  }
+
+  & .early-matters-section:not([data-pinned="true"])::after {
+    background: var(--color-cream);
+    opacity: .96;
+  }
+
+  @media (min-width: 1024px) {
+    & :is(.yd-section-head, .yd-checkout-heading,
+      .after-booking > .site-container > .grid,
+      .after-booking + section > .site-container) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 24px;
+    }
+
+    & .yd-category-layout {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+      column-gap: 24px;
+    }
+
+    & .yd-panel-faq > .site-container {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 24px;
+    }
+
+    & :is(.yd-feature-stack, #entry-points) {
+      padding-block: 96px;
+    }
+
+    & :is(.yd-entry-card, .yd-feature-stack > div) > .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    & .checkout-sticky-bar {
+      display: none;
+    }
+
+    & :is(.yd-checkout-columns, .yd-configurator) > aside {
+      position: sticky;
+      top: 112px;
+    }
+
+    & .yd-checkout-columns {
+      grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+    }
+
+    & .yd-configurator {
+      grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+    }
+  }
+
+  @media (max-width: 1023px) {
+    & .yd-category-index {
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+
+    & .yd-category-index ol {
+      position: static;
+      flex-direction: row;
+      gap: 8px;
+      width: max-content;
+    }
+
+    & .yd-category-index li {
+      width: 200px;
+    }
+
+    & .yd-category-index a {
+      height: 100%;
+      background: var(--color-paper);
+    }
+
+    & .yd-configurator aside {
+      order: -1;
+    }
+  }
+
+  @media (max-width: 639px) {
+    /* The locked hero retains its original gutters and button layout. */
+    & .site-container:not([data-yd-hero-in] *) {
+      padding-inline: 16px;
+    }
+
+    & section[aria-label="Why families book with Yodaara"] ul {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    & section[aria-label="Why families book with Yodaara"] li {
+      padding: 16px 0;
+      border: 0;
+    }
+
+    & section[aria-label="Why families book with Yodaara"] li + li {
+      border-top: 1px solid var(--color-line);
+    }
+
+    & :is(.yd-secondary-hero, .yd-checkout-heading) h1,
+    & #yd-panel-h1 {
+      font-size: 32px;
+      line-height: 1.12;
+    }
+
+    & .yd-secondary-hero .reveal {
+      width: 100%;
+    }
+
+    & .ybtn:not([data-yd-hero-in] *, .checkout-sticky-bar *) {
+      width: 100%;
+    }
+
+    & :is(.yd-entry-card, .yd-feature-stack > div) {
+      padding: 24px;
+    }
+
+    & .yd-entry-card .entry-price-card {
+      padding: 20px;
+    }
+
+    & .yd-entry-card .entry-price-card > .flex {
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    & .yd-entry-card .entry-price-card .tabular-nums {
+      font-size: 36px;
+    }
+
+    & .after-booking-row {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    & .after-booking-row > span:last-child {
+      padding-left: 36px;
+    }
+
+    & .yd-panel-tests article > header {
+      flex-direction: column;
+      gap: 16px;
+      padding: 24px;
+    }
+
+    & .yd-payment-choice {
+      grid-template-columns: 48px minmax(0, 1fr) 20px;
+      gap: 12px;
+    }
+
+    & .checkout-sticky-bar {
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    & .checkout-sticky-bar > .site-container {
+      align-items: stretch;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    & .checkout-sticky-bar > .site-container > div {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    & .checkout-sticky-bar .ybtn {
+      width: 100%;
+    }
+
+    & .checkout-shell {
+      padding-bottom: 176px;
+    }
+  }
+}

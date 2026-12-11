@@ -1,0 +1,25 @@
+export const ROUTES = {
+  HOME: "/",
+  AUTH: {
+    LOGIN: "/login",
+    REGISTER: "/register",
+    FORGOT_PASSWORD: "/forgot-password",
+    RESET_PASSWORD: "/reset-password",
+    VERIFY_OTP: "/verify-otp",
+  },
+  DASHBOARD: "/dashboard",
+  APP: {
+    DASHBOARD: "/dashboard",
+    SCHEDULE: "/schedule",
+    PATIENTS: "/patients",
+    AUTISM_REVIEW: "/autism-review",
+    CONSULTATIONS: "/consultations",
+    CARS2_ASSESSMENT: "/cars-2-assessment",
+    ADOS2_EVALUATION: "/ados-2-evaluation",
+    DSM5_CRITERIA: "/dsm-5-criteria",
+    TABC_SCREENING: "/tabc-screening",
+    CORTEX_KB: "/cortex-kb",
+    SETTINGS: "/settings",
+    PROFILE: "/profile",
+  },
+} as const;

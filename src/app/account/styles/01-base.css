@@ -1,0 +1,364 @@
+/* =========================================================
+   DESIGN TOKENS  — premium health-OS (Bevel / Function / Whoop)
+   ========================================================= */
+.mh {
+  /* Surfaces — neutral graphite, faint cool tint */
+  --bg: #0E1512;
+  --card: #18201C;          /* dark card, slightly lifted from bg */
+  --card-2: #131A17;
+
+  /* Dark "command" surfaces — Emerald Dark family */
+  --forest-top: #133024;
+  --forest-bot: #0A1812;
+  --dark-1: #103024;
+  --dark-2: #08150F;
+  --forest-text: #9FB3AA;
+  --forest-text-dim: #6E827A;
+
+  /* Brand — Parrot Green accent + Emerald Dark anchor */
+  --brand: #35B34A;
+  --brand-bright: #57C46E;
+  --brand-ink: var(--brand-bright); /* green for small text; darkened on light theme for AA */
+  --emerald: #0D382B;
+
+  /* Yodaara child-space brand — spectrum gradient + accent (per brand guidelines) */
+  --yo-grad: linear-gradient(100deg, #405DE6 0%, #5B51D8 16%, #C13584 36%, #E1306C 50%, #F56040 66%, #F77737 78%, #FCAF45 90%, #FFDC80 100%);
+  --yo-grad-hero: linear-gradient(105deg, #F77737 0%, #F56040 16%, #E1306C 36%, #C13584 54%, #5B51D8 78%, #405DE6 100%);
+  --yo-accent: #EA6447;
+  --yo-accent-text: #F0917A;   /* lighter Yodaara coral for AA text on dark (default) */
+
+  /* Status — refined / desaturated semantic system */
+  --st-optimal:   #4FA877;
+  --st-range:     #6CBCA3;
+  --st-fine:      #D7A24A;
+  --st-attention: #DD6E54;
+
+  /* Status tints (chips / icon medallions) */
+  --st-optimal-tint:   #E4F3E8;
+  --st-range-tint:     #E5F4ED;
+  --st-fine-tint:      #FDF1DC;
+  --st-attention-tint: #FCE6E0;
+
+  /* Text (light, neutral) */
+  --ink: #ECEEED;
+  --ink-2: #C3C8C6;
+  --muted: #8E9591;
+  --muted-2: #6C726F;
+
+  /* Hairlines */
+  --hair: rgba(255, 255, 255, .07);
+  --hair-strong: rgba(255, 255, 255, .12);
+
+  /* Elevation tiers: page < card < popover/active */
+  --elev-1: 0 1px 2px rgba(16,27,20,.04), 0 4px 12px rgba(16,27,20,.05);
+  --elev-2: 0 1px 2px rgba(16,27,20,.04), 0 4px 12px rgba(16,27,20,.05), 0 16px 40px rgba(16,27,20,.06);
+  --elev-3: 0 2px 8px rgba(16,27,20,.06), 0 14px 28px rgba(16,27,20,.08), 0 32px 64px rgba(16,27,20,.12);
+  /* legacy aliases used across components */
+  --shadow-sm: var(--elev-1);
+  --shadow-md: var(--elev-2);
+  --shadow-lg: var(--elev-3);
+
+  /* Shape */
+  --r-xl: 28px;
+  --r-lg: 24px;
+  --r-md: 20px;
+  --r-sm: 14px;
+  --r-pill: 999px;
+
+  /* Glass */
+  --blur: 14px;
+
+  /* Site-wide film grain (≈ feTurbulence noise) */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  --pad: 24px;
+  --gap: 20px;
+
+  font-family: var(--font-poppins), 'Poppins', -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
+  letter-spacing: -.01em;
+}
+
+/* =========================================================
+   RESET  (scoped to the account area root .mh)
+   ========================================================= */
+/* .mh is the account root: carries tokens (block above), fills the viewport and
+   paints the themed background so the marketing page bg never shows through. */
+.mh {
+  min-height: 100vh;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+  background:
+    radial-gradient(75% 60% at 88% 2%, rgba(255,255,255,.022), transparent 60%),
+    linear-gradient(160deg, #161917 0%, #131514 55%, #0F1110 100%);
+}
+/* reset lives in @layer base (like globals.css's) so Tailwind utilities —
+   which sit in the later @layer utilities — can override it inside .mh */
+@layer base {
+  .mh :where(*) { box-sizing: border-box; margin: 0; padding: 0; }
+  .mh *::before, .mh *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  /* the button reset lives in the base layer as well, so every unlayered single-class button
+     rule (.set-edit, .rp-period-btn, .rp-dlall, .rp-up-cancel, .fb-later …) keeps its authored size/weight */
+  .mh button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+}
+.mh a { text-decoration: none; color: inherit; }
+.mh :is(img, canvas, svg, video) { max-width: 100%; }
+.mh svg { display: block; }
+.mh .num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+
+/* =========================================================
+   LAYOUT
+   ========================================================= */
+.app { display: flex; min-height: 100vh; }
+
+/* ---------- Sidebar ---------- */
+/* sidebar logo / brand — crop the gif's empty top/bottom, keep the central wordmark */
+.brand { display: flex; align-items: center; gap: 8px; padding: 0 4px 14px; }
+.brand-logo {
+  display: block; flex: 1; min-width: 0; height: 54px;
+  object-fit: cover; object-position: center;     /* crops top & bottom, no horizontal clip */
+}
+/* Yodaara uses a wide wordmark (≈3.8:1), not the square gif — show it in full, not cropped */
+body:has(.yo[data-entrance="children"]) .brand-logo {
+  height: 40px; object-fit: contain; object-position: left center;
+}
+/* when the logo is wrapped in a link (sub-pages), the link grows so the logo
+   stays the same size as on the My Health page */
+.brand > a { flex: 1; min-width: 0; display: flex; }
+/* collapse-to-rail toggle */
+.sidebar-collapse {
+  flex-shrink: 0; width: 30px; height: 30px; border-radius: 9px;
+  display: grid; place-items: center; color: var(--forest-text);
+  background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.10);
+  transition: background .15s, color .15s;
+}
+.sidebar-collapse:hover { background: rgba(255,255,255,.12); color: #fff; }
+
+.sidebar {
+  width: 248px;
+  flex-shrink: 0;
+  /* brand Emerald Dark command surface */
+  background: linear-gradient(180deg, #104133 0%, #0D382B 100%);
+  -webkit-backdrop-filter: saturate(140%) blur(var(--blur));
+  backdrop-filter: saturate(140%) blur(var(--blur));
+  color: var(--forest-text);
+  padding: 22px 16px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  box-shadow: inset -1px 0 0 rgba(255,255,255,.04);
+  transition: width .22s ease, padding .22s ease;
+}
+/* light theme: keep the same Emerald Dark rail (don't let the off-white page show through) */
+.mh[data-theme="light"] .sidebar {
+  background: linear-gradient(180deg, #104133 0%, #0D382B 100%);
+}
+/* Yodaara space → light, friendly rail (light theme; dark theme keeps the default).
+   Scoped to the Yodaara board root, not the .space-opt.yo switcher link. */
+.mh[data-theme="light"] body:has(.yo[data-entrance="children"]) .sidebar {
+  background: #FFFFFF; color: var(--ink-2);
+  box-shadow: inset -1px 0 0 var(--hair-strong);
+}
+.mh[data-theme="light"] body:has(.yo[data-entrance="children"]) .sidebar-collapse { color: var(--muted); }
+.mh[data-theme="light"] body:has(.yo[data-entrance="children"]) .sidebar-collapse:hover { background: color-mix(in srgb, var(--brand) 12%, transparent); color: var(--ink); }
+.mh[data-theme="light"] body:has(.yo[data-entrance="children"]) .nav-item { color: var(--ink-2); }
+.mh[data-theme="light"] body:has(.yo[data-entrance="children"]) .nav-item:hover { background: color-mix(in srgb, var(--brand) 12%, transparent); color: var(--ink); }
+.mh[data-theme="light"] body:has(.yo[data-entrance="children"]) .nav-item.active {
+  background: color-mix(in srgb, var(--brand) 12%, transparent); color: #15692F; font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--brand);
+}
+.mh[data-theme="light"] body:has(.yo[data-entrance="children"]) .nav-item.active svg:not(.chev-down) { color: var(--brand); }
+.mh[data-theme="light"] body:has(.yo[data-entrance="children"]) .nav-item.active .nav-ic { background: var(--brand); }
+.mh[data-theme="light"] body:has(.yo[data-entrance="children"]) .nav-item.active .chev-down { color: var(--muted); }
+.mh[data-theme="light"] body:has(.yo[data-entrance="children"]) .nav-subitem { color: var(--muted); }
+.mh[data-theme="light"] body:has(.yo[data-entrance="children"]) .nav-subitem:hover { color: var(--ink); }
+.mh[data-theme="light"] body:has(.yo[data-entrance="children"]) .nav-subitem.active { color: #15692F; }
+.mh[data-theme="light"] body:has(.yo[data-entrance="children"]) .space-switch { background: color-mix(in srgb, var(--ink) 5%, transparent); border-color: var(--hair); }
+.mh[data-theme="light"] body:has(.yo[data-entrance="children"]) .space-opt { color: var(--muted); }
+.mh[data-theme="light"] body:has(.yo[data-entrance="children"]) .space-opt:hover { color: var(--ink); }
+/* active pill keeps white text on its coloured fill + shadow for legibility on the bright gradient */
+.mh[data-theme="light"] body:has(.yo[data-entrance="children"]) .space-opt.on { color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.45); }
+.nav { display: flex; flex-direction: column; gap: 4px; }
+
+.nav-item {
+  display: flex; align-items: center; gap: 12px;
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: var(--r-pill);
+  color: var(--forest-text);
+  font-size: 14.5px; font-weight: 500; letter-spacing: -.01em;
+  text-align: left;
+  transition: background .18s ease, color .18s ease;
+}
+.nav-item svg { width: 19px; height: 19px; flex-shrink: 0; opacity: .9; }
+/* file-based nav icons (images/*.svg) tinted to the current text colour */
+.nav-ic {
+  width: 19px; height: 19px; flex-shrink: 0; opacity: .9;
+  background: currentColor;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-position: center; mask-position: center;
+  -webkit-mask-size: contain; mask-size: contain;
+}
+.nav-item:hover { background: rgba(255,255,255,.05); color: #DCEBE2; }
+/* selected item: neutral pill, but the ICON fills with its own premium accent colour */
+.nav-item.active {
+  --nav-accent: var(--brand);                         /* fallback */
+  background: rgba(255,255,255,.06);
+  color: #fff; font-weight: 600;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.08);
+}
+.nav-item.active svg:not(.chev-down) { color: var(--nav-accent); opacity: 1; }   /* leading icon only */
+.nav-item.active .nav-ic { background: var(--nav-accent); opacity: 1; }
+.nav-item.active .chev-down { color: var(--forest-text); }   /* chevron stays neutral */
+/* chevron is its own click target (toggles submenu) with a larger hit area */
+.nav-item .chev-down {
+  width: 16px; height: 16px; box-sizing: content-box; padding: 7px;
+  margin: -7px -7px -7px auto; border-radius: 8px; cursor: pointer; opacity: .7;
+  transition: transform .2s ease, background .15s ease, opacity .15s ease;
+}
+.nav-item .chev-down:hover { opacity: 1; background: rgba(255,255,255,.10); }
+.nav-item.open .chev-down { transform: rotate(180deg); }   /* points up when expanded */
+/* collapsible submenu — shows only when its item is expanded (.open) */
+.nav-sub { display: none; flex-direction: column; gap: 2px; padding: 2px 0 6px; }
+.nav-item.open + .nav-sub { display: flex; }
+.nav-subitem {
+  position: relative;
+  padding: 9px 14px 9px 46px;
+  font-size: 13.5px; font-weight: 500;
+  color: var(--forest-text); border-radius: var(--r-pill);
+  text-align: left; transition: background .18s, color .18s;
+}
+/* green indicator dot — shown only for the active (current page) sub-item */
+.nav-subitem::before {
+  content: ""; position: absolute; left: 26px; top: 50%; transform: translateY(-50%);
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--brand-bright); opacity: 0;
+  transition: opacity .18s, box-shadow .18s;
+}
+.nav-subitem:hover { background: rgba(255,255,255,.05); color: #DCEBE2; }
+.nav-subitem.active { color: #EAF6EF; }
+.nav-subitem.active::before { opacity: 1; box-shadow: 0 0 8px color-mix(in srgb, var(--brand-bright) 75%, transparent); }
+/* nested submenu (Longevity Roadmap → Take/Eat/Move/Recheck): shown when its parent sub-item is active */
+.nav-sub-2 { display: none; flex-direction: column; gap: 2px; padding: 2px 0 4px; }
+.nav-subitem.active + .nav-sub-2 { display: flex; }
+.nav-sub-2 .nav-subitem { padding-left: 62px; font-size: 13px; color: var(--forest-text-dim); }
+.nav-sub-2 .nav-subitem::before { left: 42px; width: 5px; height: 5px; background: var(--forest-text-dim); opacity: .5; box-shadow: none; }
+.nav-sub-2 .nav-subitem:hover { color: #DCEBE2; }
+.nav-sub-2 .nav-subitem:hover::before { opacity: .8; background: var(--brand-bright); }
+.nav-sub-2 .nav-subitem.active { color: #EAF6EF; }
+.nav-sub-2 .nav-subitem.active::before { background: var(--brand-bright); opacity: 1; box-shadow: 0 0 8px color-mix(in srgb, var(--brand-bright) 75%, transparent); }
+
+/* collapsed icon-rail: show only the menu icons */
+.app.rail .sidebar { width: 76px; padding-left: 14px; padding-right: 14px; }
+.app.rail .brand { justify-content: center; }
+.app.rail .brand-logo, .app.rail .brand > a { display: none; }
+.app.rail .nav-item { justify-content: center; padding-left: 0; padding-right: 0; gap: 0; }
+.app.rail .nav-item > span:not(.nav-ic),
+.app.rail .nav-item .chev-down { display: none; }
+.app.rail .nav-sub { display: none; }
+
+.sidebar-scrim {
+  display: none; position: fixed; inset: 0;
+  background: rgba(8,18,13,.5); z-index: 40; backdrop-filter: blur(2px);
+}
+
+/* ---------- Main ---------- */
+.main { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; }
+.content, .systems-panel, .systems-layout { min-width: 0; }
+
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; gap: 16px;
+  padding: 9px var(--gutter);
+  background: rgba(22,28,24,.62);
+  backdrop-filter: saturate(150%) blur(30px);
+  -webkit-backdrop-filter: saturate(150%) blur(30px);
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  backdrop-filter: saturate(150%) blur(30px);
+}
+.menu-btn { display: none; color: #EAF1EC; padding: 6px; border-radius: 10px; }
+.menu-btn:hover { background: rgba(255,255,255,.06); }
+.greeting { font-size: clamp(15px, 1.4vw, 17px); font-weight: 600; color: #EAF1EC; letter-spacing: -.015em; min-width: 0; }
+.greeting span { font-weight: 500; color: #9FB6A9; }
+/* AI chatbot launcher — sticky in the bottom-right corner */
+.chatbot-fab {
+  position: fixed; right: 24px; bottom: 18px; z-index: 60;
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 8px 8px 8px 18px; border-radius: var(--r-pill);
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.16);
+  box-shadow: 0 10px 30px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,255,255,.10);
+  -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.mh[data-theme="light"] .chatbot-fab { background: rgba(255,255,255,.55); border-color: rgba(16,27,20,.12); box-shadow: 0 10px 30px rgba(16,27,20,.12), inset 0 1px 0 rgba(255,255,255,.5); }
+.chatbot-fab:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(0,0,0,.45), 0 0 0 1px color-mix(in srgb, var(--brand) 40%, transparent); }
+.chatbot-fab:active { transform: translateY(0); }
+.chatbot-label { font-size: 14px; font-weight: 600; color: var(--ink); letter-spacing: -.01em; white-space: nowrap; }
+.chatbot-orb {
+  position: relative; width: 56px; height: 56px; border-radius: 50%; overflow: hidden; flex-shrink: 0;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand) 55%, transparent), 0 0 16px color-mix(in srgb, var(--brand) 40%, transparent);
+}
+.chatbot-orb video { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 560px) {
+  .chatbot-fab { right: 16px; bottom: 14px; padding: 7px; gap: 0; }
+  .chatbot-label { display: none; }
+  .chatbot-orb { width: 52px; height: 52px; }
+}
+
+.topbar-actions { margin-left: auto; display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+/* sync data button */
+.sync-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 14px; border-radius: var(--r-pill);
+  font-size: 14px; font-weight: 500; color: var(--brand-ink);
+  background: linear-gradient(180deg, var(--forest-top), var(--forest-bot));
+  border: 1px solid rgba(255,255,255,.10);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
+  transition: border-color .15s, transform .1s, box-shadow .15s;
+}
+.sync-btn:hover { border-color: color-mix(in srgb, var(--brand) 45%, rgba(255,255,255,.10)); box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 0 0 1px color-mix(in srgb, var(--brand) 22%, transparent); }
+.sync-btn:active { transform: scale(.97); }
+.sync-btn .sync-ic { flex-shrink: 0; }
+.sync-btn.is-syncing .sync-ic { animation: syncSpin .8s linear infinite; }
+@keyframes syncSpin { to { transform: rotate(360deg); } }
+@media (max-width: 560px) { .sync-btn span { display: none; } .sync-btn { padding: 8px; border-radius: 50%; font-size: 14px; font-weight: 500; color: var(--brand-ink); } }
+
+.icon-btn { position: relative; color: #CFE0D5; padding: 7px; border-radius: 50%; transition: background .15s; }
+.icon-btn:hover { background: rgba(255,255,255,.08); }
+.icon-btn .dot { position: absolute; top: 7px; right: 8px; width: 7px; height: 7px; border-radius: 50%; background: var(--st-attention); box-shadow: 0 0 0 2px #1B221E, 0 0 8px var(--st-attention); }
+.avatar {
+  width: 34px; height: 34px; border-radius: 50%; overflow: hidden;
+  background: linear-gradient(135deg, var(--brand-bright), var(--brand)); /* fallback if image missing */
+  flex-shrink: 0;
+  box-shadow: var(--elev-1), 0 0 0 2px rgba(255,255,255,.85);
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 50%; }
+
+.content {
+  padding: clamp(12px, 1.6vw, 18px) var(--gutter) 32px; /* same side gutters as the marketing pages */
+  display: flex; flex-direction: column; gap: 22px;
+  max-width: 1320px; width: 100%;
+  margin-inline: auto;
+  min-width: 0; overflow-x: clip;   /* contain any section overflow so the sticky topbar/avatar never get clipped */
+}
+/* No overflow clip here: a clipping ancestor stops the sticky topbar's
+   backdrop-filter from blurring the content scrolling behind it. Horizontal
+   overflow is already contained by .content (above) and body. */
+.main { min-width: 0; }
+
+/* =========================================================
+   SECTION TITLES
+   ========================================================= */
+.section-title { font-size: clamp(20px, 1.8vw, 24px); font-weight: 600; letter-spacing: -.025em; color: var(--ink); }
+.section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; gap: 12px; flex-wrap: wrap; }
+.block .section-title { margin-bottom: 16px; }
+.section-head .section-title { margin-bottom: 0; }
+.all-systems {
+  font-size: 13px; font-weight: 600; color: var(--ink);
+  background: rgba(255,255,255,.06);
+  border: 1px solid var(--hair-strong);
+  padding: 8px 16px; border-radius: var(--r-pill);
+}

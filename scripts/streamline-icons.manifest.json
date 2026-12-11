@@ -1,0 +1,663 @@
+{
+  "$comment": "Streamline icons for the site's card grids. `family` is the icon set searched first (Flex Line: 14-unit grid, 1px strokes, a medical sub-set); `fallbackStyle` is the global-search style used when the family has no match. Each set names the source list its cards render from (`array`: a string-array const in that file; `field`: every `field: \"...\"` in it; or a fixed `list`), the JSON it writes, and per item the `queries` tried in order (an exact name match wins, else the first result) or a pinned `hash` (ico_…, from a search result or the streamlinehq.com URL). An item in the source list with no entry here is searched by its own words. Run `npm run icons` after editing.",
+  "family": "flex-line",
+  "fallbackStyle": "line",
+  "sets": {
+    "usa-test-packages": {
+      "$comment": "USA membership page, 'What we test': one card per package in usa-test-packages.ts.",
+      "names": {
+        "file": "src/lib/usa-test-packages.ts",
+        "field": "name"
+      },
+      "output": "src/lib/generated/usa-test-package-icons.json",
+      "items": {
+        "Basic Health Screen": {
+          "queries": [
+            "checkup medical report clipboard",
+            "stethoscope",
+            "health metrics"
+          ]
+        },
+        "Heart & Cholesterol": {
+          "queries": [
+            "heart",
+            "heart rate"
+          ]
+        },
+        "Blood Sugar & Diabetes": {
+          "queries": [
+            "glucose blood check",
+            "blood sugar"
+          ]
+        },
+        "Iron Overload": {
+          "queries": [
+            "blood sample",
+            "test tube"
+          ],
+          "$comment": "Flex Line's 'Iron' is a clothes iron; the test tube stands for the ferritin draw."
+        },
+        "Liver Health": {
+          "queries": [
+            "liver",
+            "hepatology"
+          ],
+          "$comment": "Flex Line has no liver; falls through to the global line search (Streamline Ultimate 'Medical Specialty Liver'). Pin a hash to override."
+        },
+        "Kidney Health": {
+          "queries": [
+            "kidney nephrology",
+            "kidney"
+          ]
+        },
+        "Thyroid": {
+          "queries": [
+            "thyroid",
+            "endocrinology",
+            "butterfly"
+          ],
+          "$comment": "No thyroid glyph in Flex Line; the butterfly stands in for the butterfly-shaped gland."
+        },
+        "Anemia & Blood": {
+          "queries": [
+            "blood bag donation",
+            "blood drop donation"
+          ]
+        },
+        "Nutrition & B-Vitamins": {
+          "queries": [
+            "tablet capsule",
+            "healthy food"
+          ]
+        },
+        "Bone & Vitamin D": {
+          "queries": [
+            "bone",
+            "orthopedics spine backbone"
+          ]
+        },
+        "Hormones & Adrenal": {
+          "queries": [
+            "hormone",
+            "adrenal",
+            "erlenmeyer flask"
+          ],
+          "$comment": "No hormone glyph in Flex Line; the lab flask stands in. Pin a hash to override."
+        },
+        "Hereditary Cancer Risk": {
+          "queries": [
+            "medical ribbon 1",
+            "awareness ribbon",
+            "oncology"
+          ]
+        },
+        "Heart Rhythm & Muscle": {
+          "queries": [
+            "heart rate pulse graph",
+            "ecg"
+          ]
+        },
+        "Brain & Memory": {
+          "queries": [
+            "brain",
+            "alzheimer"
+          ]
+        },
+        "Blood Clotting": {
+          "queries": [
+            "blood drop donation",
+            "blood donate drop"
+          ]
+        },
+        "Eye Health": {
+          "queries": [
+            "eye optic",
+            "eye"
+          ]
+        },
+        "Gut & Immune / IBD": {
+          "queries": [
+            "stomach",
+            "gastroenterology"
+          ]
+        },
+        "Reproductive Carrier Screening": {
+          "queries": [
+            "hierarchy family history tree",
+            "dna"
+          ],
+          "$comment": "The family tree rather than the helix, which every card already shows as its genes metric."
+        }
+      }
+    },
+    "usa-card-metrics": {
+      "$comment": "USA 'What we test': the two measures on every card, the drawer's stat tiles and the legend. Fixed names, so `list` instead of a source file.",
+      "names": {
+        "list": [
+          "Genes",
+          "Blood tests"
+        ]
+      },
+      "output": "src/lib/generated/usa-card-metric-icons.json",
+      "items": {
+        "Genes": {
+          "queries": [
+            "dna"
+          ]
+        },
+        "Blood tests": {
+          "queries": [
+            "water drop",
+            "blood drop donation"
+          ],
+          "$comment": "The plain drop: Flex Line's blood drops carry a cross or hands that muddy at 16px."
+        }
+      }
+    },
+    "included-benefits": {
+      "$comment": "The shared membership benefits (IncludedIcon keys in src/lib/membership.ts): the plan and panel drawers, plan cards, sales page and checkout all render them through IncludedGlyph.",
+      "names": {
+        "list": [
+          "myhealth",
+          "discount",
+          "family",
+          "counsellor",
+          "home",
+          "ticket"
+        ]
+      },
+      "output": "src/lib/generated/included-benefit-icons.json",
+      "items": {
+        "myhealth": {
+          "queries": [
+            "health metrics",
+            "online medical app checkup service"
+          ],
+          "$comment": "MyHealth access"
+        },
+        "discount": {
+          "queries": [
+            "discount percent"
+          ]
+        },
+        "family": {
+          "queries": [
+            "user multiple group",
+            "user group"
+          ]
+        },
+        "counsellor": {
+          "queries": [
+            "chat bubble oval",
+            "customer support 1"
+          ],
+          "$comment": "genetic counsellor consultation"
+        },
+        "home": {
+          "queries": [
+            "home 1",
+            "home"
+          ],
+          "$comment": "free home sample collection"
+        },
+        "ticket": {
+          "queries": [
+            "receipt 1",
+            "receipt"
+          ],
+          "$comment": "minimum ticket condition"
+        }
+      }
+    },
+    "footer-social": {
+      "$comment": "Site footer, both regions (user: 'add social media links in footer for both regions take icons from streamline hq', 2026-09-17): one brand mark per network in the SOCIAL list of src/components/marketing/Sections.tsx, from Streamline's Logos Solid family so the five sit at one weight. The profile URLs are the ones mryoda.com links.",
+      "family": "logos-solid",
+      "fallbackStyle": "solid",
+      "names": {
+        "list": [
+          "Instagram",
+          "Facebook",
+          "X",
+          "YouTube",
+          "Threads"
+        ]
+      },
+      "output": "src/lib/generated/footer-social-icons.json",
+      "items": {
+        "Instagram": {
+          "queries": [
+            "instagram logo 2",
+            "instagram"
+          ],
+          "$comment": "Logo 2 is the current outlined rounded-square mark; Logo 1 is the 2010 camera."
+        },
+        "Facebook": {
+          "queries": [
+            "facebook logo 2",
+            "facebook"
+          ],
+          "$comment": "Logo 2 is the bare 'f'; Logo 1 boxes it."
+        },
+        "X": {
+          "queries": [
+            "x twitter logo",
+            "x twitter"
+          ],
+          "$comment": "the 2023 X mark, not the bird"
+        },
+        "YouTube": {
+          "hash": "ico_e2VKfBOFUoJBS9vV",
+          "$comment": "Pinned to Micro Solid's play-button mark: Logos Solid only has the 2005 'You Tube' wordmark, which turns to a blob at 16px."
+        },
+        "Threads": {
+          "queries": [
+            "thread logo logo",
+            "threads"
+          ],
+          "$comment": "Logos Solid files Meta's Threads mark under 'Thread Logo Logo'"
+        }
+      }
+    },
+    "yodaara-checkout": {
+      "$comment": "Yodaara checkout (components/yodaara/CheckoutFlow.tsx, rendered by YdIcon.tsx). Flex Line only (user, 2026-09-17: 'take flex line only'), pinned so the set never drifts. Replaces the hand-drawn product glyphs, the text-glyph option icons (⌂ + MD ↑), the ✓/→ characters, the Rx badge and the drawn card/shield payment marks.",
+      "family": "flex-line",
+      "fallbackStyle": "line",
+      "names": {
+        "list": [
+          "screening",
+          "frat",
+          "panel",
+          "home",
+          "clinic",
+          "physician",
+          "upload",
+          "check",
+          "check-circle",
+          "arrow-right",
+          "prescription",
+          "card",
+          "shield",
+          "cart"
+        ]
+      },
+      "output": "src/lib/generated/yodaara-checkout-icons.json",
+      "items": {
+        "screening": {
+          "hash": "ico_dRAcLHutrjEOIfl2",
+          "$comment": "Phone: the doctor-led screening call"
+        },
+        "frat": {
+          "hash": "ico_bJQ2YvVwMl7kx9a2",
+          "$comment": "Blood Sample: the FRAT blood draw"
+        },
+        "panel": {
+          "hash": "ico_GxtpUIdSYIru2zfn",
+          "$comment": "Clipboard Check: the 21-test panel"
+        },
+        "home": {
+          "hash": "ico_emhhKs7VrrSzJSCn",
+          "$comment": "Home 1: home collection"
+        },
+        "clinic": {
+          "hash": "ico_X2fnx2bK3QoATCia",
+          "$comment": "Hospital Sign: in-clinic collection"
+        },
+        "physician": {
+          "hash": "ico_wOnWUdJjXjceIZS7",
+          "$comment": "Stethoscope: quick physician consult"
+        },
+        "upload": {
+          "hash": "ico_x1VjQtWuWxX9748N",
+          "$comment": "Upload File: upload a prescription"
+        },
+        "check": {
+          "hash": "ico_2gN9EXdUO0vr3m1q"
+        },
+        "check-circle": {
+          "hash": "ico_NiMePfmVPLZUb1Jx"
+        },
+        "arrow-right": {
+          "hash": "ico_kLGFkZbJ6VV03Ipm",
+          "$comment": "Line Arrow Right 1"
+        },
+        "prescription": {
+          "hash": "ico_AR50Kp3hlo9ZvzEF",
+          "$comment": "Prescription Pills Drugs Healthcare: the Rx note"
+        },
+        "card": {
+          "hash": "ico_vGCpoCm6lgeSelAG",
+          "$comment": "Credit Card 1"
+        },
+        "shield": {
+          "hash": "ico_cdGZdorgbZCtWm9o",
+          "$comment": "Shield Check: HSA / FSA"
+        },
+        "cart": {
+          "queries": [
+            "shopping cart 1",
+            "shopping cart",
+            "cart"
+          ],
+          "$comment": "empty-cart state"
+        }
+      }
+    },
+    "account-icons": {
+      "$comment": "My Account boards (components/account/*, rendered by AcIcon.tsx; user 2026-09-17: 'every icon should be replaced from Streamline HQ in account pages except the left side menu icons'). Flex Line, pinned. Replaces the Material Symbols font glyphs (the Google font link in app/account/layout.tsx is gone) and the hand-drawn SVG helpers. Two organs Flex Line lacks come from other Streamline families (liver, thyroid).",
+      "family": "flex-line",
+      "fallbackStyle": "line",
+      "names": {
+        "list": [
+          "info",
+          "check",
+          "check-circle",
+          "close",
+          "trash",
+          "pencil",
+          "camera",
+          "pin-add",
+          "user-add",
+          "add-circle",
+          "calendar",
+          "checklist",
+          "medical-bag",
+          "flask",
+          "trend-down",
+          "sun",
+          "receipt",
+          "bag",
+          "mail",
+          "verified",
+          "medal",
+          "id-card",
+          "emergency",
+          "lab",
+          "dna",
+          "xray",
+          "upload",
+          "arrow-up",
+          "gift",
+          "wallet",
+          "card",
+          "bank",
+          "cash",
+          "clock",
+          "undo",
+          "x-circle",
+          "heart",
+          "liver",
+          "thyroid",
+          "metabolic",
+          "immune",
+          "kidney",
+          "nutrition",
+          "hormone",
+          "blood",
+          "bone",
+          "stomach",
+          "chevron-down",
+          "sparkle",
+          "arrow-right",
+          "link",
+          "download",
+          "users",
+          "share",
+          "printer",
+          "file",
+          "lock",
+          "warning",
+          "expand",
+          "send",
+          "star"
+        ]
+      },
+      "items": {
+        "info": {
+          "hash": "ico_2f5XrdF0Zgyhkvbt",
+          "$comment": "Information Circle: notes and hints"
+        },
+        "check": {
+          "hash": "ico_2gN9EXdUO0vr3m1q",
+          "$comment": "Check: saved / done"
+        },
+        "check-circle": {
+          "hash": "ico_NiMePfmVPLZUb1Jx",
+          "$comment": "Check Circle: Paid, Set default"
+        },
+        "close": {
+          "hash": "ico_t7fRBHmc3M7kZk73",
+          "$comment": "Delete 1 (x): close buttons"
+        },
+        "trash": {
+          "hash": "ico_Ost2WmC4dfckxAqA",
+          "$comment": "Trash Bin Remove: remove address"
+        },
+        "pencil": {
+          "hash": "ico_HsY1xkw0nCH0vPWZ",
+          "$comment": "Pencil: Edit"
+        },
+        "camera": {
+          "hash": "ico_iRWkm8IEqrOfoZEp",
+          "$comment": "Camera 1: change photo"
+        },
+        "pin-add": {
+          "hash": "ico_Xz566Vz3As2kHNyd",
+          "$comment": "Location Pin Option Add: Add address"
+        },
+        "user-add": {
+          "hash": "ico_KO6A7g3Qnl9NMTCI",
+          "$comment": "User Add Plus: Add member"
+        },
+        "add-circle": {
+          "hash": "ico_iC7K78O5t6Lu6vW2",
+          "$comment": "Add Circle: Book your first test"
+        },
+        "calendar": {
+          "hash": "ico_BvgOeZkU54qdNELx",
+          "$comment": "Calendar Blank Solo: dates"
+        },
+        "checklist": {
+          "hash": "ico_b2fwqcUTXFK5mIDp",
+          "$comment": "Task List: full body panel retest"
+        },
+        "medical-bag": {
+          "hash": "ico_kUVoKfoqQuq3b4Ln",
+          "$comment": "Medical Bag: share with your doctor"
+        },
+        "flask": {
+          "hash": "ico_jRyIRj3HgBNLebFz",
+          "$comment": "Test Tube: thyroid panel retest"
+        },
+        "trend-down": {
+          "hash": "ico_l7LVEo3mvy4WykoX",
+          "$comment": "Graph Arrow Decrease: aging slower"
+        },
+        "sun": {
+          "hash": "ico_r9DulTG3G1HaFKpt",
+          "$comment": "Sun: vitamin D retest"
+        },
+        "receipt": {
+          "hash": "ico_0SCUbmQXJcWBuRap",
+          "$comment": "Receipt: orders / transactions"
+        },
+        "bag": {
+          "hash": "ico_vJCWXNT53SMpS189",
+          "$comment": "Shopping Bag: Browse tests"
+        },
+        "mail": {
+          "hash": "ico_oJ7P9amFkXKjjFHG",
+          "$comment": "Mail Send Envelope: hero e-mail"
+        },
+        "verified": {
+          "hash": "ico_4ujlt94b1epfPMOt",
+          "$comment": "Warranty Badge Highlight: verified member seal"
+        },
+        "medal": {
+          "hash": "ico_MtM8sTf5zVh2IZFc",
+          "$comment": "Medal Badge Star: Mr Yoda Club / loyalty tier"
+        },
+        "id-card": {
+          "hash": "ico_He6BdgiS27KB3ZTS",
+          "$comment": "User Identifier Card: Profile Information"
+        },
+        "emergency": {
+          "hash": "ico_AHwmqer7efbQKwNy",
+          "$comment": "Medical Cross Sign Healthcare: Emergency Contact"
+        },
+        "lab": {
+          "hash": "ico_R9nmUjmkSVFr8o0f",
+          "$comment": "Checkup Medical Report Clipboard: Lab Reports category"
+        },
+        "dna": {
+          "hash": "ico_YEFNWhL3GJy3JTxx",
+          "$comment": "Dna: DNA Decoder category"
+        },
+        "xray": {
+          "hash": "ico_gIxIRQDE7n2jzvwh",
+          "$comment": "Radiology Xray: Scans category"
+        },
+        "upload": {
+          "hash": "ico_X0FCvf9OPpdSolNG",
+          "$comment": "Upload Tray: Upload report / Your Uploads"
+        },
+        "arrow-up": {
+          "hash": "ico_TdrAoicoIwIaxKnl",
+          "$comment": "Line Arrow Up 1: points delta"
+        },
+        "gift": {
+          "hash": "ico_j1YWU3E4kE9PbgWC",
+          "$comment": "Gift: Redeem Points"
+        },
+        "wallet": {
+          "hash": "ico_6si2XcPQMXwMEZ4e",
+          "$comment": "Wallet: payments empty state / other methods"
+        },
+        "card": {
+          "hash": "ico_vGCpoCm6lgeSelAG",
+          "$comment": "Credit Card 1: card payments"
+        },
+        "bank": {
+          "hash": "ico_WIKwambffuJG8h6q",
+          "$comment": "Bank: UPI / net banking"
+        },
+        "cash": {
+          "hash": "ico_UMGkk8CX99G5QZkc",
+          "$comment": "Cash Money Currency: COD"
+        },
+        "clock": {
+          "hash": "ico_mt9Hxc8sPJyKEwNF",
+          "$comment": "Circle Clock: Pending"
+        },
+        "undo": {
+          "hash": "ico_IzGj6SMdd2SbiKj1",
+          "$comment": "Line Arrow Bend Up Left: Refunded"
+        },
+        "x-circle": {
+          "hash": "ico_cZ3C2pWBzjAWTGf8",
+          "$comment": "Delete Circle: Failed"
+        },
+        "heart": {
+          "hash": "ico_EWi1ZWZFIpeD7uel",
+          "$comment": "Heart Rate: Heart system"
+        },
+        "liver": {
+          "hash": "ico_zu3CYhuCM6k08UP3",
+          "$comment": "Liver (Atlas Line; Flex Line has no liver glyph)"
+        },
+        "thyroid": {
+          "hash": "ico_iXhzpV1hmyqaslSQ",
+          "$comment": "Butterfly: the thyroid's shape (Flex Line has no thyroid glyph)"
+        },
+        "metabolic": {
+          "hash": "ico_1E4Ihc5UyW76dl4s",
+          "$comment": "Flash 1: Metabolic system"
+        },
+        "immune": {
+          "hash": "ico_K2MuJjRCCUrDk88m",
+          "$comment": "Sign Cross Shield: Immune system"
+        },
+        "kidney": {
+          "hash": "ico_F4kNz5jntINwDwtP",
+          "$comment": "Kidney Nephrology"
+        },
+        "nutrition": {
+          "hash": "ico_fy3NUgn1JYckcsY5",
+          "$comment": "Leaf: Nutritional system"
+        },
+        "hormone": {
+          "hash": "ico_2XtvJPpmjLXIOuIG",
+          "$comment": "Atom: Hormonal system"
+        },
+        "blood": {
+          "hash": "ico_hloJT0XtJ1DdENuj",
+          "$comment": "Blood Donate Drop: Blood system"
+        },
+        "bone": {
+          "hash": "ico_nzuqsDMpmRyr2ipD",
+          "$comment": "Bone"
+        },
+        "stomach": {
+          "hash": "ico_VShe6qe0EOfv4i6H",
+          "$comment": "Stomach: Digestive system"
+        },
+        "chevron-down": {
+          "hash": "ico_cHamFIpFoueIiinh",
+          "$comment": "Tailless Line Arrow Down 1: plain chevron for expanders and dropdowns"
+        },
+        "sparkle": {
+          "hash": "ico_IImE2AJ7mN9JIIvE",
+          "$comment": "Ai Sparkles: insight / assistant prompts"
+        },
+        "arrow-right": {
+          "hash": "ico_kLGFkZbJ6VV03Ipm",
+          "$comment": "Arrow right: links"
+        },
+        "link": {
+          "hash": "ico_Oow35gmezT4pL8m0",
+          "$comment": "Link Chain: Copy secure link"
+        },
+        "download": {
+          "hash": "ico_1sjdD1GEFZdDOzUt",
+          "$comment": "Download Tray: downloads / PDF"
+        },
+        "users": {
+          "hash": "ico_3D6nukmfMzFZvo11",
+          "$comment": "User Multiple Group: All members"
+        },
+        "share": {
+          "hash": "ico_NUaJoZrevdYF3KWo",
+          "$comment": "Share Link: report share"
+        },
+        "printer": {
+          "hash": "ico_QvXyvUV11LCxM1Od",
+          "$comment": "Printer: report print"
+        },
+        "file": {
+          "hash": "ico_ywJ83Tvpmn6F07IH",
+          "$comment": "File: PDF thumbs / upload zone"
+        },
+        "lock": {
+          "hash": "ico_unr3xVkYuv1ZxLN4",
+          "$comment": "Padlock Square 1: Private & secure"
+        },
+        "warning": {
+          "hash": "ico_FkVY6iExhLC8fgpV",
+          "$comment": "Warning Circle: upload error"
+        },
+        "expand": {
+          "hash": "ico_VxqYg7e1McbyBbwQ",
+          "$comment": "Expand: open account home from the assistant"
+        },
+        "send": {
+          "hash": "ico_5Ao2aRHAeyv2Bkr4",
+          "$comment": "Send: assistant message"
+        },
+        "star": {
+          "hash": "ico_0NvsW6EfO1wPfxu5",
+          "$comment": "Star 1: order rating (filled via CSS when on)"
+        }
+      },
+      "output": "src/lib/generated/account-icons.json"
+    }
+  }
+}

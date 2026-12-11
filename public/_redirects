@@ -1,0 +1,12 @@
+# The account My Health dashboard was retired on 2026-09-30: old links go to the My Health portal.
+/account/myhealth    https://mryoda-my-health.netlify.app/  301
+/account/myhealth/*  https://mryoda-my-health.netlify.app/  301
+
+# The Yoda Longevity pages were at /lounge until 2026-11-20. Forced (!) because a small fallback page also
+# exists at each old address. No /lounge/* rule on purpose: the photographs still live under /lounge/.
+/lounge                    /longevity/                   301!
+/lounge/horizon-men        /longevity/horizon-men/       301!
+/lounge/horizon-women      /longevity/horizon-women/     301!
+/lounge/horizon-children   /longevity/horizon-children/  301!
+/lounge/care               /longevity/care/              301!
+/lounge/programmes         /longevity/programmes/        301!
