@@ -4,7 +4,7 @@ import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "rea
 import Reveal from "./Reveal";
 import { ExploreBanner } from "./ExploreBanner";
 import { useCart } from "./CartProvider";
-import { ArrowRight, Check, Chevron, Close, DnaIcon, Plus, Search } from "./ui";
+import { ArrowRight, CartIcon, Check, Chevron, Close, DnaIcon, Plus, Search } from "./ui";
 import { MemberPriceStrip } from "./MemberPriceStrip";
 import { Wrap, Section, SectionHead } from "./Shared";
 import {
@@ -24,6 +24,7 @@ import { concernForQuery, concernLabel, emptyShopFilters, focusOf, isGeneticBloo
 import { exploreTestsFor, exploreCartId } from "@/lib/india-genetic-tests";
 import { USA_TEST_PACKAGES, type UsaTestPackage } from "@/lib/usa-test-packages";
 import { PackageDrawer } from "./usa/TestPackages";
+import { fmt } from "@/lib/catalog";
 
 /* filled glyphs for each catalog category, shared with the home hero rail */
 export const CAT_GLYPHS: readonly React.ReactNode[] = [
@@ -172,9 +173,35 @@ const QUICK_ACTIONS: readonly {
 ];
 
 export function ShopTests() {
-  const { add, remove, items } = useCart();
+  const { add, remove, items, count, subtotal, openDrawer } = useCart();
   const inCart = useMemo(() => new Set(items.map((l) => l.id)), [items]);
   const { country } = useRegion();
+  const [cartBarHiddenAtEnd, setCartBarHiddenAtEnd] = useState(false);
+  useEffect(() => {
+    let lastY = window.scrollY;
+    let raf = 0;
+    const onScroll = () => {
+      if (raf) return;
+      raf = window.requestAnimationFrame(() => {
+        raf = 0;
+        const y = window.scrollY;
+        if (y === lastY) return;
+        const scrollingDown = y > lastY;
+        lastY = y;
+        const catalog = document.getElementById("catalog");
+        if (!catalog) return;
+        const atCatalogEnd = catalog.getBoundingClientRect().bottom <= window.innerHeight + 8;
+        if (scrollingDown && atCatalogEnd) setCartBarHiddenAtEnd(true);
+        else if (!scrollingDown && !atCatalogEnd) setCartBarHiddenAtEnd(false);
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (raf) window.cancelAnimationFrame(raf);
+    };
+  }, []);
+  const showCartBar = count > 0 && !cartBarHiddenAtEnd;
   const [filters, setFilters] = useState<ShopFilters>(emptyShopFilters);
   const [q, setQ] = useState("");
   const [spotlight, setSpotlight] = useState<readonly string[] | null>(null);
@@ -532,6 +559,30 @@ export function ShopTests() {
         else { add(id, 1, { quiet: true }); closePackage(); }
       }} />
       <IncludedDrawer test={detail} onClose={() => setDetail(null)} />
+      <div
+        aria-hidden={!showCartBar}
+        className={`pointer-events-none fixed inset-x-0 bottom-5 z-[55] flex justify-center px-4 transition-[opacity,transform,visibility] duration-300 ease-[cubic-bezier(.22,.7,.3,1)] max-[600px]:bottom-4 motion-reduce:transition-none ${
+          showCartBar ? "visible translate-y-0 opacity-100" : "invisible translate-y-4 opacity-0"
+        }`}
+      >
+        <div className="pointer-events-auto flex w-full max-w-[600px] items-center gap-3 rounded-[20px] border border-hair-strong bg-white/95 p-3 shadow-[0_16px_44px_-18px_rgba(10,23,18,.28)] backdrop-blur-xl">
+          <span aria-hidden className="grid h-11 w-11 shrink-0 place-items-center rounded-[14px] bg-brand/10 text-accentink">
+            <CartIcon className="h-5 w-5" />
+          </span>
+          <div className="min-w-0 flex-1 leading-tight">
+            <p className="truncate text-[13px] text-muted">{count} {count === 1 ? "item" : "items"} in cart</p>
+            <p className="mt-0.5 truncate text-[18px] font-semibold tabular-nums text-ink">{fmt(subtotal(country), country)}</p>
+          </div>
+          <button
+            type="button"
+            disabled={!showCartBar}
+            onClick={openDrawer}
+            className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-brand px-5 text-[14px] font-semibold text-white transition-colors hover:bg-[#2a9d40] disabled:pointer-events-none max-[380px]:px-3"
+          >
+            View Cart <ArrowRight className="h-4 w-4" />
+          </button>
+        </div>
+      </div>
     </>
   );
 }

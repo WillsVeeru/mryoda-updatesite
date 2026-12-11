@@ -1223,7 +1223,7 @@
     opacity: 0;
     visibility: hidden;
     translate: 0 24px;
-    scale: 0.82 0.15;
+    scale: 0.98;
     pointer-events: none;
     transition: opacity 0.24s ease, translate 0.38s cubic-bezier(0.4, 0, 0.2, 1), scale 0.38s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0.38s;
   }
@@ -1260,7 +1260,7 @@
   }
   #mobileCartBtn:hover .cart-bar-cta { background: #066b1f; }
   .cart-bar-cta .material-symbols-outlined { font-size: 18px; }
-  body[data-page="shop"].cart-has-items.cart-bar-in-view { padding-bottom: 96px; }
+  body[data-page="shop"].cart-has-items { padding-bottom: 96px; }
   body[data-page="shop"].cart-has-items.cart-bar-in-view .toast { bottom: 108px; }
   body[data-page="shop"].cart-has-items { transition: padding-bottom 0.32s ease; }
   body:not([data-page="shop"]) #mobileCartBtn { display: none !important; }
@@ -1285,7 +1285,7 @@
     .cart-bar-icon { width: 38px; height: 38px; flex-basis: 38px; border-radius: 11px; }
     #mobileCartTotal { font-size: var(--fs-lg); }
     .cart-bar-cta { min-height: 44px; padding: 10px 18px; }
-    body[data-page="shop"].cart-has-items.cart-bar-in-view { padding-bottom: 88px; }
+    body[data-page="shop"].cart-has-items { padding-bottom: 88px; }
     body[data-page="shop"].cart-has-items.cart-bar-in-view .toast { bottom: 96px; }
   }
   @media (max-width: 370px) {
@@ -1293,7 +1293,7 @@
     .cart-bar-cta { padding: 10px 16px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    #mobileCartBtn.show { animation: none; }
+    body[data-page="shop"] #mobileCartBtn.show { animation: none; transition: none; }
   }
 
   /* ---------- Trust Strip + FAQ + Footer ---------- */
@@ -9065,15 +9065,19 @@ ${medBuyRow(m, "openMedDrawer")}
 </script>
 
 <script>
-  /* Keep the cart reachable throughout the shop, including below the catalogue. */
+  /* Hide at the end of the products, and return when scrolling back into them.
+     Embedded pages receive the actual visible viewport from the main site. */
   function initCartBannerScope() {
     const grid = document.getElementById("medGrid");
     const bar = document.getElementById("mobileCartBtn");
-    if (!grid || !bar || !("IntersectionObserver" in window)) return;
+    if (!grid || !bar) return;
     let ticking = false;
+    let viewport = null;
     const update = () => {
       ticking = false;
-      const inView = document.body.dataset.page === "shop";
+      const rect = grid.getBoundingClientRect();
+      const bottom = viewport ? viewport.visibleTop + viewport.visibleHeight : window.innerHeight;
+      const inView = document.body.dataset.page === "shop" && grid.children.length > 0 && rect.top < bottom - 72 && rect.bottom > bottom - 24;
       bar.classList.toggle("cart-bar-squeezed", !inView);
       document.body.classList.toggle("cart-bar-in-view", inView);
     };
@@ -9084,6 +9088,13 @@ ${medBuyRow(m, "openMedDrawer")}
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
+    window.addEventListener("message", event => {
+      if (event.origin !== location.origin || event.source !== parent || event.data?.type !== "care-flow:viewport") return;
+      if (!Number.isFinite(event.data.visibleTop) || !Number.isFinite(event.data.visibleHeight)) return;
+      viewport = event.data;
+      onScroll();
+    });
+    new ResizeObserver(onScroll).observe(grid);
     new MutationObserver(update).observe(document.getElementById("shopView"), { attributes: true, attributeFilter: ["style"] });
     new MutationObserver(update).observe(document.body, { attributes: true, attributeFilter: ["data-page"] });
     update();

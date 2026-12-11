@@ -15,10 +15,12 @@ try{
   await page.reload({waitUntil:'networkidle2'});
   await page.waitForFunction(()=>document.querySelector('header button[aria-label="Cart"] span')?.textContent==='2');
   frame=await page.waitForFrame(f=>f.url().includes('epaharmacy.html'));
-  await page.evaluate(()=>{const frame=document.querySelector('iframe');const grid=frame.contentDocument.getElementById('medGrid');window.scrollTo(0,scrollY+frame.getBoundingClientRect().top+grid.getBoundingClientRect().bottom+100)});
-  await frame.waitForFunction(()=>!document.getElementById('mobileCartBtn').classList.contains('cart-bar-squeezed'));
+  await page.evaluate(()=>{const frame=document.querySelector('iframe');const grid=frame.contentDocument.getElementById('medGrid');window.scrollTo(0,scrollY+frame.getBoundingClientRect().top+grid.getBoundingClientRect().bottom-innerHeight+100)});
+  await frame.waitForFunction(()=>getComputedStyle(document.getElementById('mobileCartBtn')).visibility==='hidden');
+  await page.evaluate(()=>scrollBy(0,-400));
+  await frame.waitForFunction(()=>!document.getElementById('mobileCartBtn').classList.contains('cart-bar-squeezed')&&getComputedStyle(document.getElementById('mobileCartBtn')).opacity==='1');
   const strip=await frame.$eval('#mobileCartBtn',e=>({show:e.classList.contains('show'),display:getComputedStyle(e).display}));
-  if(!strip.show||strip.display==='none')throw new Error('Shop cart strip hidden after grid');
+  if(!strip.show||strip.display==='none')throw new Error('Shop cart strip did not return when scrolling back into products');
   await page.evaluate(()=>scrollTo(0,0));await page.click('header button[aria-label="Cart"]');
   await frame.waitForFunction(()=>document.body.dataset.page==='cart');
   await frame.evaluate(()=>removeFromCart(MEDICINES[0].id));
