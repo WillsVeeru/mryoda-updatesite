@@ -281,7 +281,7 @@
     assistance.append(phone, element("span", "medicine-assistance-copy", [text("strong", "medicine-assistance-title", "Need assistance?"), text("span", "medicine-assistance-description", "Speak instantly with our medical support crew")]), arrow);
     layout.classList.add("medicine-details-grid");
     itemPanel.querySelector(".ord-detail-deliver")?.remove();
-    layout.replaceChildren(element("div", "medicine-details-left", [itemPanel, addressPanel, timeline]), element("div", "medicine-details-right", [payment, assistance]));
+    layout.replaceChildren(element("div", "medicine-details-left", [timeline, itemPanel, addressPanel]), element("div", "medicine-details-right", [payment, assistance]));
     root.querySelector(".ord-progress")?.remove();
     root.replaceChildren(layout);
   };
