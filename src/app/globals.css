@@ -1812,6 +1812,6 @@ html[data-nav] .route-loader {
   .site-header-search-bar { display: flex; }
   .site-header-search-icon { display: none; }
 }
-@container site-header (max-width: 1250px) {
+@container site-header (min-width: 1100px) and (max-width: 1250px) {
   .site-header-links:not([hidden]) ~ .site-header-actions .site-header-location { display: none; }
 }
