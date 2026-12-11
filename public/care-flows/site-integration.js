@@ -90,6 +90,10 @@
   };
   window.addEventListener("message", event => {
     if (event.origin !== location.origin || event.source !== parent) return;
+    if (event.data?.type === "care-flow:open-cart" && typeof window.scrollToCart === "function") {
+      window.scrollToCart();
+      return;
+    }
     if (accountContext && event.data?.type === "care-flow:order-styles" && typeof event.data.styles === "string") {
       if (typeof event.data.orderId === "string") document.documentElement.dataset.orderTrackId = event.data.orderId;
       let style = document.getElementById("main-account-order-styles");

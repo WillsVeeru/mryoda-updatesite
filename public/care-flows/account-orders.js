@@ -207,6 +207,21 @@
       items.append(element("li", "medicine-details-item", [thumb, element("div", "oc-col", [text("strong", "medicine-details-item-name", name), text("span", "medicine-details-item-quantity", `Qty ${parts[1] || 1}`)])]));
     });
     itemsBox.replaceChildren(items);
+    const address = orderAddr(order);
+    const addressPanel = element("section", "medicine-booking-timeline medicine-delivery-address");
+    const addressHeading = text("h3", "medicine-details-panel-title", "Delivery address");
+    const addressHead = row(addressHeading);
+    addressPanel.append(addressHead, text("strong", "medicine-detail-value", address.name || order.memberName || ""), text("p", "medicine-delivery-line", orderAddressLine(order)));
+    if (orderEditable(order)) {
+      const edit = text("button", "oc-btn", address.house || address.pin ? "Edit address" : "Add address");
+      edit.type = "button";
+      edit.addEventListener("click", () => toggleOrderEdit(order.id, "page"));
+      addressHead.append(edit);
+      const editor = element("div", "ord-edit-wrap ord-edit medicine-address-editor");
+      editor.id = `ordEdit-${order.id}`;
+      editor.style.display = "none";
+      addressPanel.append(editor);
+    }
     const timeline = element("section", "medicine-booking-timeline", [text("h3", "medicine-details-panel-title", "Booking Timeline")]);
     const steps = order.status === "Cancelled" ? ["Order placed", "Order cancelled"] : ["Placed", "Verified", "Out for delivery", "Delivered"];
     const sequence = element("ol", "medicine-timeline-rows");
@@ -265,7 +280,8 @@
     const arrow = text("span", "medicine-assistance-arrow", "→");
     assistance.append(phone, element("span", "medicine-assistance-copy", [text("strong", "medicine-assistance-title", "Need assistance?"), text("span", "medicine-assistance-description", "Speak instantly with our medical support crew")]), arrow);
     layout.classList.add("medicine-details-grid");
-    layout.replaceChildren(element("div", "medicine-details-left", [itemPanel, timeline]), element("div", "medicine-details-right", [payment, assistance]));
+    itemPanel.querySelector(".ord-detail-deliver")?.remove();
+    layout.replaceChildren(element("div", "medicine-details-left", [itemPanel, addressPanel, timeline]), element("div", "medicine-details-right", [payment, assistance]));
     root.querySelector(".ord-progress")?.remove();
     root.replaceChildren(layout);
   };
@@ -389,7 +405,7 @@
       button.dataset.accountReorder = "true";
       button.textContent = "Reorder";
     });
-    root.querySelectorAll(".ord-change-btn, .ord-edit-wrap").forEach(node => node.remove());
+    root.querySelectorAll(".ord-change-btn, .ord-edit-wrap:not(.medicine-address-editor)").forEach(node => node.remove());
     root.querySelectorAll(".ord-detail-deliver").forEach(node => {
       if (node.querySelector(".ord-detail-deliver-line")?.textContent.trim() === "Add your delivery address") node.remove();
     });
@@ -397,6 +413,14 @@
     filterOrders(root);
   };
   const originalOpenOrderDetail = window.openOrderDetail;
+  const originalSaveOrderEdit = window.saveOrderEdit;
+  window.saveOrderEdit = orderId => {
+    originalSaveOrderEdit(orderId);
+    // Validation failures keep their editor open; successful saves rebuild the order view.
+    if (document.getElementById(`oeErr-${orderId}`)) return;
+    saveState();
+    if (trackingPage) { renderTracking(orderId); enhance(); }
+  };
   window.openOrderDetail = (orderId, context) => {
     if (context === "modal") return originalOpenOrderDetail(orderId, context);
     closeModal(false);

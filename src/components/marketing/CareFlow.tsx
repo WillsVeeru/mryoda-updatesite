@@ -96,6 +96,8 @@ export function CareFlow({ entry, title, account = false, accountOrderStyles }: 
       }, window.location.origin);
     };
     window.addEventListener("message", receive);
+    const openMedicineCart = () => frame.current?.contentWindow?.postMessage({ type: "care-flow:open-cart" }, window.location.origin);
+    window.addEventListener("care-flow:open-cart", openMedicineCart);
     window.addEventListener("resize", viewport);
     window.addEventListener("scroll", viewport, { passive: true });
     const header = document.querySelector("header");
@@ -110,6 +112,7 @@ export function CareFlow({ entry, title, account = false, accountOrderStyles }: 
     loaded();
     return () => {
       window.removeEventListener("message", receive);
+      window.removeEventListener("care-flow:open-cart", openMedicineCart);
       window.removeEventListener("resize", viewport);
       window.removeEventListener("scroll", viewport);
       element?.removeEventListener("load", loaded);

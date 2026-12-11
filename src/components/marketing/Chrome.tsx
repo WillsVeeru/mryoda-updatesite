@@ -520,9 +520,30 @@ export function Header() {
      pages, or when it is all there is, the cart button opens "Your visit" (9 Dec 2026). -1 until hydrated */
   const visitV = useVisitVersion();
   const visitCount = visitV >= 0 ? visit.items.length : 0;
-  const headerCartCount = membershipCheckout ? 1 : count + visitCount;
+  const [medicineCount, setMedicineCount] = useState(0);
+  useEffect(() => {
+    const sync = () => {
+      try {
+        const state = JSON.parse(localStorage.getItem("mryoda-state-v1") || "{}");
+        setMedicineCount(Array.isArray(state.cart) ? state.cart.reduce((total: number, item: { qty?: number }) => total + Math.max(0, Number(item.qty) || 0), 0) : 0);
+      } catch { setMedicineCount(0); }
+    };
+    const changed = (event: StorageEvent) => { if (!event.key || event.key === "mryoda-state-v1") sync(); };
+    const initial = requestAnimationFrame(sync);
+    window.addEventListener("storage", changed);
+    return () => { cancelAnimationFrame(initial); window.removeEventListener("storage", changed); };
+  }, []);
+  const headerCartCount = membershipCheckout ? 1 : count + visitCount + medicineCount;
   const openHeaderCart = () => {
     if (!membershipCheckout) {
+      if (norm === "/epharmacy") {
+        window.dispatchEvent(new Event("care-flow:open-cart"));
+        return;
+      }
+      if (medicineCount && !count && !visitCount) {
+        window.location.assign("/epharmacy/#cart");
+        return;
+      }
       if (visitCount && (/^\/longevity(\/|$)/.test(norm) || !count)) openVisit();
       else openDrawer();
       return;
@@ -774,7 +795,7 @@ export function Header() {
                   <CartIcon />
                   {headerCartCount > 0 && (
                     <span
-                      key={bump}
+                      key={`${bump}-${medicineCount}`}
                       className={`absolute top-[5px] right-[5px] min-w-4 h-4 px-1 rounded-full bg-[#03c136] text-white text-[10px] font-bold grid place-items-center leading-none animate-[pop_.3s_ease] ${
                         clear ? "shadow-[0_0_0_2px_#0a1712]" : "shadow-[0_0_0_2px_#fff]"
                       }`}

@@ -9065,8 +9065,7 @@ ${medBuyRow(m, "openMedDrawer")}
 </script>
 
 <script>
-  /* Sticky cart banner is scoped to the medicines grid: it squeezes away
-     when the catalogue scrolls out of view and returns on the way back. */
+  /* Keep the cart reachable throughout the shop, including below the catalogue. */
   function initCartBannerScope() {
     const grid = document.getElementById("medGrid");
     const bar = document.getElementById("mobileCartBtn");
@@ -9074,9 +9073,7 @@ ${medBuyRow(m, "openMedDrawer")}
     let ticking = false;
     const update = () => {
       ticking = false;
-      const rect = grid.getBoundingClientRect();
-      const vh = window.innerHeight || document.documentElement.clientHeight;
-      const inView = document.body.dataset.page === "shop" && rect.bottom > 120 && rect.top < vh - 72;
+      const inView = document.body.dataset.page === "shop";
       bar.classList.toggle("cart-bar-squeezed", !inView);
       document.body.classList.toggle("cart-bar-in-view", inView);
     };

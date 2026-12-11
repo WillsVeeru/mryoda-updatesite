@@ -246,3 +246,6 @@ dialog[open] {
   max-height: calc(var(--site-visible-height, 100vh) - 32px) !important;
   overflow-y: auto;
 }
+.mh #ordersContent .medicine-delivery-address .oc-row { justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+.mh #ordersContent .medicine-delivery-line { margin: 8px 0 0; color: var(--ink-2); font-size: 14px; }
+.mh #ordersContent .medicine-address-editor { margin-top: 16px; }
