@@ -87,9 +87,11 @@ export function CareFlow({ entry, title, account = false, accountOrderStyles }: 
       // postMessage round trip makes the embedded panel lag and jump on reversal.
       const flowRoot = doctorFlow ? frame.current?.contentDocument?.documentElement : null;
       if (flowRoot) {
+        const headerPillWidth = document.querySelector(".site-header-pill")?.getBoundingClientRect().width;
         const filterViewport = {
           "--care-filter-visible-top": `${visibleTop}px`,
           "--care-filter-viewport-height": `${Math.max(0, window.innerHeight - headerBottom)}px`,
+          ...(headerPillWidth ? { "--care-content-width": `${headerPillWidth}px` } : {}),
         };
         for (const [property, value] of Object.entries(filterViewport)) {
           if (flowRoot.style.getPropertyValue(property) !== value) flowRoot.style.setProperty(property, value);

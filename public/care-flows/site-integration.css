@@ -187,6 +187,12 @@ body > footer,
 
 html { min-height: 0; }
 body { min-height: 0; display: flow-root; }
+/* Align the doctor flow with the host header pill. The fallback mirrors the
+   site's 1680px page maximum and clamp(20px, 4.5vw, 64px) responsive gutters. */
+html[data-doctor-flow="true"] body:not([data-page="8"]) main .wrap {
+  width: min(100%, var(--care-content-width, calc(min(100vw, 1680px) - 2 * clamp(20px, 4.5vw, 64px))));
+  margin-inline: auto;
+}
 html[data-doctor-flow="true"] body:not([data-page="0"]):not([data-page="8"]) main > :first-child {
   margin-top: 0 !important;
   padding-top: calc(var(--site-header-height, 76px) + 24px) !important;
