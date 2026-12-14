@@ -180,7 +180,7 @@ export default function AccountShell({ children }: { children: React.ReactNode }
   const isActive = (n: NavItem) => !n.portal && (n.exact ? path === n.href : path === n.href || path.startsWith(n.href + "/"));
   const current = NAV.find(isActive) ?? NAV.find((n) => n.href === "/account")!;
   const chat = CHAT[path] ?? CHAT[current.href] ?? CHAT["/account"];
-  const isOrderTracking = path === "/account/orders/medicines/track";
+  const isOrderTracking = path === "/account/orders/medicines/track" || path === "/account/appointments/details";
 
   return (
     <div className="mh" data-theme="light" ref={rootRef}>

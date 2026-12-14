@@ -1,0 +1,7 @@
+import puppeteer from 'puppeteer-core';
+const browser=await puppeteer.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
+try{for(const width of [1900,1440,768,390,320]){
+const page=await browser.newPage();await page.setViewport({width,height:950});await page.goto('http://localhost:3000/find-doctors/v2/',{waitUntil:'networkidle2',timeout:90000});await page.waitForFunction(()=>[...document.querySelectorAll('main img')].every(i=>i.complete&&i.naturalWidth));
+const result=await page.evaluate(()=>{const header=document.querySelector('.site-header-pill').getBoundingClientRect(),body=document.querySelector('#doctor-search').getBoundingClientRect(),hero=document.querySelector('#doctors-heading').closest('section').getBoundingClientRect();return{headerWidth:header.width,bodyWidth:body.width,aligned:Math.abs(header.left-body.left)<1&&Math.abs(header.right-body.right)<1,heroWidth:hero.width,heroHeight:hero.height,overflow:document.documentElement.scrollWidth>innerWidth,strips:document.querySelector('main').textContent.includes('Good care begins')||document.querySelector('main').textContent.includes('EXPERTISE WITH EMPATHY.')}});
+if(!result.aligned||result.overflow||result.strips)throw Error(JSON.stringify(result));await page.screenshot({path:`tmp/doctors-hero-image-${width}.png`});console.log(width,result);await page.close();
+}}finally{await browser.close()}

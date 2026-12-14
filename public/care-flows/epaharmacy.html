@@ -2263,11 +2263,30 @@
   .yc-club-x { font-size: var(--fs-sm); color: rgba(255,255,255,0.7); line-height: 1.5; }
   .yc-generic { border: 1px dashed var(--y-line); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: var(--fs-sm); }
   .yc-generic label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
-  .yc-coupon { display: flex; align-items: center; gap: 12px; width: 100%; background: #f6f8f6; border: none; border-radius: 16px; padding: 14px 16px; cursor: pointer; font-family: inherit; text-align: left; margin-bottom: 12px; }
-  .yc-coupon .material-symbols-outlined { color: #4a524d; }
-  .yc-coupon-t { flex: 1; display: flex; flex-direction: column; }
-  .yc-coupon-t strong { font-size: var(--fs-sm); }
-  .yc-coupon-t small { font-size: var(--fs-xs); color: #8a918d; }
+  .yc-coupon { display: grid; grid-template-columns: 22px minmax(0, 1fr) 14px; align-items: center; gap: 14px; width: 100%; min-height: 104px; background: #edf7f0; border: 1px solid #d9e2da; border-radius: 20px; padding: 18px; cursor: pointer; font-family: inherit; text-align: left; margin-bottom: 12px; color: #34483e; box-shadow: none; }
+  .yc-coupon:hover { background: #e7f2ea; border-color: #c8dbce; transform: none; }
+  .yc-coupon:focus-visible { outline: 2px solid #35b34a; outline-offset: 3px; }
+  .yc-coupon-icon { display: grid; place-items: center; color: #407a61; }
+  .yc-coupon-icon svg { display: block; width: 22px; height: 22px; }
+  .yc-coupon-chevron { display: block; width: 14px; height: 18px; color: #89978f; }
+  .yc-coupon-t { min-width: 0; display: grid; gap: 8px; }
+  .yc-coupon-t strong { font-size: var(--fs-sm); font-weight: 500; color: #34483e; line-height: 1.5; }
+  .yc-coupon-t small { font-size: 13px; font-weight: 400; color: #8a9690; line-height: 1.65; }
+  .modal-card:has(.pharmacy-coupon-popup) { width: min(100%, 600px); max-width: 600px; padding: 32px; border-radius: 24px; }
+  .modal-card .pharmacy-coupon-popup h2 { margin: 4px 48px 28px 0; color: #17362d; font-size: 28px; font-weight: 500; line-height: 1.3; letter-spacing: -.6px; }
+  .modal-card .pharmacy-coupon-offer { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 20px; padding: 22px; border-radius: 20px; background: #f2f6ef; }
+  .modal-card .pharmacy-coupon-offer h3 { margin: 0 0 8px; color: #17362d; font-size: 15px; font-weight: 500; line-height: 1.5; letter-spacing: 0; }
+  .modal-card .pharmacy-coupon-offer p { margin: 0; color: #526159; font-size: 14px; line-height: 1.6; }
+  .modal-card .pharmacy-coupon-offer small { display: block; margin-top: 6px; color: #08711f; font-size: 12px; }
+  .modal-card .pharmacy-coupon-offer .coupon-offer-action { min-width: 88px; min-height: 48px; padding: 12px 20px; border: 1px solid #2fb64a; border-radius: 999px; background: #2fb64a; color: #fff; font-family: inherit; font-size: 14px; font-weight: 500; line-height: 1.5; }
+  .modal-card .pharmacy-coupon-offer .coupon-offer-action:hover { border-color: #249e3d; background: #249e3d; transform: none; }
+  .modal-card .pharmacy-coupon-offer .coupon-offer-action.is-applied { background: #fff; border-color: #cad9cd; color: #17362d; }
+  @media (max-width: 520px) {
+    .modal-card:has(.pharmacy-coupon-popup) { padding: 24px 20px; }
+    .modal-card .pharmacy-coupon-popup h2 { margin-bottom: 22px; font-size: 24px; }
+    .modal-card .pharmacy-coupon-offer { gap: 12px; padding: 18px 16px; border-radius: 16px; }
+    .modal-card .pharmacy-coupon-offer .coupon-offer-action { min-width: 76px; padding-inline: 14px; }
+  }
   .yc-ticks { list-style: none; margin: 16px 0 0; padding: 16px 0 0; border-top: 1px solid #eef0ee; display: flex; flex-direction: column; gap: 8px; }
   .yc-ticks li { display: flex; align-items: center; gap: 8px; font-size: var(--fs-sm); color: #4a524d; }
   .yc-ticks .material-symbols-outlined { color: var(--y-green); font-size: var(--fs-lg); }
@@ -5633,27 +5652,11 @@
     </div>
     </div>
 
-    <button class="yc-coupon" id="couponToggle" onclick="toggleCoupon()">
-          <span class="material-symbols-outlined">confirmation_number</span>
-          <span class="yc-coupon-t"><strong>Coupons and offers</strong><small id="couponAvail">1 offer available</small></span>
-          <span class="material-symbols-outlined">chevron_right</span>
+    <button type="button" class="yc-coupon" id="couponToggle" onclick="openCouponPopup()" aria-haspopup="dialog" aria-expanded="false" aria-controls="modalContent">
+          <span class="yc-coupon-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h8l10 10-8 8L3 11Z"/><circle cx="7.5" cy="7.5" r="1"/></svg></span>
+          <span class="yc-coupon-t"><strong>Coupons for you</strong><small id="couponAvail">View available offers for your medicines.</small></span>
+          <svg class="yc-coupon-chevron" viewBox="0 0 14 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 4 4-4 4"/></svg>
         </button>
-    <div id="couponWrap" style="display:none;">
-      <div class="coupon-row">
-        <input id="couponInput" class="coupon-input" placeholder="Coupon code · try YODA10" aria-label="Coupon code" />
-        <button class="btn btn-outline btn-sm" onclick="applyCoupon()">Apply</button>
-      </div>
-      <div id="couponMsg" class="coupon-msg"></div>
-    </div>
-    <div id="offerBox">
-      <div class="offer-head">Available offers</div>
-      <button class="offer-row" onclick="document.getElementById('couponInput').value='YODA10';applyCoupon();">
-        <span class="material-symbols-outlined">local_offer</span>
-        <span><strong>YODA10</strong><small>10% off up to ₹150</small></span>
-        <span class="offer-apply">Apply</span>
-      </button>
-    </div>
-
     <div class="bill-rows">
       <div class="bill-row"><span>MRP</span><span id="billMrp">₹0</span></div>
       <div class="bill-row"><span>Subtotal</span><span id="billSubtotal">₹0</span></div>
@@ -6626,6 +6629,7 @@
 
   let lastCartQty = null;
   function renderCart() {
+    syncCouponCard();
     const container = document.getElementById("cartItems");
     const countBadge = document.getElementById("cartCountBadge");
     const totalQty = cart.reduce((s, i) => s + i.qty, 0);
@@ -6662,7 +6666,6 @@
       document.getElementById("mobileCartBtn").classList.remove("show");
       document.getElementById("clearCartBtn").style.display = "none";
       document.getElementById("savingsBox").style.display = "none";
-      document.getElementById("offerBox").style.display = "none";
       saveState();
       return;
     }
@@ -6747,7 +6750,6 @@
     const hubNote = document.getElementById("cpHubNote");
     if (hubNote) hubNote.textContent = (!cartExpOk()) ? " · Standard delivery" : " · Express available";
     refreshCartBtn();
-    document.getElementById("offerBox").style.display = "block";
     if (rxCount === 0) cartRxName = "";
     saveState();
   }
@@ -7474,6 +7476,7 @@ ${medBuyRow(m, "openMedDrawer")}
     const wasOpen = backdrop && backdrop.classList.contains("open");
     if (typeof otpState !== "undefined" && otpState.timer) { clearInterval(otpState.timer); otpState.timer = null; }
     if (backdrop) backdrop.classList.remove("open");
+    document.getElementById("couponToggle")?.setAttribute("aria-expanded", "false");
     if (wasOpen && restoreFocus !== false && modalLastFocus && typeof modalLastFocus.focus === "function" && document.contains(modalLastFocus)) {
       try { modalLastFocus.focus({ preventScroll: true }); } catch (e) {}
     }
@@ -8030,8 +8033,6 @@ ${medBuyRow(m, "openMedDrawer")}
     cart = [];
     appliedCoupon = "";
     cartRxName = "";
-    document.getElementById("couponInput").value = "";
-    document.getElementById("couponMsg").textContent = "";
     renderCart();
     renderCatalog();
     renderCheckoutPage(`
@@ -8456,26 +8457,24 @@ ${medBuyRow(m, "openMedDrawer")}
   /* ---------- Coupons, Account, Cart helpers ---------- */
   const COUPONS = { YODA10: { pct: 10, max: 150 } };
   let appliedCoupon = "";
-  function applyCoupon() {
-    const input = document.getElementById("couponInput");
-    const msg = document.getElementById("couponMsg");
-    const code = (input.value || "").trim().toUpperCase();
-    if (!code) { msg.textContent = "Enter a coupon code."; msg.style.color = "#b3261e"; return; }
-    if (!COUPONS[code]) {
-      appliedCoupon = "";
-      msg.textContent = `"${code}" is not a valid coupon.`;
-      document.getElementById("couponAvail").textContent = "1 offer available";
-      msg.style.color = "#b3261e";
-      renderCart();
-      return;
-    }
-    appliedCoupon = code;
-    input.value = code;
-    msg.textContent = `${code} applied — ${COUPONS[code].pct}% off (up to ${money(COUPONS[code].max)}).`;
-    document.getElementById("couponAvail").textContent = `${code} applied`;
-    msg.style.color = "#0a7a26";
+  function syncCouponCard() {
+    document.getElementById("couponAvail").textContent = appliedCoupon ? `${appliedCoupon} applied` : "View available offers for your medicines.";
+    document.getElementById("couponToggle").setAttribute("aria-expanded", String(modalIsOpen() && !!document.querySelector('.pharmacy-coupon-popup')));
+  }
+  function applyCoupon(code = "YODA10") {
+    const normalized = String(code).trim().toUpperCase();
+    if (!COUPONS[normalized]) { showToast("This coupon is not available."); return false; }
+    appliedCoupon = normalized;
     renderCart();
-    showToast(`Coupon ${code} applied`);
+    closeModal();
+    showToast(`Coupon ${normalized} applied`);
+    return true;
+  }
+  function removeCoupon() {
+    appliedCoupon = "";
+    renderCart();
+    closeModal();
+    showToast("Coupon removed");
   }
   function clearCart() {
     if (cart.length === 0) return;
@@ -8676,11 +8675,17 @@ ${medBuyRow(m, "openMedDrawer")}
     renderCart();
   }
 
-  function toggleCoupon() {
-    const wrap = document.getElementById("couponWrap");
-    const open = wrap.style.display === "none";
-    wrap.style.display = open ? "block" : "none";
-    if (open) document.getElementById("couponInput").focus();
+  function openCouponPopup() {
+    const code = "YODA10", offer = COUPONS[code], selected = appliedCoupon === code;
+    openModal(`<section class="pharmacy-coupon-popup" data-no-back>
+      <button type="button" class="modal-close" onclick="closeModal()" aria-label="Close coupons"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      <h2>Coupons for you</h2>
+      <div class="pharmacy-coupon-offer">
+        <div><h3>${code}</h3><p>Save ${offer.pct}% on medicines, up to ${money(offer.max)}</p>${selected ? '<small>Applied to this order</small>' : ''}</div>
+        <button type="button" class="btn coupon-offer-action ${selected ? 'is-applied' : ''}" id="couponOfferAction" onclick="${selected ? 'removeCoupon()' : "applyCoupon('YODA10')"}">${selected ? 'Remove' : 'Apply'}</button>
+      </div>
+    </section>`);
+    syncCouponCard();
   }
 
   function renderSuggest() {
@@ -9012,12 +9017,7 @@ ${medBuyRow(m, "openMedDrawer")}
       }
       if (typeof s.appliedCoupon === "string" && COUPONS[s.appliedCoupon]) {
         appliedCoupon = s.appliedCoupon;
-        document.getElementById("couponInput").value = appliedCoupon;
-        const msg = document.getElementById("couponMsg");
-        msg.textContent = `${appliedCoupon} applied`;
-        msg.style.color = "#0a7a26";
-        document.getElementById("couponWrap").style.display = "block";
-        document.getElementById("couponAvail").textContent = `${appliedCoupon} applied`;
+        syncCouponCard();
       }
       if (s.location) {
         const locSel = document.getElementById("locationSelect");

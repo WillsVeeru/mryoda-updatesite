@@ -56,6 +56,7 @@
     if (target.origin !== location.origin) return;
     const name = target.pathname.split("/").pop();
     let href = name === "my-appointments.html" ? "/account/appointments/" : name === "orders.html" ? "/account/orders/medicines/" : null;
+    if (name === "appointment-details.html") href = "/account/appointments/details/?id=" + encodeURIComponent(target.searchParams.get("id") || "");
     if (link.closest(".health-rail nav")) href = accountLinks[link.textContent.trim()] || href;
     if (!href && accountContext && /^(find-doctors|all-specialties|doctor-listing|doctor-profile|appointment-booking|patient-selection|checkout-payment|booking-confirmation)\.html$/.test(name)) {
       href = "/find-doctors/?step=" + encodeURIComponent(name + target.search + target.hash);

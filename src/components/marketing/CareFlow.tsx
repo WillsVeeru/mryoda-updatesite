@@ -42,7 +42,7 @@ export function CareFlow({ entry, title, account = false, accountOrderStyles }: 
       if (event.data?.type === "care-flow:account-route" && typeof event.data.href === "string") {
         const target = new URL(event.data.href, window.location.origin);
         const allowed = new Set(["/account/", "/account/appointments/", "/account/orders/medicines/", "/account/orders/medicines/track/", "/account/reports/", "/account/transactions/", "/account/family/", "/account/addresses/", "/find-doctors/", "/epharmacy/"]);
-        if (target.origin === window.location.origin && allowed.has(target.pathname)) router.push(target.pathname + target.search + target.hash);
+        if (target.origin === window.location.origin && (allowed.has(target.pathname) || target.pathname === "/account/appointments/details/")) router.push(target.pathname + target.search + target.hash);
       }
       if (event.data?.type === "care-flow:height" && Number.isFinite(event.data.height)) {
         accountModal = account && !!event.data.modal;
