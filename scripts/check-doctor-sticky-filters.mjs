@@ -5,12 +5,20 @@ import path from "node:path";
 const root = path.resolve("public/care-flows");
 const hostMarkup = `<!doctype html><html><head><style>body{margin:0}header{position:fixed;z-index:50;top:0;left:0;right:0;height:76px;background:#fff;border-bottom:1px solid #ddd}iframe{display:block;width:100%;height:3500px;border:0}footer{height:300px}</style></head><body><header>Mr. Yoda header</header><iframe src="/doctor-listing.html"></iframe><footer>Footer</footer><script>
 const frame=document.querySelector('iframe');
-function viewport(){const r=frame.getBoundingClientRect(),h=document.querySelector('header').getBoundingClientRect().bottom;frame.contentWindow.postMessage({type:'care-flow:viewport',height:innerHeight,width:innerWidth,top:Math.max(0,-r.top),headerHeight:76,visibleTop:Math.max(0,h-r.top),visibleHeight:Math.max(0,Math.min(r.height,innerHeight-r.top)-Math.max(0,h-r.top))},location.origin)}
-addEventListener('message',event=>{if(event.source!==frame.contentWindow)return;if(event.data?.type==='care-flow:height'){if(frame.style.height!==event.data.height+'px')frame.style.height=event.data.height+'px';requestAnimationFrame(viewport)}});
+function viewport(){
+ const r=frame.getBoundingClientRect(),h=document.querySelector('header').getBoundingClientRect().bottom,visibleTop=Math.max(0,h-r.top);
+ const root=frame.contentDocument?.documentElement;
+ if(root&&!new URLSearchParams(location.search).has('legacy')){
+  for(const [property,value] of Object.entries({'--care-filter-visible-top':visibleTop+'px','--care-filter-viewport-height':Math.max(0,innerHeight-h)+'px'}))if(root.style.getPropertyValue(property)!==value)root.style.setProperty(property,value);
+ }
+ const data={type:'care-flow:viewport',height:innerHeight,width:innerWidth,top:Math.max(0,-r.top),headerHeight:76,visibleTop,visibleHeight:Math.max(0,Math.min(r.height,innerHeight-r.top)-visibleTop)};
+ setTimeout(()=>frame.contentWindow.postMessage(data,location.origin),48);
+}
+addEventListener('message',event=>{if(event.source!==frame.contentWindow)return;if(event.data?.type==='care-flow:height'){if(frame.style.height!==event.data.height+'px'){frame.style.height=event.data.height+'px';requestAnimationFrame(viewport)}}});
 frame.addEventListener('load',viewport);addEventListener('scroll',viewport,{passive:true});addEventListener('resize',viewport);
 </script></body></html>`;
 const server = createServer(async (req, res) => {
-  if(req.url==='/sticky-host'){res.setHeader('Content-Type','text/html');res.end(hostMarkup);return}
+  if(req.url.startsWith('/sticky-host')){res.setHeader('Content-Type','text/html');res.end(hostMarkup);return}
   const file = path.resolve(root, "." + decodeURIComponent(new URL(req.url, "http://localhost").pathname));
   if (!file.startsWith(root + path.sep)) { res.writeHead(403).end(); return; }
   try {
@@ -49,6 +57,29 @@ try {
   await page.waitForFunction(embedded=>{const iframe=embedded?document.querySelector('iframe'):null,doc=iframe?iframe.contentDocument:document;return doc.querySelector('.filter-panel').getBoundingClientRect().bottom<=doc.querySelector('.doctor-layout').getBoundingClientRect().bottom+2},{},embedded);
   console.log(JSON.stringify({embedded,stickyTop:embedded?92:16,internalScroll:true,lastFilterReachable:true,dropdown:'fits',bottomBoundary:'passed'}));
  }
+ // Reproduce delayed viewport messages while reversing scroll direction.
+ const measureJitter=async legacy=>{
+  await page.goto(origin+'/sticky-host'+(legacy?'?legacy=1':''),{waitUntil:'networkidle2'});
+  await page.waitForFrame(f=>f.url().endsWith('/doctor-listing.html'));
+  await page.waitForFunction(()=>!!document.querySelector('iframe')?.contentDocument?.querySelector('.filter-panel'));
+  await page.evaluate(()=>window.scrollTo({top:800,behavior:'instant'}));
+  await page.waitForFunction(()=>{const iframe=document.querySelector('iframe');return Math.abs(iframe.contentDocument.querySelector('.filter-panel').getBoundingClientRect().top+iframe.getBoundingClientRect().top-92)<2});
+  return page.evaluate(async()=>{
+   const iframe=document.querySelector('iframe'),panel=iframe.contentDocument.querySelector('.filter-panel'),samples=[];
+   for(const direction of [1,-1,1,-1]){
+    for(let i=0;i<12;i++){
+     window.scrollTo({top:scrollY+direction*12,behavior:'instant'});
+     await new Promise(requestAnimationFrame);
+     const r=panel.getBoundingClientRect();samples.push({top:r.top+iframe.getBoundingClientRect().top,height:r.height});
+    }
+   }
+   return {maxOffsetError:Math.max(...samples.map(sample=>Math.abs(sample.top-92))),heightRange:Math.max(...samples.map(sample=>sample.height))-Math.min(...samples.map(sample=>sample.height))};
+  });
+ };
+ const previous=await measureJitter(true),current=await measureJitter(false);
+ if(current.maxOffsetError>1.5||current.heightRange>1)throw new Error('Filter jumps on scroll reversal: '+JSON.stringify(current));
+ if(previous.maxOffsetError<5)throw new Error('Delayed-message regression did not reproduce the old jitter');
+ console.log(JSON.stringify({scrollReversal:'passed',delayedMessageSimulation:true,previous,current}));
  if(errors.length)throw new Error(errors.join('\n'));
  await page.close();
 }finally{await browser.close();server.close()}

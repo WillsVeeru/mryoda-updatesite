@@ -83,6 +83,18 @@ export function CareFlow({ entry, title, account = false, accountOrderStyles }: 
       host.current?.style.setProperty("--care-header-height", `${headerHeight}px`);
       const visibleTop = Math.max(0, headerBottom - (bounds?.top ?? 0));
       const visibleBottom = Math.min(bounds?.height ?? window.innerHeight, window.innerHeight - (bounds?.top ?? 0));
+      // Keep desktop filters aligned in this scroll event. Waiting for a
+      // postMessage round trip makes the embedded panel lag and jump on reversal.
+      const flowRoot = doctorFlow ? frame.current?.contentDocument?.documentElement : null;
+      if (flowRoot) {
+        const filterViewport = {
+          "--care-filter-visible-top": `${visibleTop}px`,
+          "--care-filter-viewport-height": `${Math.max(0, window.innerHeight - headerBottom)}px`,
+        };
+        for (const [property, value] of Object.entries(filterViewport)) {
+          if (flowRoot.style.getPropertyValue(property) !== value) flowRoot.style.setProperty(property, value);
+        }
+      }
       frame.current?.contentWindow?.postMessage({
         type: "care-flow:viewport",
         account,
@@ -120,7 +132,7 @@ export function CareFlow({ entry, title, account = false, accountOrderStyles }: 
       overlay.remove();
       document.documentElement.style.overflow = originalOverflow;
     };
-  }, [account, entry, router, accountOrderStyles]);
+  }, [account, entry, router, accountOrderStyles, doctorFlow]);
 
   return (
     <main ref={host} data-canvas={account ? undefined : "white"} style={doctorFlow ? { marginTop: "calc(-1 * var(--care-header-height, 76px))" } : undefined}>
