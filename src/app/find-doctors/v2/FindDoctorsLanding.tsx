@@ -73,6 +73,48 @@ export function FindDoctorsLanding() {
   const router = useRouter();
   const pageRef = useRef<HTMLElement>(null);
   useEffect(() => {
+    const page = pageRef.current;
+    if (!page || !("IntersectionObserver" in window)) return;
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const animations = new Set<Animation>();
+    let observer: IntersectionObserver | undefined;
+    const stop = () => {
+      observer?.disconnect();
+      animations.forEach(animation => animation.cancel());
+      animations.clear();
+    };
+    const start = () => {
+      stop();
+      if (preference.matches) return;
+      const selectors = [s.sectionHead, s.specialtyCard, s.dayCard, s.promisePhoto,
+        s.steps, s.faq, s.closing].map(name => `.${name}`);
+      selectors.push(`.${s.promiseCopy}>*`, `.${s.searchSection}`);
+      observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          observer?.unobserve(entry.target);
+          const element = entry.target as HTMLElement;
+          if (element.contains(document.activeElement) || element.dataset.revealed) return;
+          element.dataset.revealed = "true";
+          const isCard = element.classList.contains(s.specialtyCard) || element.classList.contains(s.dayCard);
+          const index = isCard && element.parentElement ? Array.from(element.parentElement.children).indexOf(element) : 0;
+          const animation = element.animate(
+            [{ opacity: 0, translate: "0 18px" }, { opacity: 1, translate: "0 0" }],
+            { duration: 600, delay: (index % 4) * 65, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" },
+          );
+          animations.add(animation);
+          animation.onfinish = () => animations.delete(animation);
+        });
+      }, { threshold: 0, rootMargin: "0px 0px -24px 0px" });
+      page.querySelectorAll<HTMLElement>(selectors.join(",")).forEach(element => {
+        if (!element.closest("[hidden]")) observer?.observe(element);
+      });
+    };
+    start();
+    preference.addEventListener("change", start);
+    return () => { stop(); preference.removeEventListener("change", start); };
+  }, []);
+  useEffect(() => {
     const header = document.querySelector("header");
     if (!header) return;
     const pill = header.querySelector(".site-header-pill");
@@ -91,15 +133,17 @@ export function FindDoctorsLanding() {
   function search(event: FormEvent) { event.preventDefault(); router.push(listing(specialty, city)); }
   const all = "/find-doctors/?step=all-specialties.html";
   return <main ref={pageRef} className={s.page} data-canvas="white">
-    <section className={s.hero} aria-labelledby="doctors-heading">
-      <Image src="/care-flows/assets/doctor-conversation-new-people-v4.webp" alt="Doctor and patient having a relaxed conversation in a warm, welcoming clinic" fill priority sizes="100vw" className={s.heroImage} />
-      <Image src="/care-flows/assets/doctor-conversation-new-people-mobile-v4.webp" alt="Doctor listening to a patient during a consultation" fill loading="eager" sizes="(max-width: 760px) 100vw, 1px" className={s.heroMobileImage} />
-      <div className={s.heroShade} aria-hidden="true" />
+    <section className={`${s.hero} ${s.cutoutHero}`} aria-labelledby="doctors-heading">
+      <div className={s.heroEnvironment} aria-hidden="true">
+        <Image src="/care-flows/assets/doctor-hero-interior-v1.webp" alt="" fill priority sizes="100vw" />
+      </div>
       <div className={s.heroInner}>
         <h1 id="doctors-heading">The right doctor.<br />A little more care.</h1>
-        <p>For the questions on your mind.<br />And the people who matter most.</p>
+        <p>In-clinic, scheduled online, or priority consultations.<br />Find care that fits your day.</p>
         <a className={s.primary} href="#doctor-search">Find your doctor</a>
-        <div className={s.heroNote}><Icon name="heart" /><span>In person. On a call. Always personal.</span></div>
+      </div>
+      <div className={s.doctorLayer}>
+        <Image src="/care-flows/assets/doctor-hero-cutout-v1.png" alt="Doctor in a white coat with a stethoscope, standing with her arms folded" fill priority sizes="(max-width: 1050px) 100vw, 46vw" className={s.doctorCutout} />
       </div>
     </section>
 
@@ -110,33 +154,51 @@ export function FindDoctorsLanding() {
           <div className={s.searchField}><Icon name="pin" /><div><span className={s.fieldLabel}>Your city</span><SearchSelect label="City" value={city} options={["Hyderabad", "Bengaluru", "Chennai", "Mumbai", "Delhi"]} onChange={setCity} /></div></div>
           <button className={s.primary} type="submit">Find doctors</button>
         </form>
-        <div className={s.searchFoot}><span>Not sure where to start?</span><a href={listing("General Physician", city)}>Talk to a general physician</a></div>
+        <div className={s.searchFoot}><span>Not sure where to start?</span><a href={listing("General Physician", city)}>Talk to a general physician <Icon name="arrow" /></a></div>
       </section>
 
       <section className={s.specialties} aria-labelledby="specialties-heading">
-        <div className={s.sectionHead}><div><span className={s.kicker}>CARE, IN EVERY DIRECTION</span><h2 id="specialties-heading">A specialist for<br />your kind of care.</h2></div><div><p>Start with what’s on your mind.<br />We’ll help you find the expertise.</p><a className={s.textLink} href={all}>Explore all specialties</a></div></div>
-        <div className={s.specialtyGrid}>{featured.map(([type, label, copy, icon], i) => <a href={listing(type, city)} key={type} className={s.specialtyCard}><span className={s.cardTop}><Icon name={icon} /><span>0{i + 1}</span></span><h3>{label}</h3><p>{copy}</p><span className={s.cardBottom}>{type}<Icon name="arrow" /></span></a>)}</div>
+        <div className={s.sectionHead}><div><span className={s.kicker}>CARE, IN EVERY DIRECTION</span><h2 id="specialties-heading">A specialist for<br />your kind of care.</h2></div><div><p>Start with what’s on your mind.<br />We’ll help you find the expertise.</p><a className={s.textLink} href={all}>Explore all specialties <Icon name="arrow" /></a></div></div>
+        <div className={s.specialtyGrid}>{featured.map(([type, label, copy, icon]) => <a href={listing(type, city)} key={type} className={s.specialtyCard}><span className={s.cardTop}><Icon name={icon} /></span><h3>{label}</h3><p>{copy}</p><span className={s.cardBottom}>{type}<Icon name="arrow" /></span></a>)}</div>
       </section>
     </div>
 
-    <section className={s.ways} aria-labelledby="ways-heading"><div className={s.wrap}>
+    {/* Retained for reference; the image-led section below is the visible version. */}
+    <section className={s.ways} aria-labelledby="ways-heading" hidden><div className={s.wrap}>
       <div className={s.sectionHead}><div><span className={s.kicker}>YOUR DAY. YOUR WAY.</span><h2 id="ways-heading">Care that meets<br />you where you are.</h2></div><p>A clinic visit or a conversation from home.<br />Choose the consultation that fits your life.</p></div>
       <div className={s.waysGrid}>{[
         ["pin", "01 / IN-CLINIC", "In the room.\nIn good hands.", "Meet your doctor in person, with clinic information and directions together in one place.", "Explore in-clinic care"],
         ["video", "02 / STANDARD", "A conversation.\nFrom your comfort zone.", "Choose a scheduled video or audio consultation, with the fee shown before you book.", "Explore online care"],
         ["clock", "03 / PRIORITY", "A little sooner.\nA little more reassurance.", "Request a priority video or audio consultation. Expect a doctor call within four hours.", "Explore priority care"],
-      ].map(([icon, label, heading, copy, cta], index) => <article key={label} className={s.wayCard}><div className={s.wayLabel}><span className={s.consultationPill}>{["In-clinic", "Standard", "Priority"][index]}</span><Icon name={icon} /></div><h3>{heading}</h3><p>{copy}</p><a className={s.textLink} href={listing("General Physician", city, ["Clinic", "Online-Video,Online-Audio", "Priority-Video,Priority-Audio"][index])}>{cta}</a></article>)}</div>
+      ].map(([icon, label, heading, copy, cta], index) => <article key={label} className={s.wayCard}><div className={s.wayLabel}><span className={s.consultationPill}>{["In-clinic", "Standard", "Priority"][index]}</span><Icon name={icon} /></div><h3>{heading}</h3><p>{copy}</p><a className={s.textLink} href={listing("General Physician", city, ["Clinic", "Online-Video,Online-Audio", "Priority-Video,Priority-Audio"][index])}>{cta}<Icon name="arrow" /></a></article>)}</div>
     </div></section>
 
+    <section className={s.daySection} aria-labelledby="your-day-heading">
+      <div className={s.wrap}>
+        <div className={s.sectionHead}>
+          <div><span className={s.kicker}>CARE THAT FITS YOUR LIFE</span><h2 id="your-day-heading">Your day. Your way.</h2></div>
+          <p>Make room for your health.<br />Choose where the conversation begins.</p>
+        </div>
+        <div className={s.dayGrid}>{[
+          { image: "clinic", label: "In-clinic", heading: "A familiar face. A fresh perspective.", description: "Take a seat, share what’s on your mind, and connect with your doctor in person.", link: "Find in-clinic care", consultation: "Clinic", alt: "Doctor checking a patient?s blood pressure during an in-clinic visit" },
+          { image: "online", label: "Standard", heading: "Your space. Their expertise.", description: "Settle into your favourite spot and make time for a scheduled video or audio consultation.", link: "Find online care", consultation: "Online-Video,Online-Audio", alt: "Woman speaking with a doctor on a laptop from her living room" },
+          { image: "priority", label: "Priority", heading: "A little sooner. A little more ease.", description: "When you’d like to speak sooner, request a priority consultation with a doctor call within four hours.", link: "Find priority care", consultation: "Priority-Video,Priority-Audio", alt: "Man seated comfortably by a window during a phone consultation" },
+        ].map(option => <article className={s.dayCard} key={option.image}>
+          <div className={s.dayPhoto}><Image src={option.image === "clinic" ? "/care-flows/assets/doctor-checkup-hero-mobile-v1.webp" : `/care-flows/assets/your-day-${option.image}-v1.webp`} alt={option.alt} fill sizes="(max-width: 760px) 100vw, 33vw" /><span className={s.dayBadge}>{option.label}</span></div>
+          <div className={s.dayCopy}><h3>{option.heading}</h3><p>{option.description}</p><a className={s.textLink} href={listing("General Physician", city, option.consultation)}>{option.link}<Icon name="arrow" /></a></div>
+        </article>)}</div>
+      </div>
+    </section>
+
     <section className={`${s.wrap} ${s.promise}`}>
-      <div className={s.promisePhoto}><Image src="/care-flows/assets/doctor-conversation-new-people-mobile-v4.webp" alt="Doctor listening to a patient during a consultation" fill loading="eager" sizes="(max-width: 760px) 100vw, 50vw" /></div>
-      <div className={s.promiseCopy}><span className={s.kicker}>LESS GUESSWORK. MORE CLARITY.</span><h2>You deserve<br />to feel heard.</h2><p>Finding care should feel reassuring, from the first search to the next step.</p><ul>{[["Know who you’re meeting", "Explore the doctor’s specialty, experience, languages, and clinic."], ["Know what you’re paying", "See the price for your selected consultation before continuing."], ["Keep your care together", "Find your appointment details and receipts in your account."]].map(([title, copy]) => <li key={title}><span><Icon name="check" /></span><div><h3>{title}</h3><p>{copy}</p></div></li>)}</ul><a className={s.textLink} href="#doctor-search">Find care that feels right</a></div>
+      <div className={s.promisePhoto}><Image src="/care-flows/assets/care-clarity-v1.webp" alt="Doctor explaining a care plan on a tablet to a patient seated beside her" fill sizes="(max-width: 760px) 100vw, 50vw" /></div>
+      <div className={s.promiseCopy}><span className={s.kicker}>LESS GUESSWORK. MORE CLARITY.</span><h2>You deserve<br />to feel heard.</h2><p>Finding care should feel reassuring, from the first search to the next step.</p><ul>{[["Know who you’re meeting", "Explore the doctor’s specialty, experience, languages, and clinic."], ["Know what you’re paying", "See the price for your selected consultation before continuing."], ["Keep your care together", "Find your appointment details and receipts in your account."]].map(([title, copy]) => <li key={title}><span><Icon name="check" /></span><div><h3>{title}</h3><p>{copy}</p></div></li>)}</ul><a className={s.textLink} href="#doctor-search">Find care that feels right <Icon name="arrow" /></a></div>
     </section>
 
     <section className={`${s.wrap} ${s.steps}`}><span className={s.kicker}>A CLEAR PATH TO CARE</span><h2>From “I should”<br />to “it’s booked.”</h2><div className={s.stepsGrid}>{[["01", "Find your specialist", "Choose a specialty and city. Explore the doctors who fit your needs."], ["02", "Make it your own", "Pick your doctor, consultation type, and available appointment."], ["03", "You’re ready", "Confirm your details and payment. Find everything in your account."]].map(([number, title, copy]) => <article key={number}><span>{number}</span><h3>{title}</h3><p>{copy}</p></article>)}</div></section>
 
     <section className={`${s.wrap} ${s.faq}`}><div><span className={s.kicker}>A FEW THINGS, ANSWERED</span><h2>A little clarity<br />before you book.</h2></div><div>{[["Which specialist should I choose?", "If you’re unsure where to begin, start with a general physician. You can also browse specialties for the area of care you need."], ["Can I choose between a clinic visit and an online call?", "Yes. Each doctor’s profile shows their available consultation types. Depending on the doctor, you can choose in-clinic, Standard video or audio, or Priority video or audio."], ["Where can I see the consultation fee?", "The doctor’s profile shows prices for the available consultation types. Choose one option to see its fee before continuing to booking."], ["Where will I find my appointment details?", "Open Appointments in your account to view your booking, clinic directions for an in-clinic visit, payment information, and available appointment actions."]].map(([question, answer]) => <details key={question}><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div></section>
 
-    <section className={s.closing}><span className={s.kicker}>LET’S TAKE THE NEXT STEP.</span><h2>A healthier tomorrow<br />starts with a conversation.</h2><a href="#doctor-search" className={s.primary}>Find your doctor</a><p>Good care. On your terms.</p></section>
+    <section className={s.closing}><span className={s.kicker}>LET’S TAKE THE NEXT STEP.</span><h2>A healthier tomorrow<br />starts with a conversation.</h2><a href="#doctor-search" className={s.primary}>Find your doctor</a></section>
   </main>;
 }
