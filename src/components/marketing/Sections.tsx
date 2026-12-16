@@ -542,6 +542,8 @@ const FOOT: readonly [string, readonly { label: string; href: string }[]][] = [
       { label: "MedMatch", href: "/medmatch" },
       { label: "MedMatch Tests", href: "/medmatch-tests" },
       { label: "Yodaara", href: "/yodaara" },
+      { label: "Find Doctors", href: "/find-doctors" },
+      { label: "ePharmacy", href: "/epharmacy" },
     ],
   ],
   [
