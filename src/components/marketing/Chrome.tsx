@@ -37,8 +37,8 @@ const NAV: readonly [string, string][] = [
   ["/yodaara", "Yodaara"],
   ["/longevity", "Longevity"], // India only (hiddenInRegion)
   ["/myhealth", "My Health"],
-  ["/find-doctors", "Find Doctors"],
-  ["/epharmacy", "ePharmacy"],
+  ["/find-doctors", "Doctor on Call"],
+  ["/epharmacy", "Pharmacy"],
 ];
 const SUBNAV: readonly [string, string][] = [
   ["#overview", "Overview"],
@@ -445,7 +445,7 @@ function MenuDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
             <div>
               <p className="text-[15px] text-white/60">Account</p>
               <div className="mt-2 grid gap-1">
-                {[["/account", "My account"], ["/account/orders", "Orders"], ["/account/reports", "Reports"], ["/account/addresses", "Addresses"]].map(([h, t]) => (
+                {[["/account", "My account"], ["/account/appointments", "Appointments"], ["/account/orders", "Orders"], ["/account/reports", "Reports"], ["/account/addresses", "Addresses"]].map(([h, t]) => (
                   <a key={h} href={h} onClick={onClose} className="w-max py-1 text-[16px] font-medium text-white transition-opacity hover:opacity-70">{t}</a>
                 ))}
               </div>

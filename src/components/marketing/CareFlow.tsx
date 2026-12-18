@@ -44,6 +44,15 @@ export function CareFlow({ entry, title, account = false, accountOrderStyles }: 
         const allowed = new Set(["/account/", "/account/appointments/", "/account/orders/medicines/", "/account/orders/medicines/track/", "/account/reports/", "/account/transactions/", "/account/family/", "/account/addresses/", "/find-doctors/", "/epharmacy/"]);
         if (target.origin === window.location.origin && (allowed.has(target.pathname) || target.pathname === "/account/appointments/details/")) router.push(target.pathname + target.search + target.hash);
       }
+      if (event.data?.type === "care-flow:scroll-input" && doctorFlow && Number.isFinite(event.data.deltaY)) {
+        const hostWindow = window as unknown as { scrollY: number; lenis?: { targetScroll?: number; scrollTo: (target: number, options?: { immediate?: boolean }) => void } };
+        if (hostWindow.lenis) hostWindow.lenis.scrollTo(Math.max(0, (hostWindow.lenis.targetScroll ?? window.scrollY) + event.data.deltaY), { immediate: event.data.immediate === true });
+        else {
+          const scroller = document.scrollingElement;
+          if (scroller) scroller.scrollTop = Math.max(0, Math.min(scroller.scrollHeight - window.innerHeight, scroller.scrollTop + event.data.deltaY));
+        }
+        return;
+      }
       if (event.data?.type === "care-flow:height" && Number.isFinite(event.data.height)) {
         accountModal = account && !!event.data.modal;
         overlay.style.display = accountModal ? "block" : "none";

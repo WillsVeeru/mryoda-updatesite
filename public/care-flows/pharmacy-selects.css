@@ -1,0 +1,29 @@
+.pharmacy-select{position:relative;display:inline-grid;min-width:0;vertical-align:middle}
+.pharmacy-select>select{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;opacity:0!important;pointer-events:none!important}
+.pharmacy-select-button{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;min-height:48px;padding:12px 18px;border:1px solid #d5dfd8;border-radius:24px;background:#fff;color:#253c32;font:inherit;font-size:14px;line-height:1.5;text-align:left;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.pharmacy-select-button:after{content:'';flex:0 0 7px;width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.pharmacy-select-button:hover{border-color:#6b9d7b}
+.pharmacy-select-button:focus-visible,.pharmacy-select-button[aria-expanded=true]{outline:0;border-color:#268b43;box-shadow:0 0 0 3px #268b431a}
+.pharmacy-select-button:disabled{opacity:.5;cursor:not-allowed}
+.pharmacy-select-menu{position:fixed;z-index:2147483647;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;padding:6px;border:1px solid #dce6de;border-radius:16px;background:#fff;box-shadow:0 12px 36px #17362d26;font-family:inherit;font-size:14px;line-height:1.5}
+.pharmacy-select-menu[hidden]{display:none}
+.pharmacy-select-option{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;padding:10px 12px;border-radius:10px;color:#34483d;cursor:pointer;outline:0}
+.pharmacy-select-option:hover,.pharmacy-select-option:focus{background:#f0f6f1}
+.pharmacy-select-option[aria-selected=true]{background:#e7f3e9;color:#176c32;font-weight:600}
+.pharmacy-select-option[aria-selected=true]:after{content:'\2713';font-size:14px}
+.pharmacy-select-option[aria-disabled=true]{opacity:.45;cursor:not-allowed}
+.filter-group>.pharmacy-select,.ord-edit-grid .pharmacy-select{width:100%}
+.catalog-toolbar{--pharmacy-control-height:48px;align-items:center}
+.catalog-toolbar .filter-bar{align-items:center;gap:16px}
+.catalog-toolbar .filter-group{flex:0 1 auto;min-width:0;align-items:center;gap:10px}
+.catalog-toolbar .filter-label{flex-shrink:0;white-space:nowrap;line-height:1.5}
+.catalog-toolbar .filter-group>.pharmacy-select{width:160px;flex:0 0 160px}
+.catalog-toolbar .pharmacy-select-button,
+.catalog-toolbar .pill-tab,
+.catalog-toolbar .filter-bar>.btn-sm,
+.catalog-toolbar .catalog-filter-btn{box-sizing:border-box;height:var(--pharmacy-control-height);min-height:var(--pharmacy-control-height);max-height:var(--pharmacy-control-height);display:inline-flex;align-items:center;justify-content:center;padding:0 20px;line-height:1.5;white-space:nowrap;margin-top:0;margin-bottom:0}
+.catalog-toolbar .pharmacy-select-button{justify-content:space-between;padding:0 18px;font-size:14px}
+.catalog-toolbar .pharmacy-select{height:var(--pharmacy-control-height)}
+@media(min-width:821px){.catalog-toolbar .filter-bar{flex-wrap:wrap;justify-content:flex-end}.catalog-toolbar .filter-group{flex-wrap:nowrap}}
+@media(max-width:820px){.catalog-toolbar{--pharmacy-control-height:44px}.catalog-toolbar .pill-tab,.catalog-toolbar .catalog-filter-btn{padding:0 14px}}
+@media(max-width:600px){.pharmacy-select-button,.pharmacy-select-menu{font-size:16px}.pharmacy-select-option{min-height:48px}}

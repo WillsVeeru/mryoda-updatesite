@@ -44,6 +44,32 @@
   });
   if (window.parent === window) return;
   const send = data => window.parent.postMessage(data, window.location.origin);
+  if (document.body.dataset.page === "0") {
+    const hasScrollableAncestor = (target, delta) => {
+      for (let element = target instanceof Element ? target : null; element && element !== document.body; element = element.parentElement) {
+        const style = getComputedStyle(element);
+        if (!/(auto|scroll|overlay)/.test(style.overflowY) || element.scrollHeight <= element.clientHeight + 1) continue;
+        if (delta < 0 ? element.scrollTop > 0 : element.scrollTop + element.clientHeight < element.scrollHeight - 1) return true;
+      }
+      return false;
+    };
+    document.addEventListener("wheel", event => {
+      if (event.defaultPrevented || Math.abs(event.deltaY) < Math.abs(event.deltaX) || document.querySelector("dialog[open]") || hasScrollableAncestor(event.target, event.deltaY)) return;
+      event.preventDefault();
+      send({ type: "care-flow:scroll-input", deltaY: event.deltaY });
+    }, { passive: false });
+    let touchY = null;
+    document.addEventListener("touchstart", event => { touchY = event.touches.length === 1 ? event.touches[0].clientY : null; }, { passive: true });
+    document.addEventListener("touchmove", event => {
+      if (event.touches.length !== 1 || touchY === null || document.querySelector("dialog[open]")) { touchY = null; return; }
+      const nextY = event.touches[0].clientY;
+      const deltaY = touchY - nextY;
+      touchY = nextY;
+      if (Math.abs(deltaY) < 1 || hasScrollableAncestor(event.target, deltaY)) return;
+      event.preventDefault();
+      send({ type: "care-flow:scroll-input", deltaY, immediate: true });
+    }, { passive: false });
+  }
   const accountRoute = href => send({ type: "care-flow:account-route", href });
   const accountLinks = {
     Profile: "/account/", Orders: "/account/orders/medicines/", Appointments: "/account/appointments/",

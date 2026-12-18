@@ -1,0 +1,122 @@
+window.MRYODA_PHARMACY_SEEDS = {
+    "Diabetes": [
+      ["Glycomet-GP 1", "Glimepiride + Metformin", 145, 170, true, "USV", "Tablet", "Adult", "Sugar Free"],
+      ["Janumet 50/500", "Sitagliptin + Metformin", 310, 360, true, "Sun Pharma", "Tablet", "Adult", "Sugar Free"],
+      ["Galvus Met 50/500", "Vildagliptin + Metformin", 295, 340, true, "Micro Labs", "Tablet", "Adult", "Sugar Free"],
+      ["Amaryl 2mg", "Glimepiride (2mg)", 118, 138, true, "USV", "Tablet", "Senior", "Sugar Free"],
+      ["Gluconorm-G 1", "Glimepiride + Metformin", 132, 155, true, "Glenmark", "Tablet", "Adult", "Sugar Free"],
+      ["Forxiga 10mg", "Dapagliflozin (10mg)", 420, 490, true, "Sun Pharma", "Tablet", "Adult", "Sugar Free"],
+      ["Trajenta 5mg", "Linagliptin (5mg)", 380, 440, true, "Torrent", "Tablet", "Senior", "Sugar Free"],
+      ["Glyciphage SR 500", "Metformin SR (500mg)", 48, 56, true, "USV", "Tablet", "Adult", "Sugar Free"],
+      ["Istavel 100mg", "Sitagliptin (100mg)", 265, 310, true, "Sun Pharma", "Tablet", "Adult", "Sugar Free"],
+      ["Accu-Chek Active Strips", "Blood Glucose Test Strips", 890, 999, false, "Micro Labs", "Test Strips", "All Ages", "Sugar Free"]
+    ],
+    "Heart & BP": [
+      ["Telma 40 Tablet", "Telmisartan (40mg)", 210, 245, true, "Glenmark", "Tablet", "Senior", "Sugar Free"],
+      ["Atorva 10mg Tablet", "Atorvastatin (10mg)", 112, 130, true, "Sun Pharma", "Tablet", "Senior", "Sugar Free"],
+      ["Ecosprin 75mg", "Aspirin (75mg)", 18, 22, false, "USV", "Tablet", "Senior", "Vegetarian"],
+      ["Amlokind-AT", "Amlodipine + Atenolol", 64, 75, true, "Micro Labs", "Tablet", "Adult", "Sugar Free"],
+      ["Concor 5mg", "Bisoprolol (5mg)", 128, 150, true, "Torrent", "Tablet", "Senior", "Sugar Free"],
+      ["Rosuvas 10mg", "Rosuvastatin (10mg)", 195, 228, true, "Sun Pharma", "Tablet", "Adult", "Sugar Free"],
+      ["Telmikind-H", "Telmisartan + Hydrochlorothiazide", 142, 165, true, "Glenmark", "Tablet", "Senior", "Sugar Free"],
+      ["Metolar XR 50", "Metoprolol Succinate", 98, 115, true, "Torrent", "Tablet", "Adult", "Sugar Free"],
+      ["Clopilet 75mg", "Clopidogrel (75mg)", 86, 102, true, "Sun Pharma", "Tablet", "Senior", "Sugar Free"],
+      ["Cardace 5mg", "Ramipril (5mg)", 134, 158, true, "USV", "Capsule", "Senior", "Sugar Free"]
+    ],
+    "Stomach": [
+      ["Pan-D Capsule", "Pantoprazole + Domperidone", 198, 230, false, "Sun Pharma", "Capsule", "Adult", "Vegetarian"],
+      ["Omez 20mg", "Omeprazole (20mg)", 58, 68, false, "Glenmark", "Capsule", "Adult", "Vegetarian"],
+      ["Digene Gel Mint", "Antacid & Antigas Syrup", 148, 175, false, "Micro Labs", "Syrup", "Adult", "Sugar Free"],
+      ["Razo-D", "Rabeprazole + Domperidone", 185, 215, true, "Torrent", "Capsule", "Adult", "Vegetarian"],
+      ["Cremaffin Plus", "Liquid Paraffin + Milk of Magnesia", 215, 250, false, "USV", "Syrup", "Senior", "Sugar Free"],
+      ["Econorm 250mg", "Saccharomyces Boulardii", 160, 185, false, "Sun Pharma", "Capsule", "Adult", "Vegetarian"],
+      ["Cyclopam Tablet", "Dicyclomine + Paracetamol", 54, 64, true, "Micro Labs", "Tablet", "Adult", "Vegetarian"],
+      ["Gelusil MPS", "Antacid Chewable Tablets", 38, 45, false, "Glenmark", "Tablet", "Adult", "Sugar Free"],
+      ["Gaviscon Liquid", "Sodium Alginate Suspension", 172, 200, false, "Torrent", "Syrup", "Adult", "Sugar Free"],
+      ["Sporlac-DS", "Lactic Acid Bacillus", 76, 90, false, "USV", "Tablet", "Adult", "Vegetarian"]
+    ],
+    "Pain & Fever": [
+      ["Dolo 650mg Tablet", "Paracetamol (650mg)", 32, 38, false, "Micro Labs", "Tablet", "Adult", "Vegetarian"],
+      ["Crocin Advance 500", "Paracetamol (500mg)", 24, 28, false, "Sun Pharma", "Tablet", "Adult", "Vegetarian"],
+      ["Combiflam Tablet", "Ibuprofen + Paracetamol", 44, 52, false, "USV", "Tablet", "Adult", "Vegetarian"],
+      ["Zerodol-SP", "Aceclofenac + Serratiopeptidase", 118, 138, true, "Glenmark", "Tablet", "Adult", "Vegetarian"],
+      ["Volini Pain Relief Gel", "Diclofenac Diethylamine", 135, 155, false, "Sun Pharma", "Syrup", "Adult", "Vegetarian"],
+      ["Saridon Tablet", "Propyphenazone + Caffeine", 42, 48, false, "Torrent", "Tablet", "Adult", "Vegetarian"],
+      ["Meftal-Spas", "Mefenamic Acid + Dicyclomine", 52, 60, true, "Micro Labs", "Tablet", "Adult", "Vegetarian"],
+      ["Hifenac-P", "Aceclofenac + Paracetamol", 96, 112, true, "Glenmark", "Tablet", "Adult", "Vegetarian"],
+      ["Calpol 500mg", "Paracetamol (500mg)", 22, 26, false, "USV", "Tablet", "Adult", "Vegetarian"],
+      ["Moov Pain Spray", "Wintergreen & Menthol", 165, 190, false, "Torrent", "Syrup", "Adult", "Vegetarian"]
+    ],
+    "Liver": [
+      ["Liv.52 DS Tablet", "Herbal Hepatoprotective", 175, 205, false, "Micro Labs", "Tablet", "Adult", "Vegetarian"],
+      ["Udiliv 300mg", "Ursodeoxycholic Acid", 485, 560, true, "Sun Pharma", "Tablet", "Adult", "Vegetarian"],
+      ["Silybon 140mg", "Silymarin (140mg)", 190, 220, false, "Micro Labs", "Tablet", "Adult", "Vegetarian"],
+      ["Heptral 400mg", "Ademetionine (400mg)", 720, 840, true, "Torrent", "Tablet", "Adult", "Vegetarian"],
+      ["Hepamerz Granules", "L-Ornithine L-Aspartate", 265, 310, true, "USV", "Capsule", "Senior", "Sugar Free"],
+      ["Livogen-Z", "Ferrous Fumarate + Zinc", 92, 108, false, "Glenmark", "Tablet", "Adult", "Vegetarian"],
+      ["Sorbiline Syrup", "Tricholine Citrate + Sorbitol", 142, 165, false, "Sun Pharma", "Syrup", "Adult", "Sugar Free"],
+      ["Ursocol 300mg", "Ursodeoxycholic Acid", 460, 530, true, "Glenmark", "Tablet", "Adult", "Vegetarian"],
+      ["Livotrit Forte", "Herbal Liver Tonic", 155, 180, false, "Torrent", "Tablet", "Adult", "Vegetarian"],
+      ["Essentiale-L", "Essential Phospholipids", 310, 360, false, "USV", "Capsule", "Adult", "Vegetarian"]
+    ],
+    "Oral": [
+      ["Hexidine Mouthwash", "Chlorhexidine Gluconate", 115, 135, false, "Micro Labs", "Syrup", "Adult", "Sugar Free"],
+      ["Sensodyne Rapid Relief", "Strontium Acetate Paste", 185, 210, false, "Sun Pharma", "Syrup", "Adult", "Vegetarian"],
+      ["Zytee RB Gel", "Choline Salicylate", 125, 145, false, "Glenmark", "Syrup", "Adult", "Sugar Free"],
+      ["Dologel-CT", "Choline Salicylate + Lidocaine", 110, 128, false, "Torrent", "Syrup", "Adult", "Sugar Free"],
+      ["Listerine Cool Mint", "Antiseptic Mouthwash", 160, 185, false, "USV", "Syrup", "Adult", "Sugar Free"],
+      ["Ketorol-DT", "Ketorolac Tromethamine", 148, 172, true, "Sun Pharma", "Tablet", "Adult", "Vegetarian"],
+      ["Clohex Plus", "Chlorhexidine + Sodium Fluoride", 132, 155, false, "Micro Labs", "Syrup", "Adult", "Sugar Free"],
+      ["Oraflora-LA", "Tannic Acid + Zinc", 95, 110, false, "Glenmark", "Syrup", "Adult", "Vegetarian"],
+      ["Amflor Toothpaste", "Amine Fluoride", 140, 162, false, "Torrent", "Syrup", "Adult", "Vegetarian"],
+      ["Sensoform Gum Paint", "Potassium Nitrate + Tannic Acid", 105, 122, false, "USV", "Syrup", "Adult", "Sugar Free"]
+    ],
+    "Respiratory": [
+      ["Montair-LC Tablet", "Montelukast + Levocetirizine", 215, 250, true, "Sun Pharma", "Tablet", "Adult", "Vegetarian"],
+      ["Asthalin Inhaler", "Salbutamol (100mcg)", 168, 195, true, "Glenmark", "Syrup", "Adult", "Sugar Free"],
+      ["Ascoril LS Syrup", "Levosalbutamol + Ambroxol", 128, 150, true, "Glenmark", "Syrup", "Adult", "Sugar Free"],
+      ["Budecort 200 Inhaler", "Budesonide (200mcg)", 340, 395, true, "Torrent", "Syrup", "Adult", "Sugar Free"],
+      ["Allegra 120mg", "Fexofenadine (120mg)", 198, 230, false, "USV", "Tablet", "Adult", "Vegetarian"],
+      ["Benadryl Cough Syrup", "Diphenhydramine + Ammonium", 135, 155, false, "Micro Labs", "Syrup", "Adult", "Vegetarian"],
+      ["Foracort 200 Inhaler", "Formoterol + Budesonide", 410, 475, true, "Sun Pharma", "Syrup", "Senior", "Sugar Free"],
+      ["Grilinctus Syrup", "Dextromethorphan + Chlorpheniramine", 118, 138, false, "Torrent", "Syrup", "Adult", "Sugar Free"],
+      ["Cetzine 10mg", "Cetirizine (10mg)", 22, 26, false, "Glenmark", "Tablet", "Adult", "Vegetarian"],
+      ["Otrivin Oxy Nasal Spray", "Oxymetazoline (0.05%)", 98, 115, false, "USV", "Syrup", "Adult", "Sugar Free"]
+    ],
+    "Sexual": [
+      ["Shilajit Gold Capsule", "Herbal Stamina & Vitality", 390, 450, false, "Micro Labs", "Capsule", "Adult", "Vegetarian"],
+      ["Vigora 50mg Tablet", "Sildenafil Citrate (50mg)", 115, 135, true, "Sun Pharma", "Tablet", "Adult", "Vegetarian"],
+      ["Tadacip 20mg", "Tadalafil (20mg)", 240, 280, true, "Glenmark", "Tablet", "Adult", "Vegetarian"],
+      ["Durex Extra Time", "Condoms (10s Pack)", 260, 299, false, "USV", "Capsule", "Adult", "Vegetarian"],
+      ["Tentex Royal", "Herbal Wellness Capsule", 210, 245, false, "Torrent", "Capsule", "Adult", "Vegetarian"],
+      ["VWash Plus", "Intimate Hygiene Wash", 180, 210, false, "Glenmark", "Syrup", "Adult", "Vegetarian"],
+      ["Confido Tablet", "Herbal Wellness Support", 165, 190, false, "Micro Labs", "Tablet", "Adult", "Vegetarian"],
+      ["Ashwagandha 500mg", "Withania Somnifera Extract", 220, 255, false, "Sun Pharma", "Capsule", "Adult", "Vegetarian"],
+      ["K-Y Jelly Personal Lube", "Water-Based Gel", 295, 340, false, "USV", "Syrup", "Adult", "Sugar Free"],
+      ["Manforce Staylong Gel", "Lidocaine + Prilocaine", 145, 170, false, "Torrent", "Syrup", "Adult", "Sugar Free"]
+    ],
+    "Elderly": [
+      ["Ensure Diabetes Care", "Balanced Nutrition Powder", 680, 760, false, "USV", "Syrup", "Senior", "Sugar Free"],
+      ["Shelcal-HD", "Calcium + Vitamin D3 (500 IU)", 152, 178, false, "Torrent", "Tablet", "Senior", "Vegetarian"],
+      ["Becosules-Z", "B-Complex + Vitamin C + Zinc", 52, 60, false, "Micro Labs", "Capsule", "Senior", "Vegetarian"],
+      ["Friends Adult Diapers", "Overnight Absorbent (10s)", 450, 520, false, "Glenmark", "Capsule", "Senior", "Vegetarian"],
+      ["Evion 400mg", "Vitamin E (400mg)", 78, 90, false, "Sun Pharma", "Capsule", "Senior", "Vegetarian"],
+      ["Neurobion Plus", "Mecobalamin + Pyridoxine", 118, 138, false, "Micro Labs", "Tablet", "Senior", "Vegetarian"],
+      ["Orthodex Pain Balm", "Joint & Knee Relief", 110, 128, false, "Torrent", "Syrup", "Senior", "Vegetarian"],
+      ["Isabgol Husk 100g", "Psyllium Husk Fiber", 135, 155, false, "USV", "Capsule", "Senior", "Sugar Free"],
+      ["Calcimax Forte+", "Calcium + Magnesium + Zinc", 195, 225, false, "Glenmark", "Tablet", "Senior", "Vegetarian"],
+      ["Refresh Tears Eye Drops", "Carboxymethylcellulose", 148, 172, false, "Sun Pharma", "Syrup", "Senior", "Sugar Free"]
+    ],
+    "Vitamins": [
+      ["Shelcal 500mg", "Calcium + Vitamin D3", 138, 160, false, "Torrent", "Tablet", "Adult", "Vegetarian"],
+      ["Neurobion Forte", "Vitamin B Complex", 42, 48, false, "Micro Labs", "Capsule", "Adult", "Vegetarian"],
+      ["Limcee 500mg", "Vitamin C Chewable", 26, 30, false, "USV", "Tablet", "Adult", "Vegetarian"],
+      ["Zincovit Tablet", "Multivitamin + Zinc", 108, 125, false, "Glenmark", "Tablet", "Adult", "Vegetarian"],
+      ["Supradyn Daily", "Multivitamin + Minerals", 58, 68, false, "Sun Pharma", "Tablet", "Adult", "Vegetarian"],
+      ["D-Rise 60K Capsule", "Cholecalciferol (60,000 IU)", 132, 155, false, "USV", "Capsule", "Adult", "Vegetarian"],
+      ["A to Z NS Tablet", "Multivitamin + Antioxidant", 145, 168, false, "Micro Labs", "Tablet", "Adult", "Vegetarian"],
+      ["Revital H Capsule", "Ginseng + Multivitamins", 310, 355, false, "Sun Pharma", "Capsule", "Adult", "Vegetarian"],
+      ["Uprise-D3 60K", "Vitamin D3 Softgel", 140, 162, false, "Torrent", "Capsule", "Adult", "Vegetarian"],
+      ["Celin 500mg", "Ascorbic Acid (500mg)", 40, 46, false, "Glenmark", "Tablet", "Adult", "Vegetarian"]
+    ]
+  };

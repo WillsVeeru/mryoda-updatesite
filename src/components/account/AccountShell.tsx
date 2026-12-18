@@ -183,7 +183,7 @@ export default function AccountShell({ children }: { children: React.ReactNode }
   const isOrderTracking = path === "/account/orders/medicines/track" || path === "/account/appointments/details";
 
   return (
-    <div className="mh" data-theme="light" ref={rootRef}>
+    <div className={`mh${path.startsWith("/account/appointments") ? " mh-appointments" : ""}${path === "/account/orders" || path === "/account/orders/" ? " mh-test-orders" : ""}${path.startsWith("/account/orders/medicines") ? " mh-medicine-orders" : ""}`} data-theme="light" ref={rootRef}>
       <div className="acc-shell" style={isOrderTracking ? { gridTemplateColumns: "minmax(0, 1fr)" } : undefined}>
         {!isOrderTracking && <nav className="acc-nav" aria-label="Account sections">
           {NAV.filter((n) => !n.india || country !== "USA").map((n) => {

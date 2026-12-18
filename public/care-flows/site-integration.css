@@ -57,7 +57,7 @@ html[data-site-account="true"] body.mh {
 .mh #ordersContent .medicine-member-option { display: flex; align-items: center; gap: 11px; width: 100%; min-height: 48px; padding: 8px 10px; border: 0; border-radius: 12px; background: transparent; color: var(--ink-2); font-family: inherit; font-size: 14px; font-weight: 500; text-align: left; cursor: pointer; transition: background 150ms ease, color 150ms ease; }
 .mh #ordersContent .medicine-member-option:hover, .mh #ordersContent .medicine-member-option:focus-visible { outline: none; background: #f1f7f3; color: #15692f; }
 .mh #ordersContent .medicine-member-option[aria-selected="true"] { background: #e7f3eb; color: #15692f; font-weight: 600; }
-.mh #ordersContent .medicine-member-avatar { display: grid; place-items: center; flex: 0 0 32px; width: 32px; height: 32px; border-radius: 50%; background: var(--card-2); color: #15692f; font-size: 11px; font-weight: 600; }
+.mh #ordersContent .medicine-member-avatar { display: grid; place-items: center; flex: 0 0 32px; width: 32px; height: 32px; border-radius: 50%; background: var(--card-2); color: #15692f; font-size: 12px; font-weight: 600; }
 .mh #ordersContent .medicine-member-option[aria-selected="true"] .medicine-member-avatar { background: #d4eada; }
 .mh #ordersContent .medicine-member-check { margin-left: auto; color: #15692f; visibility: hidden; font-size: 17px; }
 .mh #ordersContent .medicine-member-option[aria-selected="true"] .medicine-member-check { visibility: visible; }
@@ -153,7 +153,7 @@ html[data-site-account="true"] body.mh {
 .mh #ordersContent .medicine-timeline-step:last-child .medicine-timeline-description { padding-bottom: 0; }
 .mh #ordersContent .medicine-timeline-title { color: var(--muted); font-size: 16px; font-weight: 600; }
 .mh #ordersContent .medicine-timeline-step[data-reached="true"] .medicine-timeline-title { color: var(--ink); }
-.mh #ordersContent .medicine-timeline-current { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: #35b34a1a; color: #15692f; font-size: 11px; font-weight: 500; vertical-align: middle; }
+.mh #ordersContent .medicine-timeline-current { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: #35b34a1a; color: #15692f; font-size: 12px; font-weight: 500; vertical-align: middle; }
 .mh #ordersContent .medicine-booking-timeline > .ord-eta-compact { margin-top: 24px; }
 .mh #ordersContent .medicine-payment-total { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--hair); margin-top: 20px; padding-top: 16px; }
 .mh #ordersContent .medicine-details-grid .os-title + div { margin-top: 20px; gap: 12px !important; }
@@ -203,7 +203,7 @@ html[data-doctor-flow="true"] body:not([data-page="0"]):not([data-page="8"]) mai
 .doctor-consultation-types li[data-consultation-mode="Priority"]:hover,
 .doctor-consultation-types li[data-consultation-mode="Priority"]:focus { background: #134433; border-color: #134433; color: #fff; }
 .doctor-consultation-types li[data-available="false"] { color: #69776e; background: #f1f4f2; border-color: #dce3de; }
-.doctor-consultation-types .consultation-mode-unavailable { margin-left: 6px; font-size: 11px; font-weight: 500; }
+.doctor-consultation-types .consultation-mode-unavailable { margin-left: 6px; font-size: 12px; font-weight: 500; }
 .doctor-priority-tooltip { position: absolute; z-index: 30; bottom: calc(100% + 9px); left: 50%; width: 240px; max-width: 75vw; padding: 10px 13px; border: 1px solid #134433; border-radius: 12px; background: #134433; color: #fff; font-size: 12px; font-weight: 500; line-height: 1.6; text-align: left; box-shadow: 0 8px 24px #17362d1f; opacity: 0; visibility: hidden; transform: translate(-50%, 4px); transition: opacity 150ms ease, transform 150ms ease; pointer-events: none; }
 .doctor-consultation-types li[data-consultation-mode="Priority"]:hover .doctor-priority-tooltip,
 .doctor-consultation-types li[data-consultation-mode="Priority"]:focus .doctor-priority-tooltip { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
@@ -255,3 +255,56 @@ dialog[open] {
 .mh #ordersContent .medicine-delivery-address .oc-row { justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
 .mh #ordersContent .medicine-delivery-line { margin: 8px 0 0; color: var(--ink-2); font-size: 14px; }
 .mh #ordersContent .medicine-address-editor { margin-top: 16px; }
+/* Doctor listing: keep consultation mode discoverable as plain copy and remove its filter UI. */
+body[data-page="2"] .consultation-filter,
+body[data-page="2"] .consultation-filter-mobile,
+body[data-page="2"] #consultationFilterMenu,
+body[data-page="2"] .listing-consultation-caption { display: none !important; }
+body[data-page="2"] .doctor-primary .doctor-consultation-types { display: flex; flex-wrap: wrap; gap: 12px 18px; margin: 14px 0 0; padding: 0; list-style: none; }
+body[data-page="2"] .doctor-consultation-types > li { display: block; padding: 0; border: 0; border-radius: 0; background: transparent; color: #526159; font-size: 13px; font-weight: 400; }
+body[data-page="2"] .doctor-consultation-types > li small { display: block; color: #748178; font-size: 12px; }
+body[data-page="3"] .profile-consultation-prices > label:has(input:disabled) { opacity: .48; cursor: not-allowed; background: #f4f6f4; }
+body[data-page="3"] .profile-consultation-prices > label:has(input:disabled) input { cursor: not-allowed; }
+a.clinic-directions svg { width: 12px; height: 12px; flex-basis: 12px; }
+body[data-page="8"] .appointments-panel-head .booking-status-tabs {
+  gap: 3px;
+  padding: 0;
+  border: 1px solid #e5ebe6;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 4px 14px #17362d0d;
+  overflow-x: auto;
+}
+body[data-page="8"] .appointments-panel-head .booking-status-tabs button {
+  min-width: 0;
+  min-height: 0;
+  padding: 9px 15px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #6c746e;
+  font-size: 12px;
+  box-shadow: none;
+}
+body[data-page="8"] .appointments-panel-head .booking-status-tabs button.active {
+  background: #174d3d;
+  color: #fff;
+  box-shadow: 0 3px 7px #174d3d20;
+}
+body[data-page="8"] .appointments-panel-head { border-bottom: 0; }
+body[data-page="8"] .appointments-panel-head { margin-bottom: 24px; padding-bottom: 0; }
+body[data-page="8"] .appointments-search > span { left: 16px; width: 20px; font-size: 20px; }
+body[data-page="8"] .appointments-heading input[type="search"] { padding-left: 52px !important; }
+body[data-page="8"] .appointment-details-page .appointment-detail-actions > :is(button, a.btn),
+body[data-page="8"] .appointment-details-page .appointment-view-reports {
+  border: 1px solid #d5ddd6 !important;
+  background: #fff !important;
+  color: #45504a !important;
+  box-shadow: none !important;
+}
+body[data-page="8"] .appointment-details-page .appointment-detail-actions > :is(button, a.btn)[data-act="cancel"] {
+  border-color: #dd6e5452 !important;
+  color: #a4382b !important;
+}
+body[data-page="8"] .appointments-results #list > article.appointment-list-item,
+body[data-page="8"] .appointments-results #list > article.appointment-list-item:hover { box-shadow: none !important; }

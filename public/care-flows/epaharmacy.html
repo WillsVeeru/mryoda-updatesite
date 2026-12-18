@@ -5199,7 +5199,7 @@
     display: inline-flex; align-items: center; justify-content: center;
     gap: 3px; width: auto; height: 28px; padding: 0 8px 0 5px;
     border: 1px solid #e6e8e7; border-radius: 8px; background: #ffffff;
-    color: #4a524d; font-family: inherit; font-size: 11px; font-weight: 600;
+    color: #4a524d; font-family: inherit; font-size: 12px; font-weight: 600;
     line-height: 1; cursor: pointer;
   }
   .ord-card-reorder .material-symbols-outlined { font-size: 15px; }
@@ -5218,7 +5218,7 @@
   .ord-reorder-chip {
     display: inline-flex; align-items: center; justify-content: center; gap: 3px;
     height: 28px; padding: 0 9px 0 6px; border: 1px solid #e6e8e7; border-radius: 8px;
-    background: #ffffff; color: #4a524d; font-family: inherit; font-size: 11px; font-weight: 600;
+    background: #ffffff; color: #4a524d; font-family: inherit; font-size: 12px; font-weight: 600;
     line-height: 1; cursor: pointer; flex: 0 0 auto;
   }
   .ord-reorder-chip .material-symbols-outlined { font-size: 15px; }
@@ -5305,7 +5305,7 @@
     .checkout-layout .pay-row { border-radius: 12px; }
   }
 </style>
-<script defer src="site-integration.js"></script><link rel="stylesheet" href="site-integration.css"></head>
+<script defer src="site-integration.js"></script><link rel="stylesheet" href="site-integration.css"><link rel="stylesheet" href="pharmacy-selects.css"><script defer src="pharmacy-selects.js"></script></head>
 <body>
 
 <!-- HEADER -->
@@ -5872,129 +5872,9 @@
   <span class="cart-bar-cta">View Cart<span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></span>
 </button>
 
+<script src="medicine-catalog.js"></script>
 <script>
-  const CATEGORY_SEEDS = {
-    "Diabetes": [
-      ["Glycomet-GP 1", "Glimepiride + Metformin", 145, 170, true, "USV", "Tablet", "Adult", "Sugar Free"],
-      ["Janumet 50/500", "Sitagliptin + Metformin", 310, 360, true, "Sun Pharma", "Tablet", "Adult", "Sugar Free"],
-      ["Galvus Met 50/500", "Vildagliptin + Metformin", 295, 340, true, "Micro Labs", "Tablet", "Adult", "Sugar Free"],
-      ["Amaryl 2mg", "Glimepiride (2mg)", 118, 138, true, "USV", "Tablet", "Senior", "Sugar Free"],
-      ["Gluconorm-G 1", "Glimepiride + Metformin", 132, 155, true, "Glenmark", "Tablet", "Adult", "Sugar Free"],
-      ["Forxiga 10mg", "Dapagliflozin (10mg)", 420, 490, true, "Sun Pharma", "Tablet", "Adult", "Sugar Free"],
-      ["Trajenta 5mg", "Linagliptin (5mg)", 380, 440, true, "Torrent", "Tablet", "Senior", "Sugar Free"],
-      ["Glyciphage SR 500", "Metformin SR (500mg)", 48, 56, true, "USV", "Tablet", "Adult", "Sugar Free"],
-      ["Istavel 100mg", "Sitagliptin (100mg)", 265, 310, true, "Sun Pharma", "Tablet", "Adult", "Sugar Free"],
-      ["Accu-Chek Active Strips", "Blood Glucose Test Strips", 890, 999, false, "Micro Labs", "Test Strips", "All Ages", "Sugar Free"]
-    ],
-    "Heart & BP": [
-      ["Telma 40 Tablet", "Telmisartan (40mg)", 210, 245, true, "Glenmark", "Tablet", "Senior", "Sugar Free"],
-      ["Atorva 10mg Tablet", "Atorvastatin (10mg)", 112, 130, true, "Sun Pharma", "Tablet", "Senior", "Sugar Free"],
-      ["Ecosprin 75mg", "Aspirin (75mg)", 18, 22, false, "USV", "Tablet", "Senior", "Vegetarian"],
-      ["Amlokind-AT", "Amlodipine + Atenolol", 64, 75, true, "Micro Labs", "Tablet", "Adult", "Sugar Free"],
-      ["Concor 5mg", "Bisoprolol (5mg)", 128, 150, true, "Torrent", "Tablet", "Senior", "Sugar Free"],
-      ["Rosuvas 10mg", "Rosuvastatin (10mg)", 195, 228, true, "Sun Pharma", "Tablet", "Adult", "Sugar Free"],
-      ["Telmikind-H", "Telmisartan + Hydrochlorothiazide", 142, 165, true, "Glenmark", "Tablet", "Senior", "Sugar Free"],
-      ["Metolar XR 50", "Metoprolol Succinate", 98, 115, true, "Torrent", "Tablet", "Adult", "Sugar Free"],
-      ["Clopilet 75mg", "Clopidogrel (75mg)", 86, 102, true, "Sun Pharma", "Tablet", "Senior", "Sugar Free"],
-      ["Cardace 5mg", "Ramipril (5mg)", 134, 158, true, "USV", "Capsule", "Senior", "Sugar Free"]
-    ],
-    "Stomach": [
-      ["Pan-D Capsule", "Pantoprazole + Domperidone", 198, 230, false, "Sun Pharma", "Capsule", "Adult", "Vegetarian"],
-      ["Omez 20mg", "Omeprazole (20mg)", 58, 68, false, "Glenmark", "Capsule", "Adult", "Vegetarian"],
-      ["Digene Gel Mint", "Antacid & Antigas Syrup", 148, 175, false, "Micro Labs", "Syrup", "Adult", "Sugar Free"],
-      ["Razo-D", "Rabeprazole + Domperidone", 185, 215, true, "Torrent", "Capsule", "Adult", "Vegetarian"],
-      ["Cremaffin Plus", "Liquid Paraffin + Milk of Magnesia", 215, 250, false, "USV", "Syrup", "Senior", "Sugar Free"],
-      ["Econorm 250mg", "Saccharomyces Boulardii", 160, 185, false, "Sun Pharma", "Capsule", "Adult", "Vegetarian"],
-      ["Cyclopam Tablet", "Dicyclomine + Paracetamol", 54, 64, true, "Micro Labs", "Tablet", "Adult", "Vegetarian"],
-      ["Gelusil MPS", "Antacid Chewable Tablets", 38, 45, false, "Glenmark", "Tablet", "Adult", "Sugar Free"],
-      ["Gaviscon Liquid", "Sodium Alginate Suspension", 172, 200, false, "Torrent", "Syrup", "Adult", "Sugar Free"],
-      ["Sporlac-DS", "Lactic Acid Bacillus", 76, 90, false, "USV", "Tablet", "Adult", "Vegetarian"]
-    ],
-    "Pain & Fever": [
-      ["Dolo 650mg Tablet", "Paracetamol (650mg)", 32, 38, false, "Micro Labs", "Tablet", "Adult", "Vegetarian"],
-      ["Crocin Advance 500", "Paracetamol (500mg)", 24, 28, false, "Sun Pharma", "Tablet", "Adult", "Vegetarian"],
-      ["Combiflam Tablet", "Ibuprofen + Paracetamol", 44, 52, false, "USV", "Tablet", "Adult", "Vegetarian"],
-      ["Zerodol-SP", "Aceclofenac + Serratiopeptidase", 118, 138, true, "Glenmark", "Tablet", "Adult", "Vegetarian"],
-      ["Volini Pain Relief Gel", "Diclofenac Diethylamine", 135, 155, false, "Sun Pharma", "Syrup", "Adult", "Vegetarian"],
-      ["Saridon Tablet", "Propyphenazone + Caffeine", 42, 48, false, "Torrent", "Tablet", "Adult", "Vegetarian"],
-      ["Meftal-Spas", "Mefenamic Acid + Dicyclomine", 52, 60, true, "Micro Labs", "Tablet", "Adult", "Vegetarian"],
-      ["Hifenac-P", "Aceclofenac + Paracetamol", 96, 112, true, "Glenmark", "Tablet", "Adult", "Vegetarian"],
-      ["Calpol 500mg", "Paracetamol (500mg)", 22, 26, false, "USV", "Tablet", "Adult", "Vegetarian"],
-      ["Moov Pain Spray", "Wintergreen & Menthol", 165, 190, false, "Torrent", "Syrup", "Adult", "Vegetarian"]
-    ],
-    "Liver": [
-      ["Liv.52 DS Tablet", "Herbal Hepatoprotective", 175, 205, false, "Micro Labs", "Tablet", "Adult", "Vegetarian"],
-      ["Udiliv 300mg", "Ursodeoxycholic Acid", 485, 560, true, "Sun Pharma", "Tablet", "Adult", "Vegetarian"],
-      ["Silybon 140mg", "Silymarin (140mg)", 190, 220, false, "Micro Labs", "Tablet", "Adult", "Vegetarian"],
-      ["Heptral 400mg", "Ademetionine (400mg)", 720, 840, true, "Torrent", "Tablet", "Adult", "Vegetarian"],
-      ["Hepamerz Granules", "L-Ornithine L-Aspartate", 265, 310, true, "USV", "Capsule", "Senior", "Sugar Free"],
-      ["Livogen-Z", "Ferrous Fumarate + Zinc", 92, 108, false, "Glenmark", "Tablet", "Adult", "Vegetarian"],
-      ["Sorbiline Syrup", "Tricholine Citrate + Sorbitol", 142, 165, false, "Sun Pharma", "Syrup", "Adult", "Sugar Free"],
-      ["Ursocol 300mg", "Ursodeoxycholic Acid", 460, 530, true, "Glenmark", "Tablet", "Adult", "Vegetarian"],
-      ["Livotrit Forte", "Herbal Liver Tonic", 155, 180, false, "Torrent", "Tablet", "Adult", "Vegetarian"],
-      ["Essentiale-L", "Essential Phospholipids", 310, 360, false, "USV", "Capsule", "Adult", "Vegetarian"]
-    ],
-    "Oral": [
-      ["Hexidine Mouthwash", "Chlorhexidine Gluconate", 115, 135, false, "Micro Labs", "Syrup", "Adult", "Sugar Free"],
-      ["Sensodyne Rapid Relief", "Strontium Acetate Paste", 185, 210, false, "Sun Pharma", "Syrup", "Adult", "Vegetarian"],
-      ["Zytee RB Gel", "Choline Salicylate", 125, 145, false, "Glenmark", "Syrup", "Adult", "Sugar Free"],
-      ["Dologel-CT", "Choline Salicylate + Lidocaine", 110, 128, false, "Torrent", "Syrup", "Adult", "Sugar Free"],
-      ["Listerine Cool Mint", "Antiseptic Mouthwash", 160, 185, false, "USV", "Syrup", "Adult", "Sugar Free"],
-      ["Ketorol-DT", "Ketorolac Tromethamine", 148, 172, true, "Sun Pharma", "Tablet", "Adult", "Vegetarian"],
-      ["Clohex Plus", "Chlorhexidine + Sodium Fluoride", 132, 155, false, "Micro Labs", "Syrup", "Adult", "Sugar Free"],
-      ["Oraflora-LA", "Tannic Acid + Zinc", 95, 110, false, "Glenmark", "Syrup", "Adult", "Vegetarian"],
-      ["Amflor Toothpaste", "Amine Fluoride", 140, 162, false, "Torrent", "Syrup", "Adult", "Vegetarian"],
-      ["Sensoform Gum Paint", "Potassium Nitrate + Tannic Acid", 105, 122, false, "USV", "Syrup", "Adult", "Sugar Free"]
-    ],
-    "Respiratory": [
-      ["Montair-LC Tablet", "Montelukast + Levocetirizine", 215, 250, true, "Sun Pharma", "Tablet", "Adult", "Vegetarian"],
-      ["Asthalin Inhaler", "Salbutamol (100mcg)", 168, 195, true, "Glenmark", "Syrup", "Adult", "Sugar Free"],
-      ["Ascoril LS Syrup", "Levosalbutamol + Ambroxol", 128, 150, true, "Glenmark", "Syrup", "Adult", "Sugar Free"],
-      ["Budecort 200 Inhaler", "Budesonide (200mcg)", 340, 395, true, "Torrent", "Syrup", "Adult", "Sugar Free"],
-      ["Allegra 120mg", "Fexofenadine (120mg)", 198, 230, false, "USV", "Tablet", "Adult", "Vegetarian"],
-      ["Benadryl Cough Syrup", "Diphenhydramine + Ammonium", 135, 155, false, "Micro Labs", "Syrup", "Adult", "Vegetarian"],
-      ["Foracort 200 Inhaler", "Formoterol + Budesonide", 410, 475, true, "Sun Pharma", "Syrup", "Senior", "Sugar Free"],
-      ["Grilinctus Syrup", "Dextromethorphan + Chlorpheniramine", 118, 138, false, "Torrent", "Syrup", "Adult", "Sugar Free"],
-      ["Cetzine 10mg", "Cetirizine (10mg)", 22, 26, false, "Glenmark", "Tablet", "Adult", "Vegetarian"],
-      ["Otrivin Oxy Nasal Spray", "Oxymetazoline (0.05%)", 98, 115, false, "USV", "Syrup", "Adult", "Sugar Free"]
-    ],
-    "Sexual": [
-      ["Shilajit Gold Capsule", "Herbal Stamina & Vitality", 390, 450, false, "Micro Labs", "Capsule", "Adult", "Vegetarian"],
-      ["Vigora 50mg Tablet", "Sildenafil Citrate (50mg)", 115, 135, true, "Sun Pharma", "Tablet", "Adult", "Vegetarian"],
-      ["Tadacip 20mg", "Tadalafil (20mg)", 240, 280, true, "Glenmark", "Tablet", "Adult", "Vegetarian"],
-      ["Durex Extra Time", "Condoms (10s Pack)", 260, 299, false, "USV", "Capsule", "Adult", "Vegetarian"],
-      ["Tentex Royal", "Herbal Wellness Capsule", 210, 245, false, "Torrent", "Capsule", "Adult", "Vegetarian"],
-      ["VWash Plus", "Intimate Hygiene Wash", 180, 210, false, "Glenmark", "Syrup", "Adult", "Vegetarian"],
-      ["Confido Tablet", "Herbal Wellness Support", 165, 190, false, "Micro Labs", "Tablet", "Adult", "Vegetarian"],
-      ["Ashwagandha 500mg", "Withania Somnifera Extract", 220, 255, false, "Sun Pharma", "Capsule", "Adult", "Vegetarian"],
-      ["K-Y Jelly Personal Lube", "Water-Based Gel", 295, 340, false, "USV", "Syrup", "Adult", "Sugar Free"],
-      ["Manforce Staylong Gel", "Lidocaine + Prilocaine", 145, 170, false, "Torrent", "Syrup", "Adult", "Sugar Free"]
-    ],
-    "Elderly": [
-      ["Ensure Diabetes Care", "Balanced Nutrition Powder", 680, 760, false, "USV", "Syrup", "Senior", "Sugar Free"],
-      ["Shelcal-HD", "Calcium + Vitamin D3 (500 IU)", 152, 178, false, "Torrent", "Tablet", "Senior", "Vegetarian"],
-      ["Becosules-Z", "B-Complex + Vitamin C + Zinc", 52, 60, false, "Micro Labs", "Capsule", "Senior", "Vegetarian"],
-      ["Friends Adult Diapers", "Overnight Absorbent (10s)", 450, 520, false, "Glenmark", "Capsule", "Senior", "Vegetarian"],
-      ["Evion 400mg", "Vitamin E (400mg)", 78, 90, false, "Sun Pharma", "Capsule", "Senior", "Vegetarian"],
-      ["Neurobion Plus", "Mecobalamin + Pyridoxine", 118, 138, false, "Micro Labs", "Tablet", "Senior", "Vegetarian"],
-      ["Orthodex Pain Balm", "Joint & Knee Relief", 110, 128, false, "Torrent", "Syrup", "Senior", "Vegetarian"],
-      ["Isabgol Husk 100g", "Psyllium Husk Fiber", 135, 155, false, "USV", "Capsule", "Senior", "Sugar Free"],
-      ["Calcimax Forte+", "Calcium + Magnesium + Zinc", 195, 225, false, "Glenmark", "Tablet", "Senior", "Vegetarian"],
-      ["Refresh Tears Eye Drops", "Carboxymethylcellulose", 148, 172, false, "Sun Pharma", "Syrup", "Senior", "Sugar Free"]
-    ],
-    "Vitamins": [
-      ["Shelcal 500mg", "Calcium + Vitamin D3", 138, 160, false, "Torrent", "Tablet", "Adult", "Vegetarian"],
-      ["Neurobion Forte", "Vitamin B Complex", 42, 48, false, "Micro Labs", "Capsule", "Adult", "Vegetarian"],
-      ["Limcee 500mg", "Vitamin C Chewable", 26, 30, false, "USV", "Tablet", "Adult", "Vegetarian"],
-      ["Zincovit Tablet", "Multivitamin + Zinc", 108, 125, false, "Glenmark", "Tablet", "Adult", "Vegetarian"],
-      ["Supradyn Daily", "Multivitamin + Minerals", 58, 68, false, "Sun Pharma", "Tablet", "Adult", "Vegetarian"],
-      ["D-Rise 60K Capsule", "Cholecalciferol (60,000 IU)", 132, 155, false, "USV", "Capsule", "Adult", "Vegetarian"],
-      ["A to Z NS Tablet", "Multivitamin + Antioxidant", 145, 168, false, "Micro Labs", "Tablet", "Adult", "Vegetarian"],
-      ["Revital H Capsule", "Ginseng + Multivitamins", 310, 355, false, "Sun Pharma", "Capsule", "Adult", "Vegetarian"],
-      ["Uprise-D3 60K", "Vitamin D3 Softgel", 140, 162, false, "Torrent", "Capsule", "Adult", "Vegetarian"],
-      ["Celin 500mg", "Ascorbic Acid (500mg)", 40, 46, false, "Glenmark", "Tablet", "Adult", "Vegetarian"]
-    ]
-  };
+  const CATEGORY_SEEDS = window.MRYODA_PHARMACY_SEEDS;
 
   let nextMedId = 1;
   const MEDICINES = Object.entries(CATEGORY_SEEDS).flatMap(([cat, list]) =>
@@ -6018,6 +5898,7 @@
   let activeCategory = "All";
   let activeRxTab = "all";
   let cart = [];
+  let prescriptionOrder = null;
   let isLoggedIn = false;
   let userPhone = "";
 
@@ -6653,6 +6534,7 @@
       checkoutBtn.disabled = true;
       document.getElementById("cartHint").textContent = "";
       container.innerHTML = `<div class="empty-state">Your cart is empty. Add medicines from the catalog or upload a prescription.<br /><div style="display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap;"><button class="btn btn-primary" onclick="goToShop()">Browse Medicines</button><button class="btn btn-outline" onclick="goToRx()">Upload Prescription</button></div></div>`;
+      container.insertAdjacentHTML("beforeend", prescriptionOrderCardHTML());
       document.getElementById("genericBranch").style.display = "none";
       document.getElementById("primeBranch").style.display = "none";
       document.getElementById("billMrp").textContent = "₹0";
@@ -6706,13 +6588,14 @@
         <h4>Prescription needed for ${rxCount} Rx item${rxCount > 1 ? "s" : ""}</h4>
         <p>Upload now and skip this step at checkout — our pharmacist verifies every Rx order.</p>
         <div class="cp-rxrow">
-          <label class="btn btn-outline btn-sm" style="cursor:pointer;"><input type="file" id="cartRxInput" accept="image/*,.pdf" hidden onchange="handleCartRxFile(this)" />Upload Prescription</label>
-          ${cartRxName ? `<span class="cp-chip"><span class="material-symbols-outlined">description</span>${escHtml(cartRxName)}<button onclick="clearCartRx()" aria-label="Remove prescription"><span class="material-symbols-outlined">close</span></button></span>` : ``}
+          ${prescriptionOrder ? "" : `<label class="btn btn-outline btn-sm" style="cursor:pointer;"><input type="file" id="cartRxInput" accept="image/*,.pdf" hidden onchange="handleCartRxFile(this)" />Upload Prescription</label>`}
+          ${prescriptionOrder ? `<span class="cp-chip"><span class="material-symbols-outlined">description</span>Digital prescription · ${escHtml(prescriptionOrder.id)}</span>` : (cartRxName ? `<span class="cp-chip"><span class="material-symbols-outlined">description</span>${escHtml(cartRxName)}<button onclick="clearCartRx()" aria-label="Remove prescription"><span class="material-symbols-outlined">close</span></button></span>` : ``)}
         </div>
         ${!cartRxName && !consultRequested ? `<button class="consult-link" onclick="requestCartConsult()">No prescription? Request a free doctor consult</button>` : ``}
         ${consultRequested && !cartRxName ? `<span class="cp-chip"><span class="material-symbols-outlined">stethoscope</span>Doctor consult requested · we’ll call within 30 minutes</span>` : ``}
       </div>` : ``;
     container.innerHTML += rxCard;
+    container.insertAdjacentHTML("beforeend", prescriptionOrderCardHTML());
 
     const delivery = (usePrime || subtotal >= 499) ? 0 : 49;
     const primeFee = usePrime ? 999 : 0;
@@ -6782,12 +6665,60 @@
       saveState();
     }
   }
+  function prescriptionOrderCardHTML() {
+    if (!prescriptionOrder) return "";
+    const unmatched = Array.isArray(prescriptionOrder.unmatched) ? prescriptionOrder.unmatched : [];
+    const matchedCount = Math.max(0, (prescriptionOrder.medicines || []).length - unmatched.length);
+    const rows = unmatched.map((item, index) => `<li><span><strong>${escHtml(item.name || "Prescribed medicine")}</strong> · ${escHtml(item.strength || "Strength not recorded")}</span><button type="button" class="btn btn-outline btn-sm" onclick="searchPrescriptionMedicine(${index})">Find in pharmacy</button></li>`).join("");
+    return `<section class="cp-rxcard prescription-order-note"><h4>Prescription from ${escHtml(prescriptionOrder.doctor?.name || "your doctor")}</h4><p>For ${escHtml(prescriptionOrder.patient?.name || "the patient")} · Appointment ${escHtml(prescriptionOrder.id || "")}. ${matchedCount} prescribed medicine${matchedCount === 1 ? "" : "s"} ${matchedCount === 1 ? "was" : "were"} added to the cart.${unmatched.length ? " Select a catalog match for the remaining items." : " Review your cart to continue."}</p>${rows ? `<ul class="prescription-order-unmatched">${rows}</ul>` : ""}</section>`;
+  }
+  function searchPrescriptionMedicine(index) {
+    const item = prescriptionOrder?.unmatched?.[index];
+    if (!item) return;
+    const search = document.getElementById("searchInput");
+    if (search) search.value = [item.name, item.strength].filter(Boolean).join(" ");
+    showPage("shop");
+    renderCatalog();
+    scrollToCatalog();
+  }
+  function importPrescriptionOrderIntent() {
+    let intent;
+    try {
+      const raw = localStorage.getItem("yodaPrescriptionOrderIntent");
+      if (!raw) return;
+      localStorage.removeItem("yodaPrescriptionOrderIntent");
+      intent = JSON.parse(raw);
+    } catch (e) { return; }
+    if (!intent || typeof intent.id !== "string" || !Array.isArray(intent.medicines) || !intent.medicines.length) return;
+    if (Date.now() - Number(intent.createdAt || 0) > 24 * 60 * 60 * 1000) return;
+    const normalize = value => String(value || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+    const unmatched = [];
+    intent.medicines.forEach(line => {
+      const name = normalize(line.name), strength = normalize(line.strength);
+      const match = MEDICINES.find(m => Number(line.catalogId) && m.id === Number(line.catalogId)) || MEDICINES.find(m => {
+        const productName = normalize(m.name), ingredient = normalize(m.salt);
+        const exactName = productName === name || ingredient === name;
+        const exactStrength = !strength || normalize(`${m.name} ${m.salt}`).includes(strength);
+        return exactName && exactStrength;
+      });
+      if (!match) { unmatched.push(line); return; }
+      const existing = cart.find(item => item.id === match.id);
+      const quantity = Math.max(1, Math.min(99, Number(line.quantity) || 1));
+      if (existing) { existing.qty += quantity; existing.rx = true; }
+      else cart.push({ ...match, qty: quantity, rx: true });
+    });
+    prescriptionOrder = { ...intent, unmatched };
+    if (cart.some(item => item.rx)) cartRxName = `Digital prescription · ${intent.id}`;
+    const address = savedAddresses.find(item => normalize(item.name) === normalize(intent.patient?.name)) || savedAddresses[0];
+    if (address) Object.assign(checkoutData, { name: address.name, house: address.house, street: address.street, city: address.city, pin: address.pin });
+    else if (!checkoutData.name) checkoutData.name = intent.patient?.name || "";
+  }
   function cartMissing() {
     const missing = [];
     if (cart.length === 0) missing.push("items");
     const rxNeed = cart.some(i => i.rx);
     const rxEl = document.getElementById("rxFileInput");
-    const hasRx = !!cartRxName || !!(rxEl && rxEl.files && rxEl.files.length > 0) || consultRequested;
+    const hasRx = !!cartRxName || !!(rxEl && rxEl.files && rxEl.files.length > 0) || consultRequested || !!prescriptionOrder;
     if (rxNeed && hasRx === false) missing.push("prescription");
     return missing;
   }
@@ -6832,8 +6763,8 @@
         <h4>Prescription needed for your Rx item${cart.filter(i => i.rx).reduce((s, i) => s + i.qty, 0) > 1 ? "s" : ""}</h4>
         <p>Upload now and skip this step later — our pharmacist verifies every Rx order.</p>
         <div class="cp-rxrow">
-          <label class="btn btn-outline btn-sm" style="cursor:pointer;"><input type="file" id="checkoutRxInput" accept="image/*,.pdf" hidden onchange="handleCheckoutRxFile(this)" />Upload Prescription</label>
-          ${cartRxName ? `<span class="cp-chip"><span class="material-symbols-outlined">description</span>${escHtml(cartRxName)}<button onclick="clearCheckoutRx()" aria-label="Remove prescription"><span class="material-symbols-outlined">close</span></button></span>` : ``}
+          ${prescriptionOrder ? "" : `<label class="btn btn-outline btn-sm" style="cursor:pointer;"><input type="file" id="checkoutRxInput" accept="image/*,.pdf" hidden onchange="handleCheckoutRxFile(this)" />Upload Prescription</label>`}
+          ${prescriptionOrder ? `<span class="cp-chip"><span class="material-symbols-outlined">description</span>Digital prescription · ${escHtml(prescriptionOrder.id)}</span>` : (cartRxName ? `<span class="cp-chip"><span class="material-symbols-outlined">description</span>${escHtml(cartRxName)}<button onclick="clearCheckoutRx()" aria-label="Remove prescription"><span class="material-symbols-outlined">close</span></button></span>` : ``)}
         </div>
         ${!cartRxName && !consultRequested ? `<button class="consult-link" onclick="requestCartConsult()">No prescription? Request a free doctor consult</button>` : ``}
         ${consultRequested && !cartRxName ? `<span class="cp-chip"><span class="material-symbols-outlined">stethoscope</span>Doctor consult requested · we’ll call within 30 minutes</span>` : ``}
@@ -8017,7 +7948,8 @@ ${medBuyRow(m, "openMedDrawer")}
       total: Number(totalText) || 0,
       status: "Order Placed",
       step: 1,
-      rxStatus: rxNeeded ? (hasRxFile ? "Uploaded" : "Doctor consult requested") : "",
+      rxStatus: rxNeeded ? (prescriptionOrder ? "Doctor prescription linked" : hasRxFile ? "Uploaded" : "Doctor consult requested") : "",
+      prescriptionOrder: prescriptionOrder ? { id: prescriptionOrder.id, doctor: prescriptionOrder.doctor?.name || "" } : null,
       slot: slotVal,
       pay: payVal,
       updates: checkoutData.updates || "WhatsApp",
@@ -8033,6 +7965,7 @@ ${medBuyRow(m, "openMedDrawer")}
     cart = [];
     appliedCoupon = "";
     cartRxName = "";
+    prescriptionOrder = null;
     renderCart();
     renderCatalog();
     renderCheckoutPage(`
@@ -8996,7 +8929,7 @@ ${medBuyRow(m, "openMedDrawer")}
     try {
       const locSel = document.getElementById("locationSelect");
       localStorage.setItem(STORE_KEY, JSON.stringify({
-        cart, isLoggedIn, userPhone, orders, appliedCoupon, savedAddresses, servicePin,
+        cart, isLoggedIn, userPhone, orders, appliedCoupon, savedAddresses, servicePin, prescriptionOrder,
         location: locSel ? locSel.value : ""
       }));
     } catch (e) { /* private mode — ignore */ }
@@ -9011,6 +8944,7 @@ ${medBuyRow(m, "openMedDrawer")}
       if (typeof s.userPhone === "string") userPhone = s.userPhone;
       if (Array.isArray(s.orders) && s.orders.length) orders = s.orders;
       if (Array.isArray(s.savedAddresses)) savedAddresses = s.savedAddresses;
+      if (s.prescriptionOrder && typeof s.prescriptionOrder.id === "string") prescriptionOrder = s.prescriptionOrder;
       if (typeof s.servicePin === "string" && pinServiceable(s.servicePin)) {
         servicePin = s.servicePin; pinChecked = true; checkoutData.pin = s.servicePin;
         setAutoLocationText("Delivering to " + s.servicePin + " · Saved location" + (pinExpress(s.servicePin) ? " · Express 2-hr" : " · Standard slots"), "ok");
@@ -9051,6 +8985,7 @@ ${medBuyRow(m, "openMedDrawer")}
 
   try {
     loadState();
+    importPrescriptionOrderIntent();
     renderCatalog();
     renderCart();
     routeFromHash();
