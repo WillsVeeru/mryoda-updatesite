@@ -148,3 +148,20 @@
  .page *,.page *::before,.page *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
  .page .primary:hover,.page .specialtyCard:hover,.page .textLink:hover svg{transform:none}
 }
+/* Readable symptom search panel over the photographic banner. */
+.page .searchForm{display:grid;grid-template-columns:minmax(0,1fr) 250px 160px;align-items:end;gap:20px;width:100%;padding:22px;border:1px solid #ffffffb3;border-radius:24px;background:#fafbf7f5;box-shadow:0 12px 36px #163e2b14;backdrop-filter:blur(14px)}
+.page .searchForm .searchField{position:relative;display:block;min-width:0;padding:0;border:0}
+.page .searchForm .searchField>div{gap:8px;min-width:0}
+.page .searchForm .fieldLabel{display:block;color:#405b4d;font-size:13px;font-weight:500;line-height:20px}
+.page .searchForm .searchField>svg{position:absolute;left:16px;bottom:17px;z-index:1;width:22px;height:22px;color:#438453;pointer-events:none}
+.page .searchForm .searchField input,.page .searchForm .selectMenu>summary{box-sizing:border-box;width:100%;height:56px;min-height:56px;padding:0 16px 0 48px;border:1px solid #d5dfd6;border-radius:14px;background:#fff;color:#173d2c;font-size:15px;line-height:1.5;box-shadow:0 2px 4px #173d2c04}
+.page .searchForm .searchField input::placeholder{color:#75847b;opacity:1}
+.page .searchForm .searchField input:focus-visible,.page .searchForm .selectMenu>summary:focus-visible{outline:3px solid #35b34a26;outline-offset:1px;border-color:#35a94a}
+.page .searchForm .primary{height:56px;min-height:56px;align-self:end;margin:0;padding:0 22px;border-radius:14px;font-size:16px;line-height:1.5;white-space:nowrap;box-shadow:0 4px 12px #21803d1a}
+.page .searchForm .selectOptions{z-index:50;border-radius:14px;box-shadow:0 14px 32px #173d2c20}
+@media(max-width:1100px){.page .searchForm{grid-template-columns:minmax(0,1fr) 220px;gap:16px}.page .searchForm .primary{grid-column:1/-1;width:100%}}
+@media(max-width:700px){.page .searchForm{grid-template-columns:minmax(0,1fr);padding:18px;gap:16px;border-radius:20px}.page .searchForm .primary{grid-column:auto}.page .searchForm .searchField input,.page .searchForm .selectMenu>summary{font-size:16px}}
+
+/* Leave room below the shared site header before the Version 2 banner. */
+.page{margin-top:0;padding-top:16px}
+@media(max-width:760px){.page{margin-top:0;padding-top:12px}}

@@ -143,10 +143,10 @@ export function FindDoctorsLanding() {
   }
   const all = "/find-doctors/flow/?step=all-specialties.html";
   return <main ref={pageRef} className={s.page} data-canvas="white">
-    <ExploreBanner headline="Doctor on Call." accent="Care that fits your day." tests={TESTS.slice(0, 8)}>
+    <ExploreBanner headline="Doctor on Call." accent="Care that fits your day." careCards={featured.map(([specialty, , description]) => ({ title: specialty, description, href: listing(specialty, city) }))}>
       <form className={s.searchForm} onSubmit={search}>
-        <div className={s.searchField}><Icon name="search" /><div className="min-w-0 flex-1"><span className={s.fieldLabel}>What are you feeling?</span><input value={symptoms} onChange={event => setSymptoms(event.target.value)} aria-label="Symptoms or condition" placeholder="Enter symptoms, e.g., cold, cough, fever, or pain" /></div></div>
-        <div className={s.searchField}><Icon name="pin" /><div><span className={s.fieldLabel}>Your city</span><SearchSelect label="City" value={city} options={["Hyderabad", "Bengaluru", "Chennai", "Mumbai", "Delhi"]} onChange={setCity} /></div></div>
+        <div className={s.searchField}><Icon name="search" /><div className="min-w-0 flex-1"><input value={symptoms} onChange={event => setSymptoms(event.target.value)} aria-label="Symptoms or condition" placeholder="Enter symptoms, e.g., cold, cough, fever, or pain" /></div></div>
+        <div className={s.searchField}><Icon name="pin" /><div><SearchSelect label="City" value={city} options={["Hyderabad", "Bengaluru", "Chennai", "Mumbai", "Delhi"]} onChange={setCity} /></div></div>
         <button className={s.primary} type="submit">Find care</button>
       </form>
       {suggestions.length > 0 && <div className="mt-4 rounded-2xl border border-[#d4ddd6] bg-white/90 p-4 text-[#123c2e]">

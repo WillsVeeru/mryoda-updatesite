@@ -80,7 +80,9 @@ function StripCard({ t, variant }: { t: ShopTest; variant: "spark" | "pill" }) {
   );
 }
 
-export function ExploreBanner({ headline, accent, tests, children }: { headline: string; accent: string; tests: readonly ShopTest[]; children: ReactNode }) {
+type CareBannerCard = { title: string; description: string; href: string };
+
+export function ExploreBanner({ headline, accent, tests = [], careCards, children }: { headline: string; accent: string; tests?: readonly ShopTest[]; careCards?: readonly CareBannerCard[]; children: ReactNode }) {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const tweens = useRef<gsap.core.Tween[]>([]);
   const hover = useRef(false);
@@ -98,7 +100,7 @@ export function ExploreBanner({ headline, accent, tests, children }: { headline:
       tweens.current.forEach((t) => t.kill());
       tweens.current = [];
     };
-  }, [tests]);
+  }, [tests, careCards]);
 
   const apply = () => {
     const stop = pausedRef.current || hover.current;
@@ -133,7 +135,7 @@ export function ExploreBanner({ headline, accent, tests, children }: { headline:
             {/* the strip runs edge to edge across the card, fading out at both ends */}
             <div
               className="relative -mx-12 mt-[184px] overflow-hidden max-[900px]:-mx-9 max-[900px]:mt-28 max-[600px]:-mx-5 max-[600px]:mt-14"
-              aria-label="Popular tests"
+              aria-label={careCards ? "Doctor specialties" : "Popular tests"}
               onMouseEnter={() => {
                 hover.current = true;
                 apply();
@@ -147,8 +149,15 @@ export function ExploreBanner({ headline, accent, tests, children }: { headline:
               <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 z-10 w-[6%] bg-[linear-gradient(90deg,rgba(255,255,255,.7),rgba(255,255,255,0))]" />
               <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 z-10 w-[6%] bg-[linear-gradient(270deg,rgba(255,255,255,.7),rgba(255,255,255,0))]" />
               <div ref={trackRef} className="flex w-max will-change-transform" style={{ gap: GAP, paddingLeft: GAP }}>
-                {cards.map((t, i) => (
-                  <div key={`${t.slug}-${i}`} aria-hidden={i >= tests.length} style={{ width: CARD_W }} className="flex max-[600px]:!w-[260px]">
+                {careCards ? [...careCards, ...careCards].map((card, i) => (
+                  <div key={card.title + i} aria-hidden={i >= careCards.length} style={{ width: CARD_W }} className="flex max-[600px]:!w-[260px]">
+                    <a href={card.href} tabIndex={i >= careCards.length ? -1 : undefined} className="flex h-[128px] w-full flex-col justify-between rounded-[20px] border border-white/70 bg-white/90 p-5 text-[#123c2e] shadow-sm backdrop-blur-md transition-colors hover:bg-white">
+                      <span className="text-[22px] font-medium leading-tight tracking-tight">{card.title}</span>
+                      <span className="flex items-center justify-between gap-4 text-[14px] font-medium text-[#187236]">Find doctors <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+                    </a>
+                  </div>
+                )) : cards.map((t, i) => (
+                  <div key={t.slug + i} aria-hidden={i >= tests.length} style={{ width: CARD_W }} className="flex max-[600px]:!w-[260px]">
                     <StripCard t={t} variant={i % 3 === 1 ? "pill" : "spark"} />
                   </div>
                 ))}
@@ -161,7 +170,7 @@ export function ExploreBanner({ headline, accent, tests, children }: { headline:
             <button
               type="button"
               onClick={toggle}
-              aria-label={paused ? "Play the test strip" : "Pause the test strip"}
+              aria-label={paused ? "Play the card strip" : "Pause the card strip"}
               className="absolute bottom-14 right-12 grid h-11 w-11 place-items-center rounded-full border border-[#d9e2db] bg-white/[.62] text-ink backdrop-blur-md transition-colors hover:bg-white/90 max-[900px]:hidden"
             >
               {paused ? <PlayIcon /> : <PauseIcon />}
