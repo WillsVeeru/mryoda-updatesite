@@ -84,7 +84,7 @@ export function FindDoctorsHero({ onCityChange }: { onCityChange?: (city: string
     setSuggestions(result);
   }
   return (
-    <ExploreBanner headline="Doctor on Call." accent="Care that fits your day." careCards={featured.map(([specialty, , description]) => ({ title: specialty, description, href: listing(specialty, city) }))}>
+    <ExploreBanner headline="Doctor on Call." accent="Care that fits your day." backgroundImage="/care-flows/assets/find-doctors-woman-hero-v1.webp" careCards={featured.map(([specialty, , description]) => ({ title: specialty, description, href: listing(specialty, city) }))}>
       <form className={s.searchForm} onSubmit={search}>
         <div className={s.searchField}><Icon name="search" /><div className="min-w-0 flex-1"><input value={symptoms} onChange={event => setSymptoms(event.target.value)} aria-label="Symptoms or condition" placeholder="Enter symptoms, e.g., cold, cough, fever, or pain" /></div></div>
         <div className={s.searchField}><Icon name="pin" /><div><SearchSelect label="City" value={city} options={["Hyderabad", "Bengaluru", "Chennai", "Mumbai", "Delhi"]} onChange={value => { setCity(value); onCityChange?.(value); }} /></div></div>

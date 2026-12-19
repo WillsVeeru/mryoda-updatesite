@@ -82,7 +82,7 @@ function StripCard({ t, variant }: { t: ShopTest; variant: "spark" | "pill" }) {
 
 type CareBannerCard = { title: string; description: string; href: string };
 
-export function ExploreBanner({ headline, accent, tests = [], careCards, children }: { headline: string; accent: string; tests?: readonly ShopTest[]; careCards?: readonly CareBannerCard[]; children: ReactNode }) {
+export function ExploreBanner({ headline, accent, tests = [], careCards, backgroundImage = "/explore-bg.jpg", children }: { headline: string; accent: string; tests?: readonly ShopTest[]; careCards?: readonly CareBannerCard[]; backgroundImage?: string; children: ReactNode }) {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const tweens = useRef<gsap.core.Tween[]>([]);
   const hover = useRef(false);
@@ -121,7 +121,7 @@ export function ExploreBanner({ headline, accent, tests = [], careCards, childre
           {/* photo, clipped in its own layer so the search dropdown can overflow the card;
               a faint white wash at the foot keeps the search bar and pills clean */}
           <div aria-hidden className="absolute inset-0 overflow-hidden rounded-[32px] bg-[#eef4ef] max-[600px]:rounded-[24px]">
-            <img src="/explore-bg.jpg" alt="" className="absolute inset-0 h-full w-full object-cover object-[left_center] max-[600px]:object-[62%_center]" />
+            <img src={backgroundImage} alt="" className="absolute inset-0 h-full w-full object-cover object-[left_center] max-[600px]:object-[62%_center]" />
             {/* the artwork steps back a little behind the search + pills */}
             <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,.08)_0%,rgba(255,255,255,.04)_40%,rgba(255,255,255,.5)_100%)]" />
           </div>
