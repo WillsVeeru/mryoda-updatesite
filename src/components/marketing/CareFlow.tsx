@@ -1,13 +1,14 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 
 /** Keep the approved standalone flow styles isolated from the main site. */
-export function CareFlow({ entry, title, account = false, accountOrderStyles }: { entry: string; title: string; account?: boolean; accountOrderStyles?: string }) {
+export function CareFlow({ entry, title, account = false, accountOrderStyles, landingHero }: { entry: string; title: string; account?: boolean; accountOrderStyles?: string; landingHero?: ReactNode }) {
   const frame = useRef<HTMLIFrameElement>(null);
   const host = useRef<HTMLElement>(null);
   const doctorFlow = !account && entry === "find-doctors.html";
+  const [showLandingHero, setShowLandingHero] = useState(!!landingHero);
   const router = useRouter();
   const accountEntry = new URL(entry, "https://care.invalid/");
   if (account) accountEntry.searchParams.set("site-account", "1");
@@ -127,6 +128,12 @@ export function CareFlow({ entry, title, account = false, accountOrderStyles }: 
     const headerObserver = new ResizeObserver(viewport);
     if (header) headerObserver.observe(header);
     const loaded = () => {
+      if (landingHero) {
+        const document = frame.current?.contentDocument;
+        const hero = document?.querySelector<HTMLElement>(".hero-home");
+        if (hero) hero.style.display = "none";
+        setShowLandingHero(!!hero);
+      }
       viewport();
       if (accountOrderStyles) frame.current?.contentWindow?.postMessage({ type: "care-flow:order-styles", styles: accountOrderStyles, orderId: entry.includes("order-track=1") ? new URLSearchParams(window.location.search).get("id") : undefined }, window.location.origin);
     };
@@ -143,10 +150,11 @@ export function CareFlow({ entry, title, account = false, accountOrderStyles }: 
       overlay.remove();
       document.documentElement.style.overflow = originalOverflow;
     };
-  }, [account, entry, router, accountOrderStyles, doctorFlow]);
+  }, [account, entry, router, accountOrderStyles, doctorFlow, landingHero]);
 
   return (
-    <main ref={host} data-canvas={account ? undefined : "white"} style={doctorFlow ? { marginTop: "calc(-1 * var(--care-header-height, 76px))" } : undefined}>
+    <main ref={host} data-canvas={account ? undefined : "white"} style={doctorFlow && !showLandingHero ? { marginTop: "calc(-1 * var(--care-header-height, 76px))" } : undefined}>
+      {showLandingHero && landingHero}
       <iframe
         ref={frame}
         src={`/care-flows/${source}`}

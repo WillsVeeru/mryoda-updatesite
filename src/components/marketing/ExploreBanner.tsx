@@ -151,7 +151,7 @@ export function ExploreBanner({ headline, accent, tests = [], careCards, childre
               <div ref={trackRef} className="flex w-max will-change-transform" style={{ gap: GAP, paddingLeft: GAP }}>
                 {careCards ? [...careCards, ...careCards].map((card, i) => (
                   <div key={card.title + i} aria-hidden={i >= careCards.length} style={{ width: CARD_W }} className="flex max-[600px]:!w-[260px]">
-                    <a href={card.href} tabIndex={i >= careCards.length ? -1 : undefined} className="flex h-[128px] w-full flex-col justify-between rounded-[20px] border border-white/70 bg-white/90 p-5 text-[#123c2e] shadow-sm backdrop-blur-md transition-colors hover:bg-white">
+                    <a href={card.href} tabIndex={i >= careCards.length ? -1 : undefined} className="flex h-[128px] w-full flex-col justify-between rounded-[20px] border border-white/70 bg-white/60 p-5 text-[#123c2e] shadow-sm backdrop-blur-md transition-colors hover:bg-white/75">
                       <span className="text-[22px] font-medium leading-tight tracking-tight">{card.title}</span>
                       <span className="flex items-center justify-between gap-4 text-[14px] font-medium text-[#187236]">Find doctors <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
                     </a>

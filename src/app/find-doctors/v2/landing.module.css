@@ -149,7 +149,7 @@
  .page .primary:hover,.page .specialtyCard:hover,.page .textLink:hover svg{transform:none}
 }
 /* Readable symptom search panel over the photographic banner. */
-.page .searchForm{display:grid;grid-template-columns:minmax(0,1fr) 250px 160px;align-items:end;gap:20px;width:100%;padding:22px;border:1px solid #ffffffb3;border-radius:24px;background:#fafbf7f5;box-shadow:0 12px 36px #163e2b14;backdrop-filter:blur(14px)}
+.page .searchForm{display:grid;grid-template-columns:minmax(0,1fr) 250px 160px;align-items:end;gap:20px;width:100%;padding:12px;border:1px solid #ffffffb3;border-radius:24px;background:#fafbf7f5;box-shadow:0 12px 36px #163e2b14;backdrop-filter:blur(14px)}
 .page .searchForm .searchField{position:relative;display:block;min-width:0;padding:0;border:0}
 .page .searchForm .searchField>div{gap:8px;min-width:0}
 .page .searchForm .fieldLabel{display:block;color:#405b4d;font-size:13px;font-weight:500;line-height:20px}
@@ -160,8 +160,9 @@
 .page .searchForm .primary{height:56px;min-height:56px;align-self:end;margin:0;padding:0 22px;border-radius:14px;font-size:16px;line-height:1.5;white-space:nowrap;box-shadow:0 4px 12px #21803d1a}
 .page .searchForm .selectOptions{z-index:50;border-radius:14px;box-shadow:0 14px 32px #173d2c20}
 @media(max-width:1100px){.page .searchForm{grid-template-columns:minmax(0,1fr) 220px;gap:16px}.page .searchForm .primary{grid-column:1/-1;width:100%}}
-@media(max-width:700px){.page .searchForm{grid-template-columns:minmax(0,1fr);padding:18px;gap:16px;border-radius:20px}.page .searchForm .primary{grid-column:auto}.page .searchForm .searchField input,.page .searchForm .selectMenu>summary{font-size:16px}}
+@media(max-width:700px){.page .searchForm{grid-template-columns:minmax(0,1fr);padding:12px;gap:16px;border-radius:20px}.page .searchForm .primary{grid-column:auto}.page .searchForm .searchField input,.page .searchForm .selectMenu>summary{font-size:16px}}
 
 /* Leave room below the shared site header before the Version 2 banner. */
-.page{margin-top:0;padding-top:16px}
+.page{margin-top:0;padding-top:16px;background:#fff}
+:global(body):has(.page) :global(.site-header-pill){box-shadow:0 4px 16px -10px #0a17121a}
 @media(max-width:760px){.page{margin-top:0;padding-top:12px}}

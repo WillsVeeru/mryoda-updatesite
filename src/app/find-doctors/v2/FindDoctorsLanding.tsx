@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import s from "./landing.module.css";
 import { ExploreBanner } from "@/components/marketing/ExploreBanner";
-import { TESTS } from "@/lib/shop-data";
 
 const featured = [
   ["General Physician", "Everyday health", "A good place to start.", "cross"],
@@ -69,6 +68,36 @@ function SearchSelect({ label, value, options, onChange }: { label: string; valu
   </div>;
 }
 
+export function FindDoctorsHero({ onCityChange }: { onCityChange?: (city: string) => void }) {
+  const [city, setCity] = useState("Hyderabad");
+  const [symptoms, setSymptoms] = useState("");
+  const [suggestions, setSuggestions] = useState<string[]>([]);
+  function search(event: FormEvent) {
+    event.preventDefault();
+    const query = symptoms.toLowerCase();
+    const matches: [RegExp, string][] = [
+      [/chest|heart|palpitation|blood pressure/, "Cardiology"], [/rash|itch|skin|acne|hair/, "Dermatology"],
+      [/period|pregnan|women|gynaec|gyneac/, "Gynaecology"], [/cold|cough|fever|pain|flu|tired|sore throat|infection|headache|migraine|dizz|seizure|child|baby|paediatric|pediatric|joint|bone|back pain|knee|stomach|nausea|digestion|abdomen/, "General Physician"],
+    ];
+    const found = [...new Set(matches.filter(([pattern]) => pattern.test(query)).map(([, name]) => name))];
+    const result = found.length ? found : ["General Physician"];
+    setSuggestions(result);
+  }
+  return (
+    <ExploreBanner headline="Doctor on Call." accent="Care that fits your day." careCards={featured.map(([specialty, , description]) => ({ title: specialty, description, href: listing(specialty, city) }))}>
+      <form className={s.searchForm} onSubmit={search}>
+        <div className={s.searchField}><Icon name="search" /><div className="min-w-0 flex-1"><input value={symptoms} onChange={event => setSymptoms(event.target.value)} aria-label="Symptoms or condition" placeholder="Enter symptoms, e.g., cold, cough, fever, or pain" /></div></div>
+        <div className={s.searchField}><Icon name="pin" /><div><SearchSelect label="City" value={city} options={["Hyderabad", "Bengaluru", "Chennai", "Mumbai", "Delhi"]} onChange={value => { setCity(value); onCityChange?.(value); }} /></div></div>
+        <button className={s.primary} type="submit">Find care</button>
+      </form>
+      {suggestions.length > 0 && <div className="mt-4 rounded-2xl border border-[#d4ddd6] bg-white/90 p-4 text-[#123c2e]">
+        <p className="mb-3 text-sm font-semibold">Care that may fit your symptoms</p>
+        <div className="flex flex-wrap gap-2">{suggestions.map(name => <a key={name} href={listing(name, city)} className="rounded-full border border-[#d4ddd6] px-4 py-2 text-sm hover:bg-[#ecf7ee]">{name} <span className="text-xs text-[#496054]">{name === "General Physician" ? "Dr. Ananya Reddy · Dr. Vikram Rao" : name === "Cardiology" ? "Dr. Meera Iqbal" : name === "Dermatology" ? "Dr. Karthik Menon" : name === "Gynaecology" ? "Dr. Sravani Deshmukh" : "View matching doctors"}</span></a>)}</div>
+      </div>}
+    </ExploreBanner>
+  );
+}
+
 export function FindDoctorsLanding() {
   const pageRef = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -128,32 +157,9 @@ export function FindDoctorsLanding() {
     return () => observer.disconnect();
   }, []);
   const [city, setCity] = useState("Hyderabad");
-  const [symptoms, setSymptoms] = useState("");
-  const [suggestions, setSuggestions] = useState<string[]>([]);
-  function search(event: FormEvent) {
-    event.preventDefault();
-    const query = symptoms.toLowerCase();
-    const matches: [RegExp, string][] = [
-      [/chest|heart|palpitation|blood pressure/, "Cardiology"], [/rash|itch|skin|acne|hair/, "Dermatology"],
-      [/period|pregnan|women|gynaec|gyneac/, "Gynaecology"], [/cold|cough|fever|pain|flu|tired|sore throat|infection|headache|migraine|dizz|seizure|child|baby|paediatric|pediatric|joint|bone|back pain|knee|stomach|nausea|digestion|abdomen/, "General Physician"],
-    ];
-    const found = [...new Set(matches.filter(([pattern]) => pattern.test(query)).map(([, name]) => name))];
-    const result = found.length ? found : ["General Physician"];
-    setSuggestions(result);
-  }
   const all = "/find-doctors/flow/?step=all-specialties.html";
   return <main ref={pageRef} className={s.page} data-canvas="white">
-    <ExploreBanner headline="Doctor on Call." accent="Care that fits your day." careCards={featured.map(([specialty, , description]) => ({ title: specialty, description, href: listing(specialty, city) }))}>
-      <form className={s.searchForm} onSubmit={search}>
-        <div className={s.searchField}><Icon name="search" /><div className="min-w-0 flex-1"><input value={symptoms} onChange={event => setSymptoms(event.target.value)} aria-label="Symptoms or condition" placeholder="Enter symptoms, e.g., cold, cough, fever, or pain" /></div></div>
-        <div className={s.searchField}><Icon name="pin" /><div><SearchSelect label="City" value={city} options={["Hyderabad", "Bengaluru", "Chennai", "Mumbai", "Delhi"]} onChange={setCity} /></div></div>
-        <button className={s.primary} type="submit">Find care</button>
-      </form>
-      {suggestions.length > 0 && <div className="mt-4 rounded-2xl border border-[#d4ddd6] bg-white/90 p-4 text-[#123c2e]">
-        <p className="mb-3 text-sm font-semibold">Care that may fit your symptoms</p>
-        <div className="flex flex-wrap gap-2">{suggestions.map(name => <a key={name} href={listing(name, city)} className="rounded-full border border-[#d4ddd6] px-4 py-2 text-sm hover:bg-[#ecf7ee]">{name} <span className="text-xs text-[#496054]">{name === "General Physician" ? "Dr. Ananya Reddy · Dr. Vikram Rao" : name === "Cardiology" ? "Dr. Meera Iqbal" : name === "Dermatology" ? "Dr. Karthik Menon" : name === "Gynaecology" ? "Dr. Sravani Deshmukh" : "View matching doctors"}</span></a>)}</div>
-      </div>}
-    </ExploreBanner>
+    <FindDoctorsHero onCityChange={setCity} />
 
     <div className={s.wrap}>
       <section className={s.specialties} aria-labelledby="specialties-heading">
