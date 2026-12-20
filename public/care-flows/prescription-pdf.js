@@ -1,5 +1,6 @@
 // Branded PDF export. Text stays selectable; only the supplied logo is rasterised.
 async function createPrescriptionPdf(record) {
+ if(!record.doctor?.registrationNumber?.trim()||!record.doctor?.registrationCouncil?.trim())throw new Error('A doctor registration number and medical council are required for the prescription PDF.');
  const encoder=new TextEncoder(), ascii=value=>String(value??'').replace(/\u00b7/g,' | ').replace(/[\u2013\u2014]/g,'-').replace(/[^\x20-\x7e]/g,' '), escape=value=>ascii(value).replace(/[\\()]/g,'\\$&');
  const canvas=document.createElement('canvas');canvas.width=864;canvas.height=193;
  const context=canvas.getContext('2d');
@@ -13,9 +14,9 @@ async function createPrescriptionPdf(record) {
  const text=(value,x,top,size=12,bold=false,color='#244236')=>{size=Math.max(12,size);commands.push(`BT /${bold?'FB':'FR'} ${size} Tf ${rgb(color)} rg 1 0 0 1 ${x} ${H-top-size} Tm (${escape(value)}) Tj ET`)};
  const wrap=(value,width,size=12,bold=false)=>{context.font=`${bold?'bold ':''}${size}px Arial`;const lines=[];let line='';for(const word of ascii(value).split(/\s+/)){const candidate=line?line+' '+word:word;if(line&&context.measureText(candidate).width>width){lines.push(line);line=word}else line=candidate}if(line)lines.push(line);return lines};
  const paragraph=(value,x,top,width,size=12,color='#53695d')=>{const lines=wrap(value,width,size);lines.forEach((line,i)=>text(line,x,top+i*18,size,false,color));return top+lines.length*18};
- const header=(continued=false)=>{rect(0,0,W,6,'#2b9545');commands.push(`q 134 0 0 29.93 ${M} ${H-67} cm /Logo Do Q`);text('CONSULTATION RECORD',W-205,40,12,true,'#268b39');text(record.booking.id,W-205,58,12,false,'#65796c');text(continued?'Consultation record - continued':'Consultation summary',M,91,23,true);if(!continued)text('& digital prescription',M,121,16,false,'#5b7263');rule(138);y=156};
+ const header=(continued=false)=>{rect(0,0,W,6,'#2b9545');commands.push(`q 134 0 0 29.93 ${M} ${H-67} cm /Logo Do Q`);text('CONSULTATION RECORD',W-205,40,12,true,'#268b39');text(record.booking.id,W-205,58,12,false,'#65796c');if(record.doctor.registrationIsDemo)text('DEMO ONLY',W-205,75,10,true,'#9d3030');text(continued?'Consultation record - continued':'Consultation summary',M,91,23,true);if(!continued)text(record.doctor.registrationIsDemo?'& sample digital prescription':'& digital prescription',M,121,16,false,'#5b7263');rule(138);y=156};
  const start=()=>{commands=[];header(pages.length>0)};
- const finish=()=>{rule(H-56);text('Record preview - fictional patient and clinician details.',M,H-43,10,false,'#75877c');text('Mr. Yoda  |  '+(pages.length+1),W-127,H-43,10,false,'#75877c');pages.push(commands.join('\n'))};
+ const finish=()=>{rule(H-56);text(record.doctor.registrationIsDemo?'DEMO ONLY - Not valid for medicine dispensing.':'Clinician-issued consultation record.',M,H-43,10,false,record.doctor.registrationIsDemo?'#9d3030':'#75877c');text('Mr. Yoda  |  '+(pages.length+1),W-127,H-43,10,false,'#75877c');pages.push(commands.join('\n'))};
  const room=height=>{if(y+height>H-76){finish();start()}};
  const section=title=>{room(50);text(title,M,y,14,true);y+=25};
  start();
@@ -23,7 +24,7 @@ async function createPrescriptionPdf(record) {
  const col=CW/3,rowHeight=52;rect(M,y,CW,rowHeight*2,'#f1f7f2');
  for(let i=0;i<meta.length;i++){const x=M+(i%3)*col+12,top=y+Math.floor(i/3)*rowHeight+11;text(meta[i][0],x,top,10,true,'#6b8171');paragraph(meta[i][1],x,top+18,col-22,12,'#244236')}
  y+=rowHeight*2+16;
- text(record.doctor.name,M,y,15,true);y+=23;y=paragraph(record.doctor.qualification+' | '+record.doctor.specialty,M,y,CW);y=paragraph(record.doctor.hospital+', '+record.doctor.location,M,y,CW);y+=13;rule(y);y+=16;
+ text(record.doctor.name,M,y,15,true);y+=23;y=paragraph(record.doctor.qualification+' | '+record.doctor.specialty,M,y,CW);y=paragraph(record.doctor.hospital+', '+record.doctor.location,M,y,CW);y=paragraph('Registration no. '+record.doctor.registrationNumber+' | '+record.doctor.registrationCouncil,M,y,CW,11);y+=13;rule(y);y+=16;
  section('Consultation summary');y=paragraph(record.summary,M,y,CW);y+=12;
  const medicines=(title,items)=>{section(title);const widths=[185,74,83,93,88.28],labels=['Medicine','Strength','Morning','Afternoon','Evening'];
   const tableHead=()=>{rect(M,y,CW,28,'#e9f3eb');let x=M;labels.forEach((label,i)=>{text(label,x+9,y+7,11,true,'#356449');x+=widths[i]});y+=28};

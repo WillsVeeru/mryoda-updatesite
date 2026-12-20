@@ -4,6 +4,9 @@ import Image from "next/image";
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import s from "./landing.module.css";
 import { ExploreBanner } from "@/components/marketing/ExploreBanner";
+import careSearch, { type CareSearchResult } from "../../../../public/care-flows/care-search";
+import careSearchIndex from "../../../../public/care-flows/care-search-index.json";
+import { CareEmergencyNotice, useCareEmergency } from "@/components/marketing/CareEmergencyNotice";
 
 const featured = [
   ["General Physician", "Everyday health", "A good place to start.", "cross"],
@@ -15,6 +18,7 @@ const featured = [
   ["Neurology", "Brain & nerves", "Make sense of how you feel.", "brain"],
   ["Psychiatry", "Mental wellbeing", "Space to talk. Support to grow.", "leaf"],
 ];
+const resultKindLabels: Record<string, string> = { doctor: "Doctor", specialty: "Specialty", test: "Test", medicine: "Medicine", concern: "Symptom or concern" };
 function Icon({ name, className = "" }: { name: string; className?: string }) {
   const paths: Record<string, React.ReactNode> = {
     arrow: <path d="M5 12h14m-6-6 6 6-6 6" />,
@@ -31,11 +35,13 @@ function Icon({ name, className = "" }: { name: string; className?: string }) {
     video: <><rect x="2" y="5" width="14" height="14" rx="3" /><path d="m16 10 6-4v12l-6-4" /></>,
     clock: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
     check: <path d="m5 12 4 4L19 6" />,
+    flask: <><path d="M9 3h6m-5 0v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3M8 14h8" /><path d="M10 17h.01M14 18h.01" /></>,
+    capsule: <><path d="m9 5-4 4a6 6 0 0 0 8.5 8.5l4-4A6 6 0 0 0 9 5Z" /><path d="m8 8 8 8" /></>,
   };
   return <svg className={className} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name] || paths.cross}</svg>;
 }
 function listing(specialty: string, city = "Hyderabad", consultation = "") {
-  return `/find-doctors/flow/?step=${encodeURIComponent(`doctor-listing.html?specialty=${encodeURIComponent(specialty)}&city=${encodeURIComponent(city)}${consultation ? `&consultation=${encodeURIComponent(consultation)}` : ""}`)}`;
+  return `/find-doctors/flow/?step=${encodeURIComponent(`doctor-listing.html?specialty=${encodeURIComponent(specialty)}&city=${encodeURIComponent(city)}&screen=1${consultation ? `&consultation=${encodeURIComponent(consultation)}` : ""}`)}`;
 }
 
 function SearchSelect({ label, value, options, onChange }: { label: string; value: string; options: string[]; onChange: (value: string) => void }) {
@@ -71,34 +77,38 @@ function SearchSelect({ label, value, options, onChange }: { label: string; valu
 export function FindDoctorsHero({ onCityChange }: { onCityChange?: (city: string) => void }) {
   const [city, setCity] = useState("Hyderabad");
   const [symptoms, setSymptoms] = useState("");
-  const [suggestions, setSuggestions] = useState<string[]>([]);
+  const [result, setResult] = useState<CareSearchResult | null>(null);
+  const emergency = useCareEmergency();
   function search(event: FormEvent) {
     event.preventDefault();
-    const query = symptoms.toLowerCase();
-    const matches: [RegExp, string][] = [
-      [/chest|heart|palpitation|blood pressure/, "Cardiology"], [/rash|itch|skin|acne|hair/, "Dermatology"],
-      [/period|pregnan|women|gynaec|gyneac/, "Gynaecology"], [/cold|cough|fever|pain|flu|tired|sore throat|infection|headache|migraine|dizz|seizure|child|baby|paediatric|pediatric|joint|bone|back pain|knee|stomach|nausea|digestion|abdomen/, "General Physician"],
-    ];
-    const found = [...new Set(matches.filter(([pattern]) => pattern.test(query)).map(([, name]) => name))];
-    const result = found.length ? found : ["General Physician"];
-    setSuggestions(result);
+    const next = careSearch.searchCare(symptoms, careSearchIndex);
+    if (next.kind !== "empty") careSearch.setEmergencyActive(next.kind === "emergency");
+    setResult(next);
   }
   return (
-    <ExploreBanner headline="Doctor on Call." accent="Care that fits your day." backgroundImage="/care-flows/assets/find-doctors-woman-hero-v1.webp" careCards={featured.map(([specialty, , description]) => ({ title: specialty, description, href: listing(specialty, city) }))}>
+    <><ExploreBanner headline="Doctor on Call." accent="Care that fits your day." backgroundImage="/care-flows/assets/find-doctors-woman-hero-v1.webp" careCards={emergency ? [] : featured.map(([specialty, , description]) => ({ title: specialty, description, href: listing(specialty, city) }))}>
       <form className={s.searchForm} onSubmit={search}>
-        <div className={s.searchField}><Icon name="search" /><div className="min-w-0 flex-1"><input value={symptoms} onChange={event => setSymptoms(event.target.value)} aria-label="Symptoms or condition" placeholder="Enter symptoms, e.g., cold, cough, fever, or pain" /></div></div>
+        <div className={s.searchField}><Icon name="search" /><div className="min-w-0 flex-1"><input type="search" value={symptoms} onChange={event => { const value = event.target.value; setSymptoms(value); if (careSearch.hasEmergencySymptoms(value)) careSearch.setEmergencyActive(true); setResult(null); }} aria-label="Search symptoms, conditions, doctors, tests or medicines" placeholder="Symptom, condition, doctor, test or medicine" /></div></div>
         <div className={s.searchField}><Icon name="pin" /><div><SearchSelect label="City" value={city} options={["Hyderabad", "Bengaluru", "Chennai", "Mumbai", "Delhi"]} onChange={value => { setCity(value); onCityChange?.(value); }} /></div></div>
         <button className={s.primary} type="submit">Find care</button>
       </form>
-      {suggestions.length > 0 && <div className="mt-4 rounded-2xl border border-[#d4ddd6] bg-white/90 p-4 text-[#123c2e]">
-        <p className="mb-3 text-sm font-semibold">Care that may fit your symptoms</p>
-        <div className="flex flex-wrap gap-2">{suggestions.map(name => <a key={name} href={listing(name, city)} className="rounded-full border border-[#d4ddd6] px-4 py-2 text-sm hover:bg-[#ecf7ee]">{name} <span className="text-xs text-[#496054]">{name === "General Physician" ? "Dr. Ananya Reddy · Dr. Vikram Rao" : name === "Cardiology" ? "Dr. Meera Iqbal" : name === "Dermatology" ? "Dr. Karthik Menon" : name === "Gynaecology" ? "Dr. Sravani Deshmukh" : "View matching doctors"}</span></a>)}</div>
+      {result && !emergency && <div role="status" aria-label="Care search results" className={s.resultPanel}>
+        <div className={s.resultHeading}><div><span className={s.resultEyebrow}>YOUR NEXT STEP</span><p>{result.message}</p></div>{result.matches.length > 0 && <span className={s.resultCount}>{result.matches.length} {result.matches.length === 1 ? "match" : "matches"}</span>}</div>
+        {result.kind === "emergency" ? <a href="tel:108" className="font-semibold underline">Call 108</a> : <div className={s.resultGrid}>
+          {result.matches.map((entry, index) => <a key={`${entry.kind}-${index}`} href={entry.doctorId ? `/find-doctors/flow/?step=${encodeURIComponent(`doctor-profile.html?id=${entry.doctorId}&screen=1`)}` : listing(entry.specialty || "General Physician", city)} className={s.resultCard}>
+            <span className={s.resultIcon}><Icon name={entry.kind === "test" ? "flask" : entry.kind === "medicine" ? "capsule" : entry.kind === "doctor" ? "video" : "cross"} /></span>
+            <span className={s.resultCopy}><span className={s.resultKind}>{resultKindLabels[entry.kind] || "Care"}</span><span className={s.resultTitle}>{entry.kind === "concern" ? entry.label.charAt(0).toUpperCase() + entry.label.slice(1) : entry.label}</span><span className={s.resultDescription}>{entry.kind === "doctor" || entry.kind === "specialty" ? entry.specialty : "Discuss with a General Physician"}</span></span>
+            <span className={s.resultArrow}><Icon name="arrow" /></span>
+          </a>)}
+          {result.kind === "fallback" && <a href={listing("General Physician", city)} className={s.resultCard}><span className={s.resultIcon}><Icon name="cross" /></span><span className={s.resultCopy}><span className={s.resultTitle}>Find a General Physician</span><span className={s.resultDescription}>A good place to start your care.</span></span><span className={s.resultArrow}><Icon name="arrow" /></span></a>}
+        </div>}
       </div>}
-    </ExploreBanner>
+    </ExploreBanner><CareEmergencyNotice active={emergency} canSearch /></>
   );
 }
 
 export function FindDoctorsLanding() {
+  const emergency = useCareEmergency();
   const pageRef = useRef<HTMLElement>(null);
   useEffect(() => {
     const page = pageRef.current;
@@ -160,6 +170,7 @@ export function FindDoctorsLanding() {
   const all = "/find-doctors/flow/?step=all-specialties.html";
   return <main ref={pageRef} className={s.page} data-canvas="white">
     <FindDoctorsHero onCityChange={setCity} />
+    <div hidden={emergency} inert={emergency}>
 
     <div className={s.wrap}>
       <section className={s.specialties} aria-labelledby="specialties-heading">
@@ -205,5 +216,6 @@ export function FindDoctorsLanding() {
     <section className={`${s.wrap} ${s.faq}`}><div><span className={s.kicker}>A FEW THINGS, ANSWERED</span><h2>A little clarity<br />before you book.</h2></div><div>{[["Which specialist should I choose?", "If you’re unsure where to begin, start with a general physician. You can also browse specialties for the area of care you need."], ["Can I choose between a clinic visit and an online call?", "Yes. Each doctor’s profile shows their available consultation types. Depending on the doctor, you can choose in-clinic, Standard video or audio, or Priority video or audio."], ["Where can I see the consultation fee?", "The doctor’s profile shows prices for the available consultation types. Choose one option to see its fee before continuing to booking."], ["Where will I find my appointment details?", "Open Appointments in your account to view your booking, clinic directions for an in-clinic visit, payment information, and available appointment actions."]].map(([question, answer]) => <details key={question}><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div></section>
 
     <section className={s.closing}><span className={s.kicker}>LET’S TAKE THE NEXT STEP.</span><h2>A healthier tomorrow<br />starts with a conversation.</h2><a href="#doctor-search" className={s.primary}>Find your doctor</a></section>
+    </div>
   </main>;
 }

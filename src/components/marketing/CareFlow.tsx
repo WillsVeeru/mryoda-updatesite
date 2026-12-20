@@ -2,12 +2,14 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
+import { CareEmergencyNotice, useCareEmergency } from "./CareEmergencyNotice";
 
 /** Keep the approved standalone flow styles isolated from the main site. */
 export function CareFlow({ entry, title, account = false, accountOrderStyles, landingHero }: { entry: string; title: string; account?: boolean; accountOrderStyles?: string; landingHero?: ReactNode }) {
   const frame = useRef<HTMLIFrameElement>(null);
   const host = useRef<HTMLElement>(null);
   const doctorFlow = !account && entry === "find-doctors.html";
+  const emergency = useCareEmergency(doctorFlow);
   const [showLandingHero, setShowLandingHero] = useState(!!landingHero);
   const router = useRouter();
   const accountEntry = new URL(entry, "https://care.invalid/");
@@ -21,10 +23,10 @@ export function CareFlow({ entry, title, account = false, accountOrderStyles, la
     overlay.dataset.careModalBackdrop = "true";
     Object.assign(overlay.style, { position: "fixed", inset: "0", zIndex: "2147483646", display: "none" });
     document.body.append(overlay);
-    let accountModal = false;
+    let flowModal = false;
     const syncOverlay = () => {
       const bounds = frame.current?.getBoundingClientRect();
-      if (!bounds || !accountModal) return;
+      if (!bounds || !flowModal) return;
       const left = Math.max(0, bounds.left), right = Math.min(window.innerWidth, bounds.right);
       const top = Math.max(0, bounds.top), bottom = Math.min(window.innerHeight, bounds.bottom);
       overlay.style.clipPath = `polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, ${left}px ${top}px, ${left}px ${bottom}px, ${right}px ${bottom}px, ${right}px ${top}px, ${left}px ${top}px)`;
@@ -55,13 +57,13 @@ export function CareFlow({ entry, title, account = false, accountOrderStyles, la
         return;
       }
       if (event.data?.type === "care-flow:height" && Number.isFinite(event.data.height)) {
-        accountModal = account && !!event.data.modal;
-        overlay.style.display = accountModal ? "block" : "none";
+        flowModal = !!event.data.modal;
+        overlay.style.display = flowModal ? "block" : "none";
         overlay.style.backgroundColor = event.data.backdropColor || "#17362d66";
         overlay.style.backdropFilter = event.data.backdropFilter || "none";
         if (frame.current) {
-          frame.current.style.position = accountModal ? "relative" : "";
-          frame.current.style.zIndex = accountModal ? "2147483647" : "";
+          frame.current.style.position = flowModal ? "relative" : "";
+          frame.current.style.zIndex = flowModal ? "2147483647" : "";
         }
         syncOverlay();
         const visibleHeight = event.data.locked ? window.innerHeight - (frame.current?.getBoundingClientRect().top ?? 0) : 0;
@@ -153,13 +155,16 @@ export function CareFlow({ entry, title, account = false, accountOrderStyles, la
   }, [account, entry, router, accountOrderStyles, doctorFlow, landingHero]);
 
   return (
-    <main ref={host} data-canvas={account ? undefined : "white"} style={doctorFlow && !showLandingHero ? { marginTop: "calc(-1 * var(--care-header-height, 76px))" } : undefined}>
+    <main ref={host} data-canvas={account ? undefined : "white"} style={doctorFlow && !showLandingHero && !emergency ? { marginTop: "calc(-1 * var(--care-header-height, 76px))" } : undefined}>
       {showLandingHero && landingHero}
+      {doctorFlow && !showLandingHero && emergency && <CareEmergencyNotice active />}
       <iframe
         ref={frame}
+        id={doctorFlow && landingHero ? "home-search" : undefined}
         src={`/care-flows/${source}`}
         title={title}
-        style={{ display: "block", width: accountOrderStyles ? "calc(100% + 80px)" : "100%", marginInline: accountOrderStyles ? "-40px" : undefined, minHeight: "100svh", border: 0, background: "transparent" }}
+        inert={doctorFlow && emergency}
+        style={{ display: doctorFlow && emergency ? "none" : "block", width: accountOrderStyles ? "calc(100% + 80px)" : "100%", marginInline: accountOrderStyles ? "-40px" : undefined, minHeight: "100svh", border: 0, background: "transparent", scrollMarginTop: doctorFlow && landingHero ? "calc(var(--care-header-height, 76px) + 16px)" : undefined }}
       />
     </main>
   );
