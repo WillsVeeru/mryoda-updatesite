@@ -25,6 +25,7 @@ import { exploreTestsFor, exploreCartId } from "@/lib/india-genetic-tests";
 import { USA_TEST_PACKAGES, type UsaTestPackage } from "@/lib/usa-test-packages";
 import { PackageDrawer } from "./usa/TestPackages";
 import { fmt } from "@/lib/catalog";
+import { doctorListingHref } from "@/lib/care-links";
 
 /* filled glyphs for each catalog category, shared with the home hero rail */
 export const CAT_GLYPHS: readonly React.ReactNode[] = [
@@ -681,6 +682,7 @@ function IncludedDrawer({ test, onClose }: { test: ShopTest | null; onClose: () 
           >
             View Full Test Page <ArrowRight className="h-4 w-4" />
           </a>
+          <a href={doctorListingHref()} className="btn-secondary mt-3 w-full px-5 py-3.5 text-center text-sm">Discuss this test with a doctor</a>
         </div>
       </div>
     </div>

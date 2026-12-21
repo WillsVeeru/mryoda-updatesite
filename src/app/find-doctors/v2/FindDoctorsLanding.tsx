@@ -87,6 +87,20 @@ export function FindDoctorsHero({ onCityChange, initialQuery = "", initialCity =
   const [symptoms, setSymptoms] = useState(initialQuery);
   const [result, setResult] = useState<CareSearchResult | null>(() => initialQuery ? careSearch.searchCare(initialQuery, careSearchIndex) : null);
   const emergency = useCareEmergency();
+  useEffect(() => {
+    const query = symptoms.trim();
+    if (!query) {
+      setResult(null);
+      careSearch.setEmergencyActive(false);
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      const next = careSearch.searchCare(query, careSearchIndex);
+      careSearch.setEmergencyActive(next.kind === "emergency");
+      setResult(next);
+    }, 250);
+    return () => window.clearTimeout(timer);
+  }, [symptoms]);
   function search(event: FormEvent) {
     event.preventDefault();
     const next = careSearch.searchCare(symptoms, careSearchIndex);
@@ -96,7 +110,7 @@ export function FindDoctorsHero({ onCityChange, initialQuery = "", initialCity =
   return (
     <><ExploreBanner headline="Doctor on Call." accent="Care that fits your day." backgroundImage="/care-flows/assets/find-doctors-woman-hero-v1.webp" careCards={emergency ? [] : featured.map(([specialty, , description]) => ({ title: specialty, description, href: listing(specialty, city) }))}>
       <form id="doctor-search" className={s.searchForm} onSubmit={search}>
-        <div className={s.searchField}><Icon name="search" /><div className="min-w-0 flex-1"><input type="search" value={symptoms} onChange={event => { const value = event.target.value; setSymptoms(value); if (careSearch.hasEmergencySymptoms(value)) careSearch.setEmergencyActive(true); setResult(null); }} aria-label="Search symptoms, conditions, doctors, tests or medicines" placeholder="Symptom, condition, doctor, test or medicine" /></div></div>
+        <div className={s.searchField}><Icon name="search" /><div className="min-w-0 flex-1"><input type="search" value={symptoms} onChange={event => { setSymptoms(event.target.value); setResult(null); }} aria-label="Search symptoms, conditions, doctors, tests or medicines" placeholder="Symptom, condition, doctor, test or medicine" /></div></div>
         <div className={s.searchField}><Icon name="pin" /><div><SearchSelect label="City" value={city} options={["Hyderabad", "Bengaluru", "Chennai", "Mumbai", "Delhi"]} onChange={value => { setCity(value); onCityChange?.(value); }} /></div></div>
         <button className={s.primary} type="submit">Find care</button>
       </form>

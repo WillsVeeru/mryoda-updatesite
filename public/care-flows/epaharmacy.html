@@ -37,8 +37,8 @@
     --yo-paper: #fffdf8;
     --yo-apricot: #fdf3e4;
     --yo-peach: #f8e2c8;
-    --yo-ink-strong: #2b2118;
-    --yo-ink-soft: #6b726e;
+    --yo-ink-strong: #2D2D2D;
+    --yo-ink-soft: #6E756F;
     --yo-in-heading: #1e2320;
     --yo-line: #e8dcc7;
     --yo-in-border: #0000001a;
@@ -124,7 +124,7 @@
     width: 34px;
     height: 34px;
     border-radius: var(--radius-md);
-    background: var(--yo-accent);
+    background: #35b34a;
     color: var(--yo-paper);
     display: grid;
     place-items: center;
@@ -5933,7 +5933,9 @@
   function rxCoverage() {
     const rxItems = cart.filter(item => item.rx);
     const rxCount = rxItems.reduce((total, item) => total + item.qty, 0);
-    const uncoveredCount = rxItems.reduce((total, item) => total + Math.max(0, item.qty - prescribedQuantity(item)), 0);
+    // A linked consultation prescription covers the matched medicine line.
+    // Quantity changes do not require the patient to upload the same prescription again.
+    const uncoveredCount = rxItems.reduce((total, item) => total + (prescribedQuantity(item) > 0 ? 0 : item.qty), 0);
     return { rxCount, uncoveredCount, coveredCount: rxCount - uncoveredCount };
   }
 

@@ -53,6 +53,8 @@ The listing and profile breadcrumb Home links return to the current `/find-docto
 
 ## Item 6 validation
 
+**Status for the product head: implemented as a prototype with sample data.** A patient with no linked reports sees "No sample reports available" and can only upload files manually. A booking opened from My Health reports lists that patient's sample reports in "Reports from My Health". The report list, patient ID, date and specialty mapping are demo data. Uploaded files only add a row in the browser; nothing is stored or sent to a doctor. Live delivery needs the production records service.
+
 - Headless browser check passed for four reports at patient selection, Select all 4 for General Physician, specialty suggestions for Cardiology and Endocrinology, explicit consent, and selected report names at payment.
 - Headless browser check passed from Mahesh Rao's Lipid Profile specialty link to patient selection and payment: Mahesh Rao, ID YOD.0000385491, all eight reports from the 20 Apr 2026 visit, Cardiology's Lipid Profile suggestion, and explicit consent. A separate check confirmed that switching to another patient hides Mahesh's reports and resets consent.
 - `node scripts/check-connected-care.mjs`: passed at 1440px and 390px. Checked a test landing, a catalog test, sample My Health risk routes, specialty links on every visible report in all four tabs, a normal mammogram report and a flagged comprehensive panel, the Rx product and cart consult links, mixed-cart guidance and removal of Rx-only items, the prescription gate for no prescription and partial digital coverage, the fully covered state, new-file replacement and removal, and the member-only gene-check panel.

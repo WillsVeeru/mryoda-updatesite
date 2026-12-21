@@ -123,13 +123,13 @@ export function ExploreBanner({ headline, accent, tests = [], careCards, backgro
           <div aria-hidden className="absolute inset-0 overflow-hidden rounded-[32px] bg-[#eef4ef] max-[600px]:rounded-[24px]">
             <img src={backgroundImage} alt="" className="absolute inset-0 h-full w-full object-cover object-[left_center] max-[600px]:object-[62%_center]" />
             {/* the artwork steps back a little behind the search + pills */}
-            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,.08)_0%,rgba(255,255,255,.04)_40%,rgba(255,255,255,.5)_100%)]" />
+            <div className={careCards ? "absolute inset-0 bg-[linear-gradient(90deg,rgba(243,246,243,.92)_0%,rgba(243,246,243,.76)_30%,rgba(243,246,243,.16)_60%,transparent_80%)] max-[600px]:bg-[linear-gradient(180deg,rgba(243,246,243,.9)_0%,rgba(243,246,243,.52)_38%,transparent_72%)]" : "absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,.08)_0%,rgba(255,255,255,.04)_40%,rgba(255,255,255,.5)_100%)]"} />
           </div>
 
           <div className="relative flex flex-col px-12 pb-14 pt-14 max-[900px]:px-9 max-[900px]:pb-11 max-[900px]:pt-11 max-[600px]:px-5 max-[600px]:pb-8 max-[600px]:pt-8">
             {/* left-aligned so the headline sits on the sky and leaves the face clear */}
-            <h1 className="max-w-[600px] font-56 font-medium leading-[1.04] tracking-[-.03em] text-white [text-shadow:0_2px_24px_rgba(10,23,18,.25)] max-[900px]:font-40 max-[600px]:font-32">
-              {headline} <span className="text-white/85">{accent}</span>
+            <h1 className={`max-w-[600px] font-56 font-medium leading-[1.04] tracking-[-.03em] max-[900px]:font-40 max-[600px]:font-32 ${careCards ? "text-[#173d2c]" : "text-white [text-shadow:0_2px_24px_rgba(10,23,18,.25)]"}`}>
+              {headline} <span className={careCards ? "text-[#275b41]" : "text-white/85"}>{accent}</span>
             </h1>
 
             {/* the strip runs edge to edge across the card, fading out at both ends */}
@@ -151,7 +151,7 @@ export function ExploreBanner({ headline, accent, tests = [], careCards, backgro
               <div ref={trackRef} className="flex w-max will-change-transform" style={{ gap: GAP, paddingLeft: GAP }}>
                 {careCards ? [...careCards, ...careCards].map((card, i) => (
                   <div key={card.title + i} aria-hidden={i >= careCards.length} style={{ width: CARD_W }} className="flex max-[600px]:!w-[260px]">
-                    <a href={card.href} tabIndex={i >= careCards.length ? -1 : undefined} className="flex h-[128px] w-full flex-col justify-between rounded-[20px] border border-white/70 bg-white/60 p-5 text-[#123c2e] shadow-sm backdrop-blur-md transition-colors hover:bg-white/75">
+                    <a href={card.href} tabIndex={i >= careCards.length ? -1 : undefined} className="flex h-[128px] w-full flex-col justify-between rounded-[20px] border border-[#d9e5dc] bg-[#f3f6f3]/95 p-5 text-[#123c2e] shadow-sm backdrop-blur-md transition-colors hover:bg-[#eaf2ec]">
                       <span className="text-[22px] font-medium leading-tight tracking-tight">{card.title}</span>
                       <span className="flex items-center justify-between gap-4 text-[14px] font-medium text-[#187236]">Find doctors <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
                     </a>

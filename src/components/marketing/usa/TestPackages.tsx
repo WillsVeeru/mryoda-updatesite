@@ -14,6 +14,7 @@ import metricIcons from "@/lib/generated/usa-card-metric-icons.json";
 
 import { USA_MEMBERSHIP_CATEGORIES } from "@/lib/usa-membership-panel";
 import { UsaBiomarkerDetails } from "../UsaBiomarkerDetails";
+import { doctorListingHref } from "@/lib/care-links";
 
 type Package = UsaTestPackage;
 
@@ -286,6 +287,11 @@ export function PackageDrawer({ pkg, open, onClose, inCart, onToggle, sellable }
                 )}
               </button>
             </div>
+            )}
+            {sellable && country === "India" && !pkg.membershipCategory && (
+              <div className="border-t border-hair-strong bg-[#f7f9f6] px-10 pb-6 pt-4 max-[600px]:px-5 max-[600px]:pb-4">
+                <a href={doctorListingHref()} className="btn-secondary w-full px-5 py-3.5 text-center text-sm">Discuss this test with a doctor</a>
+              </div>
             )}
           </>
         )}

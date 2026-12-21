@@ -8,6 +8,7 @@ import { DNA_CATALOG_PRODUCTS, DNA_PAGE_ONLY_PRODUCTS, getDnaPrice } from "@/lib
 import { PGX_CATALOG_TESTS, medmatchPrice } from "@/lib/medmatch-data";
 import { Close, Check } from "./ui";
 import { geneticSample, sampleNoteFor } from "@/lib/region-features";
+import { doctorListingHref } from "@/lib/care-links";
 
 /* ============================================================
    Detail drawer: clicking any test, DNA panel or MedMatch card opens
@@ -225,6 +226,7 @@ export function TestDrawer() {
               </div>
 
               <p className="mt-8 t-lead">{item.desc}</p>
+              {country === "India" && <a href={doctorListingHref()} className="btn-secondary mt-6 w-full px-6 py-4 text-center text-[15px]">Discuss this test with a doctor</a>}
 
               {/* what it covers (skipped for a panel whose list is not written yet) */}
               {item.chips.length > 0 && (

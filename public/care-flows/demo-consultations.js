@@ -42,18 +42,34 @@ function showDemoPrescription(id){
  const summary='Follow-up consultation completed. Previous reports and the current medicine list were reviewed.';
  const currentMedicines=booking.currentMedicines||[{name:'Amlodipine',strength:'5 mg',form:'Tablet',timings:['Morning']},{name:'Metformin',strength:'500 mg',form:'Tablet',timings:['Morning','Evening']}];
  const newMedicines=booking.newMedicines||[];
- const medicineList=(heading,items,key)=>`<section class="prescription-medicines" data-medicine-list="${key}"><h3>${heading}</h3>${items.length?`<ul>${items.map((item,index)=>`<li><div><strong>${esc(item.name)}</strong><small>${esc(item.form||'')}</small><div class="medicine-timings" aria-label="Medicine timing"><small class="medicine-timings-label">Timing</small> ${Array.isArray(item.timings)&&item.timings.length?item.timings.map(timing=>`<span>${esc(timing)}</span>`).join(''):'<small>Instructions not entered</small>'}</div></div><div class="prescription-medicine-side"><span>${esc(item.strength||'')}</span></div></li>`).join('')}</ul>`:`<p>${key==='new'?'No new medicines prescribed.':'No medicines recorded.'}</p>`}</section>`;
+ const medicineList=(heading,items,key)=>`<section class="prescription-medicines" data-medicine-list="${key}"><h3>${heading}</h3>${items.length?`<ul>${items.map((item,index)=>`<li>${key==='new'?`<label class="prescription-medicine-check"><input type="checkbox" data-prescription-medicine-check="${index}" checked><span class="sr-only">Select ${esc(item.name)}</span></label>`:''}<div><strong>${esc(item.name)}</strong><small>${esc(item.form||'')}</small><div class="medicine-timings" aria-label="Medicine timing"><small class="medicine-timings-label">Timing</small> ${Array.isArray(item.timings)&&item.timings.length?item.timings.map(timing=>`<span>${esc(timing)}</span>`).join(''):'<small>Instructions not entered</small>'}</div></div><div class="prescription-medicine-side"><span>${esc(item.strength||'')}</span>${key==='new'?`<button type="button" class="prescription-buy-medicine" data-buy-prescription-medicine="${index}">Buy medicine</button>`:''}</div></li>`).join('')}</ul>`:`<p>${key==='new'?'No new medicines prescribed.':'No medicines recorded.'}</p>`}</section>`;
  const followUp=new Date(booking.date+'T12:00:00+05:30');followUp.setDate(followUp.getDate()+14);
  const followUpLabel=followUp.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'});
  modal('Consultation summary & prescription',`<article class="prescription-preview"><span class="pill">CONSULTATION COMPLETED</span><h3>${hasDoctorRegistration(d)?d.registrationIsDemo?'Sample digital prescription':'Digital prescription':'Consultation record (demo)'}</h3><p><b>${esc(d.name)}</b><br>${esc(d.qualification)}<br>${esc(d.hospital)}<br><span class="doctor-registration" data-doctor-registration>${doctorRegistration(d)}</span></p>${d.registrationIsDemo?'<p class="prescription-verification-note" role="status">Demo record only. This is not a valid prescription for dispensing.</p>':hasDoctorRegistration(d)?'':'<p class="prescription-verification-note" role="status">A prescription cannot be issued until this clinician’s registration number and council are verified.</p>'}<div class="prescription-record-meta"><p><b>Patient</b><br>${esc(p.name)} - ${p.age} years</p><p><b>Appointment</b><br>${esc(booking.id)}</p><p><b>Consultation date</b><br>${dateLabel(booking.date)} - ${esc(booking.time)} IST</p></div><hr><h3>Consultation summary</h3><p>${esc(summary)}</p><h3>Follow-up</h3><p>Next review: ${followUpLabel}. Previous reports and current medicine list to accompany the consultation.</p>${medicineList('Current medicines',currentMedicines,'current')}<div data-prescription-new-list>${medicineList('New medicines',newMedicines,'new')}</div><p id="prescriptionOrderStatus" role="status"></p></article><div class="prescription-actions"><button id="buyPrescriptionMedicines" type="button" ${newMedicines.length&&hasDoctorRegistration(d)?'':'disabled'}>Buy medicines</button><button id="downloadDoctorPrescription" type="button" class="outline" ${hasDoctorRegistration(d)?'':'disabled'}>Download ${d.registrationIsDemo?'sample ':''}prescription PDF</button></div>`,()=>{
-  $('buyPrescriptionMedicines').onclick=()=>{
+  const preview=document.querySelector('dialog[open] .prescription-preview');
+  const medicines=preview?.querySelector('[data-prescription-new-list]');
+  if(medicines)preview.querySelector('.pill')?.after(medicines);
+  $('buyPrescriptionMedicines').textContent='Buy all medicines';
+  const selectedButton=document.createElement('button');
+  selectedButton.id='buySelectedPrescriptionMedicines';
+  selectedButton.type='button';
+  selectedButton.className='outline';
+  selectedButton.textContent='Buy selected medicines';
+  $('buyPrescriptionMedicines').before(selectedButton);
+  const buyMedicines=(items)=>{
    if(!hasDoctorRegistration(d)){$('prescriptionOrderStatus').textContent='A verified clinician prescription is required before ordering medicines.';return}
-   if(!newMedicines.length){$('prescriptionOrderStatus').textContent='No prescribed medicines are available to order.';return}
-   const intent={id:booking.id,createdAt:Date.now(),patient:{name:p.name,age:p.age,relation:p.relation},doctor:{name:d.name,qualification:d.qualification,registrationNumber:d.registrationNumber,registrationCouncil:d.registrationCouncil,registrationIsDemo:d.registrationIsDemo},consultation:{date:booking.date,time:booking.time},summary,medicines:newMedicines};
+   if(!items.length){$('prescriptionOrderStatus').textContent='No prescribed medicines are available to order.';return}
+   const intent={id:booking.id,createdAt:Date.now(),patient:{name:p.name,age:p.age,relation:p.relation},doctor:{name:d.name,qualification:d.qualification,registrationNumber:d.registrationNumber,registrationCouncil:d.registrationCouncil,registrationIsDemo:d.registrationIsDemo},consultation:{date:booking.date,time:booking.time},summary,medicines:items};
    try{localStorage.setItem('yodaPrescriptionOrderIntent',JSON.stringify(intent))}catch{$('prescriptionOrderStatus').textContent='Unable to transfer the prescription. Please try again.';return}
    if(window.parent===window)location.href='/epharmacy/#cart';
    else window.parent.postMessage({type:'care-flow:account-route',href:'/epharmacy/#cart'},location.origin);
   };
+  $('buyPrescriptionMedicines').onclick=()=>buyMedicines(newMedicines);
+  selectedButton.onclick=()=>{
+   const selected=[...preview.querySelectorAll('[data-prescription-medicine-check]:checked')].map(input=>newMedicines[Number(input.dataset.prescriptionMedicineCheck)]).filter(Boolean);
+   buyMedicines(selected);
+  };
+  preview?.querySelectorAll('[data-buy-prescription-medicine]').forEach(button=>button.addEventListener('click',()=>buyMedicines([newMedicines[Number(button.dataset.buyPrescriptionMedicine)]])));
   $('downloadDoctorPrescription').onclick=async()=>{const button=$('downloadDoctorPrescription');button.disabled=true;button.textContent='Preparing PDF...';try{await downloadPrescriptionPdf({booking,doctor:d,patient:p,summary,currentMedicines,newMedicines,followUpLabel,dateLabel:dateLabel(booking.date),modeLabel:consultationLabel(booking.mode)})}catch(error){let status=document.getElementById('prescriptionDownloadError');if(!status){status=document.createElement('p');status.id='prescriptionDownloadError';status.setAttribute('role','alert');button.after(status)}status.textContent=error.message||'Unable to download the PDF. Please try again.'}finally{button.disabled=false;button.textContent=`Download ${d.registrationIsDemo?'sample ':''}prescription PDF`}}
  });
 }
@@ -77,7 +93,7 @@ function demoFeatures(){
   actions.classList.add('appointment-card-actions');primary.classList.add('appointment-primary');
   if(primary.dataset.act==='summary'){const bookAgain=card.querySelector('a.btn');if(bookAgain){bookAgain.classList.add('outline','appointment-secondary');if(bookAgain.nextElementSibling!==primary)primary.before(bookAgain)}}
   const reports=card.querySelector('[data-demo-reports]');if(reports&&!reports.closest('.appointment-more')&&reports.parentElement!==actions)actions.append(reports);if(reports&&reports.textContent!=='View uploaded reports')reports.textContent='View uploaded reports';
-  if(primary.dataset.act==='summary'){if(primary.textContent!=='View prescription')primary.textContent='View prescription';primary.classList.remove('outline');primary.classList.add('appointment-primary')}
+  if(primary.dataset.act==='summary'){if(primary.textContent!=='View prescription')primary.textContent='View prescription';primary.classList.remove('outline');primary.classList.add('appointment-primary');primary.onclick=()=>showDemoPrescription(primary.dataset.id)}
   const extra=[...actions.querySelectorAll(':scope>[data-demo-reports], :scope>[data-act="receipt"], :scope>[data-act="reschedule"], :scope>[data-act="cancel"], :scope>a.btn')].filter(button=>button!==primary&&!button.matches('.appointment-view')&&!(primary.dataset.act==='summary'&&button.matches('a.btn')));
   if(!extra.length)return;
   let menu=actions.querySelector('.appointment-more');if(!menu){menu=document.createElement('details');menu.className='appointment-more';menu.innerHTML='<summary aria-label="More appointment actions">More <span aria-hidden="true">⋯</span></summary><div class="appointment-more-menu"></div>';actions.append(menu);menu.addEventListener('click',e=>{if(e.target.closest('button,a'))menu.open=false})}
@@ -107,3 +123,4 @@ window.addEventListener('load',demoFeatures);
 new MutationObserver(setupRescheduleSlots).observe(document.querySelector('dialog'),{childList:true,subtree:true});
 // Keep response simulation controls out of the client-facing management form.
 new MutationObserver(()=>{const response=document.getElementById('demoResponse');if(response&&!response.closest('[hidden]')){const label=response.closest('label');if(label)label.hidden=true}}).observe(document.querySelector('dialog'),{childList:true,subtree:true});
+document.addEventListener('click',event=>{const target=event.target.closest?.('[data-demo="prescription"]');if(!target)return;const id=target.closest('article')?.querySelector('small')?.textContent;if(!id)return;event.preventDefault();event.stopImmediatePropagation();showDemoPrescription(id)},true);
