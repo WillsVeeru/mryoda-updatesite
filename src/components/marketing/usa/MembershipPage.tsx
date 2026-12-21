@@ -745,7 +745,7 @@ function VisitorHero() {
   return <GenesBloodHero initialPrice={initial.priceLabel} premiumPrice={premium.priceLabel} onJoin={() => join(DEFAULT_MEMBERSHIP_PLAN_ID)} photo={HERO_PHOTO} />;
 }
 
-export function MembershipPage({ pathways, beforeFaq }: { pathways?: ReactNode; beforeFaq?: ReactNode } = {}) {
+export function MembershipPage({ afterHero, afterMemberships, pathways, beforeFaq }: { afterHero?: ReactNode; afterMemberships?: ReactNode; pathways?: ReactNode; beforeFaq?: ReactNode } = {}) {
   const { faqs, country } = useMembership();
   /* members get the greeting instead of the sales hero and the shared-benefits section, and only the
      panel plans (brief 2026-09-23). The account hydrates from localStorage after mount, so the first
@@ -780,11 +780,13 @@ export function MembershipPage({ pathways, beforeFaq }: { pathways?: ReactNode; 
       {/* USA (6 Nov): restore the original woman-to-eye zoom film and its existing hero treatment.
           India keeps the current visitor hero; signed-in members keep their existing greeting. */}
       {country === "USA" || member ? <Hero member={member} /> : <VisitorHero />}
+      {afterHero}
       {/* order (user, 16 Oct): the plans straight after the hero, What we test right under them; the shared-benefits
           cards (chronic disease risk and the other three) move down, after Our care pathways. The "Why blood and genes
           together" section is off the page (same day): the hero tells that story now. BloodGenesSection.tsx and its
           video stay in the code for a way back. */}
       <PlansSection member={member} />
+      {afterMemberships}
       {/* USA (user, 6 Nov 2026): no "What we test" category cards; every category and test lives on
           /what-we-test since 9 Nov (it replaced the membership card's drawer) */}
       {country !== "USA" && <WhatWeTestSection />}

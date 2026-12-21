@@ -18,6 +18,14 @@ const featured = [
   ["Neurology", "Brain & nerves", "Make sense of how you feel.", "brain"],
   ["Psychiatry", "Mental wellbeing", "Space to talk. Support to grow.", "leaf"],
 ];
+const concerns = [
+  { label: "Fever & cold", query: "fever", icon: "cross", description: "Start with common symptoms." },
+  { label: "Headache", query: "headache", icon: "brain", description: "Talk through what you feel." },
+  { label: "Joint pain", query: "joint pain", icon: "move", description: "Find a place to begin." },
+  { label: "Skin concerns", query: "skin concerns", icon: "sun", description: "Bring your questions to care." },
+  { label: "Diabetes", query: "diabetes", icon: "flask", description: "Review ongoing concerns." },
+  { label: "Digestive concerns", query: "digestive concerns", icon: "leaf", description: "Describe what has changed." },
+];
 const resultKindLabels: Record<string, string> = { doctor: "Doctor", specialty: "Specialty", test: "Test", medicine: "Medicine", concern: "Symptom or concern" };
 function Icon({ name, className = "" }: { name: string; className?: string }) {
   const paths: Record<string, React.ReactNode> = {
@@ -74,10 +82,10 @@ function SearchSelect({ label, value, options, onChange }: { label: string; valu
   </div>;
 }
 
-export function FindDoctorsHero({ onCityChange }: { onCityChange?: (city: string) => void }) {
-  const [city, setCity] = useState("Hyderabad");
-  const [symptoms, setSymptoms] = useState("");
-  const [result, setResult] = useState<CareSearchResult | null>(null);
+export function FindDoctorsHero({ onCityChange, initialQuery = "", initialCity = "Hyderabad" }: { onCityChange?: (city: string) => void; initialQuery?: string; initialCity?: string }) {
+  const [city, setCity] = useState(initialCity);
+  const [symptoms, setSymptoms] = useState(initialQuery);
+  const [result, setResult] = useState<CareSearchResult | null>(() => initialQuery ? careSearch.searchCare(initialQuery, careSearchIndex) : null);
   const emergency = useCareEmergency();
   function search(event: FormEvent) {
     event.preventDefault();
@@ -87,7 +95,7 @@ export function FindDoctorsHero({ onCityChange }: { onCityChange?: (city: string
   }
   return (
     <><ExploreBanner headline="Doctor on Call." accent="Care that fits your day." backgroundImage="/care-flows/assets/find-doctors-woman-hero-v1.webp" careCards={emergency ? [] : featured.map(([specialty, , description]) => ({ title: specialty, description, href: listing(specialty, city) }))}>
-      <form className={s.searchForm} onSubmit={search}>
+      <form id="doctor-search" className={s.searchForm} onSubmit={search}>
         <div className={s.searchField}><Icon name="search" /><div className="min-w-0 flex-1"><input type="search" value={symptoms} onChange={event => { const value = event.target.value; setSymptoms(value); if (careSearch.hasEmergencySymptoms(value)) careSearch.setEmergencyActive(true); setResult(null); }} aria-label="Search symptoms, conditions, doctors, tests or medicines" placeholder="Symptom, condition, doctor, test or medicine" /></div></div>
         <div className={s.searchField}><Icon name="pin" /><div><SearchSelect label="City" value={city} options={["Hyderabad", "Bengaluru", "Chennai", "Mumbai", "Delhi"]} onChange={value => { setCity(value); onCityChange?.(value); }} /></div></div>
         <button className={s.primary} type="submit">Find care</button>
@@ -167,9 +175,17 @@ export function FindDoctorsLanding() {
     return () => observer.disconnect();
   }, []);
   const [city, setCity] = useState("Hyderabad");
+  const [concernChoice, setConcernChoice] = useState({ query: "", id: 0 });
+  useEffect(() => {
+    const query = new URLSearchParams(window.location.search).get("q")?.trim();
+    if (!query) return;
+    careSearch.setEmergencyActive(careSearch.hasEmergencySymptoms(query));
+    const timer = window.setTimeout(() => setConcernChoice(current => ({ query, id: current.id + 1 })), 0);
+    return () => window.clearTimeout(timer);
+  }, []);
   const all = "/find-doctors/flow/?step=all-specialties.html";
   return <main ref={pageRef} className={s.page} data-canvas="white">
-    <FindDoctorsHero onCityChange={setCity} />
+    <FindDoctorsHero key={concernChoice.id} onCityChange={setCity} initialQuery={concernChoice.query} initialCity={city} />
     <div hidden={emergency} inert={emergency}>
 
     <div className={s.wrap}>
@@ -178,6 +194,14 @@ export function FindDoctorsLanding() {
         <div className={s.specialtyGrid}>{featured.map(([type, label, copy, icon]) => <a href={listing(type, city)} key={type} className={s.specialtyCard}><span className={s.cardTop}><Icon name={icon} /></span><h3>{label}</h3><p>{copy}</p><span className={s.cardBottom}>{type}<Icon name="arrow" /></span></a>)}</div>
       </section>
     </div>
+
+    <section className={s.feelingSection} aria-labelledby="feeling-heading"><div className={s.wrap}>
+      <div className={s.sectionHead}><div><span className={s.kicker}>START WITH YOUR CONCERN</span><h2 id="feeling-heading">Start with how you feel.</h2></div><p>Choose what is on your mind.<br />We will help you find a place to begin.</p></div>
+      <div className={s.feelingGrid}>{concerns.map(concern => <button type="button" key={concern.label} className={s.feelingCard} onClick={() => {
+        setConcernChoice(current => ({ query: concern.query, id: current.id + 1 }));
+        requestAnimationFrame(() => document.getElementById("doctor-search")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }));
+      }}><span className={s.feelingIcon}><Icon name={concern.icon} /></span><span className={s.feelingCopy}><strong>{concern.label}</strong><small>{concern.description}</small></span><Icon name="arrow" /></button>)}</div>
+    </div></section>
 
     {/* Retained for reference; the image-led section below is the visible version. */}
     <section className={s.ways} aria-labelledby="ways-heading" hidden><div className={s.wrap}>
@@ -203,6 +227,23 @@ export function FindDoctorsLanding() {
           <div className={s.dayPhoto}><Image src={option.image === "clinic" ? "/care-flows/assets/doctor-checkup-hero-mobile-v1.webp" : `/care-flows/assets/your-day-${option.image}-v1.webp`} alt={option.alt} fill sizes="(max-width: 760px) 100vw, 33vw" /><span className={s.dayBadge}>{option.label}</span></div>
           <div className={s.dayCopy}><h3>{option.heading}</h3><p>{option.description}</p><a className={s.textLink} href={listing("General Physician", city, option.consultation)}>{option.link}<Icon name="arrow" /></a></div>
         </article>)}</div>
+      </div>
+    </section>
+
+    <section className={`${s.wrap} ${s.insightsSection}`} aria-labelledby="insights-heading">
+      <div className={s.insightsCopy}>
+        <span className={s.kicker}>YOUR HEALTH, TOGETHER</span>
+        <h2 id="insights-heading">Your health insights.<br />Your doctor’s expertise.<br /><span>Connected.</span></h2>
+        <p>Bring relevant reports and genetic insights into your consultation when they are available in your account. You choose what to share with your doctor, with your consent.</p>
+        <a className={s.insightsLink} href="#specialties-heading">Find a specialist <Icon name="arrow" /></a>
+      </div>
+      <div className={s.insightsVisual} aria-hidden="true">
+        <div className={s.insightSources}>
+          <div className={s.insightTile}><span className={s.insightIcon}><Icon name="flask" /></span><strong>Health reports</strong><small>Results in context</small></div>
+          <div className={s.insightTile}><span className={s.insightIcon}><Icon name="brain" /></span><strong>Genetic insights</strong><small>When available</small></div>
+        </div>
+        <div className={s.insightBridge}><span>Shared with your consent</span></div>
+        <div className={s.insightConsult}><span className={s.insightIcon}><Icon name="video" /></span><span><strong>Your consultation</strong><small>A more informed conversation</small></span><Icon name="arrow" /></div>
       </div>
     </section>
 

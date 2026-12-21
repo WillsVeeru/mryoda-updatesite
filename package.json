@@ -13,6 +13,7 @@
     "test:doctor-listing": "node scripts/check-doctor-listing-specialties.mjs",
     "test:care-emergency": "node scripts/check-care-emergency.mjs",
     "test:doctor-registration": "node scripts/check-doctor-registration.mjs",
+    "test:doctor-landing": "node scripts/check-doctor-landing.mjs",
     "icons": "node scripts/streamline-icons.mjs",
     "icons:force": "node scripts/streamline-icons.mjs --force",
     "lottie": "node scripts/iconscout-lottie.mjs",

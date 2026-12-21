@@ -9,6 +9,7 @@ import Reveal from "./Reveal";
 import { getDnaPrice, savePct, type DnaProduct, type Tone, DNA_CATALOG_PRODUCTS } from "@/lib/dna-data";
 import { DNA_ICONS } from "./dna-visuals";
 import { geneticSample, sampleNoteFor } from "@/lib/region-features";
+import { doctorListingHref } from "@/lib/care-links";
 
 const TONE_DOT: Record<Tone, string> = { optimal: "bg-optimal", fine: "bg-fine", attention: "bg-attention" };
 const TONE_TEXT: Record<Tone, string> = { optimal: "text-accentink", fine: "text-fine", attention: "text-attention" };
@@ -80,6 +81,7 @@ export function DnaTestPage({ product }: { product: DnaProduct }) {
                 >
                   See all DNA tests
                 </a>
+                {country === "India" && <a href={doctorListingHref()} className="rounded-xl border border-hair-strong bg-white px-7 py-4 font-16 font-semibold text-ink transition-colors hover:bg-[#ecf7ee]">Discuss with a doctor</a>}
               </div>
               <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 font-13 font-semibold text-ink-2">
                 {["Physician reviewed", "Encrypted, private results", country === "India" ? "Genetic counsellor support" : "HSA / FSA eligible"].map((t) => (

@@ -11,7 +11,6 @@ try {
       const errors = [];
       page.on('pageerror', error => errors.push(error.message));
       await page.goto(base + route, { waitUntil: 'domcontentloaded' });
-      if (route === '/find-doctors/') await page.waitForFunction(() => document.querySelector('iframe')?.contentDocument?.querySelector('.hero-home')?.style.display === 'none');
       const selector = 'input[aria-label="Search symptoms, conditions, doctors, tests or medicines"]';
       await page.waitForSelector(selector);
       await page.waitForFunction(() => {
@@ -41,7 +40,7 @@ try {
       for (const query of ['chest pain', 'breathlessness', 'slurred speech']) {
         await search(query);
         await page.waitForSelector('[role="alert"] a[href="tel:108"]');
-        assert.equal(await page.$$eval('[role="alert"] a', links => links.length), 1);
+        assert.equal(await page.$$eval('[role="alert"] a[href="tel:108"]', links => links.length), 1, `${route} ${width}px ${query}`);
         assert.equal(await page.$$eval('[role="status"] a', links => links.length), 0);
       }
       await search('abcxyz');

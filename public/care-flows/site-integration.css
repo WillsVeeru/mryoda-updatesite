@@ -40,6 +40,7 @@ main[hidden], main > [data-emergency-hidden] { display: none !important; }
   vertical-align: -3px;
   transition: transform 200ms ease;
 }
+.site-flow-icon { width: 1em; height: 1em; flex-shrink: 0; vertical-align: -.12em; }
 .site-flow-arrow-back { transform: rotate(180deg); }
 
 /* Account screens use the main site's AccountShell sidebar. */

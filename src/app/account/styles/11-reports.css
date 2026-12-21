@@ -48,6 +48,9 @@
 .rp-tests { list-style: none; margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--hair); display: flex; flex-direction: column; gap: 3px; }
 .rp-test { display: flex; align-items: center; gap: 10px; padding: 10px 9px; border-radius: var(--r-sm); transition: background .15s ease; }
 .rp-test:hover { background: var(--card-2); }
+.rp-specialty-link { flex-shrink: 0; padding: 7px 11px; border: 1px solid #badac2; border-radius: 999px; color: #176b36; font-size: 12px; font-weight: 600; line-height: 1.3; text-decoration: none; white-space: nowrap; }
+.rp-specialty-link:hover, .rp-specialty-link:focus-visible { background: #eef7f0; }
+@media (max-width: 600px) { .rp-test { flex-wrap: wrap; } .rp-specialty-link { order: 3; margin-left: 52px; } }
 .rp-test-hit { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 0; border: none; background: none; cursor: pointer; text-align: left; font: inherit; color: inherit; }
 .rp-file-thumb--sm {
   width: 34px; height: 40px; border-radius: 8px; box-shadow: none; color: #C5392E;

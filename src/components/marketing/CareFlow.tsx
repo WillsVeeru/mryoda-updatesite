@@ -31,7 +31,10 @@ export function CareFlow({ entry, title, account = false, accountOrderStyles, la
       const top = Math.max(0, bounds.top), bottom = Math.min(window.innerHeight, bounds.bottom);
       overlay.style.clipPath = `polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, ${left}px ${top}px, ${left}px ${bottom}px, ${right}px ${bottom}px, ${right}px ${top}px, ${left}px ${top}px)`;
     };
-    if (!account && entry === "epaharmacy.html" && /^#(shop|cart|checkout|rx|help|login|orders|account|med-\d+)$/.test(window.location.hash) && frame.current) {
+    const pharmacyQuery = !account && entry === "epaharmacy.html" ? new URLSearchParams(window.location.search).get("q")?.trim() : "";
+    if (pharmacyQuery && frame.current) {
+      frame.current.src = `/care-flows/epaharmacy.html?q=${encodeURIComponent(pharmacyQuery)}#shop`;
+    } else if (!account && entry === "epaharmacy.html" && /^#(shop|cart|checkout|rx|help|login|orders|account|med-\d+)$/.test(window.location.hash) && frame.current) {
       frame.current.src = `/care-flows/epaharmacy.html${window.location.hash}`;
     }
     const step = new URLSearchParams(window.location.search).get("step");
@@ -44,7 +47,7 @@ export function CareFlow({ entry, title, account = false, accountOrderStyles, la
       if (event.origin !== window.location.origin || event.source !== frame.current?.contentWindow) return;
       if (event.data?.type === "care-flow:account-route" && typeof event.data.href === "string") {
         const target = new URL(event.data.href, window.location.origin);
-        const allowed = new Set(["/account/", "/account/appointments/", "/account/orders/medicines/", "/account/orders/medicines/track/", "/account/reports/", "/account/transactions/", "/account/family/", "/account/addresses/", "/find-doctors/", "/epharmacy/"]);
+        const allowed = new Set(["/account/", "/account/appointments/", "/account/prescriptions/", "/account/orders/medicines/", "/account/orders/medicines/track/", "/account/reports/", "/account/transactions/", "/account/family/", "/account/addresses/", "/find-doctors/", "/epharmacy/"]);
         if (target.origin === window.location.origin && (allowed.has(target.pathname) || target.pathname === "/account/appointments/details/")) router.push(target.pathname + target.search + target.hash);
       }
       if (event.data?.type === "care-flow:scroll-input" && doctorFlow && Number.isFinite(event.data.deltaY)) {

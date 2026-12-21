@@ -7,7 +7,8 @@ import { useRegion, type Country } from "@/context/region.context";
 import { getOrders, type Order } from "@/lib/orders";
 import { membershipCheckoutHref, membershipSheetFor, planFor, stageMembershipPurchase } from "@/lib/membership";
 import { catalogById, VISIT_SUGGESTED_IN } from "@/lib/catalog";
-import { ALL_PARAMS } from "@/lib/visit2";
+import { ALL_PARAMS, RECHECK_GROUPS } from "@/lib/visit2";
+import { doctorListingHref } from "@/lib/care-links";
 import { PREMIUM_VISIT_PANEL_TOTAL } from "@/lib/premium-visit-panel";
 import { MY_HEALTH_HREF } from "@/lib/site";
 import { beginNavigation } from "@/lib/route-loader-boot";
@@ -203,6 +204,7 @@ export default function MyHealthOverview() {
           {tier && <Strip s={summary} tier={tier} country={country} />}
           <NowCard copy={(() => { const copy=nowCopy(summary, markers, country); if(country === "USA" && selected && copy.cta?.href.startsWith("/checkout")) return {...copy,cta:{...copy.cta,href:`${copy.cta.href}&member=${encodeURIComponent(selected.id)}`}}; return copy; })()} onMeasured={() => setDrawer(true)} />
           {summary.tier !== "none" && <VisitsCard s={summary} markers={markers} country={country} memberId={country === "USA" ? selected?.id : undefined} />}
+          {country === "India" && summary.tier === "premium" && summary.visits[0]?.state === "ready" && summary.visits[1]?.form !== "clear" && <FlaggedCare />}
           {country === "India" && summary.tier === "premium" && summary.visits[0]?.state === "ready" && <Suggested />}
         </>
       )}
@@ -284,6 +286,26 @@ function VisitsCard({ s, markers, country, memberId }: { s: MyHealthSummary; mar
 }
 
 /* ---- India: the specialty packages and gene panels suggested for the member's risk profile ---- */
+const DEMO_GROUP_SPECIALTY: Record<string, string> = {
+  lipids: "Cardiology", sugar: "Endocrinology", liver: "Hepatology", kidney: "Nephrology",
+  blood: "Haematology", thyroid: "Endocrinology", urine: "Urology",
+};
+
+function FlaggedCare() {
+  return <section className="set-card" aria-labelledby="mho-flagged-care-title">
+    <div className="mho-vhead"><h2 id="mho-flagged-care-title" className="mho-vtitle">Discuss flagged results</h2><p className="mho-vsub">Sample visit 1 results · demo specialty routes pending clinical approval</p></div>
+    <div className="mho-rows">{RECHECK_GROUPS.map(group => {
+      const specialty = DEMO_GROUP_SPECIALTY[group.id] ?? "General Physician";
+      return <div className="mho-row" key={group.id} data-state="suggest">
+        <span className="mho-n" aria-hidden>!</span>
+        <div className="min-w-0"><p className="mho-vt">{group.name}</p><p className="mho-vs">{group.params.length} flagged sample results · Suggested: {specialty}</p></div>
+        <span className="mho-noact" aria-hidden />
+        <a className="pg-btn" href={doctorListingHref(specialty)}>Find {specialty}</a>
+      </div>;
+    })}</div>
+  </section>;
+}
+
 function Suggested() {
   const items = VISIT_SUGGESTED_IN.map(catalogById).filter((c): c is NonNullable<typeof c> => Boolean(c));
   return (

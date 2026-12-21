@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { TopBuyBar, SubNav, MobileBar } from "@/components/marketing/Chrome";
+import { TestConsultLink } from "@/components/marketing/TestConsultLink";
 import {
   Hero,
   HeroBand,
@@ -24,6 +25,7 @@ export default function CompleteBloodCountPage() {
       <SubNav />
       <main>
         <Hero />
+        <TestConsultLink />
         <HeroBand />
         <Specs />
         <Overview />

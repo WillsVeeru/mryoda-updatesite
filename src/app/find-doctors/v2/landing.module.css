@@ -188,3 +188,48 @@
 .page{margin-top:0;padding-top:16px;background:#fff}
 :global(body):has(.page) :global(.site-header-pill){box-shadow:0 4px 16px -10px #0a17121a}
 @media(max-width:760px){.page{margin-top:0;padding-top:12px}}
+
+/* Two familiar v1 moments, composed in the v2 page language. */
+.page :global(#doctor-search){scroll-margin-top:110px}
+.feelingSection{padding:84px 0;background:#f3f6ef}
+.feelingSection .sectionHead{margin-bottom:30px}
+.feelingSection .sectionHead>p{max-width:350px;margin:0;color:#637468;font-size:15px;line-height:1.7}
+.feelingGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.feelingCard{display:flex;align-items:center;gap:16px;min-width:0;min-height:105px;padding:20px;border:1px solid #dbe6da;border-radius:20px;background:#fff;color:#173d2c;text-align:left;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s}
+.feelingCard:hover{border-color:#9fc9a3;box-shadow:0 10px 28px #173d2c0d;transform:translateY(-2px)}
+.feelingCard:focus-visible{outline:3px solid #35b34a;outline-offset:3px}
+.feelingIcon{display:grid;place-items:center;flex:0 0 46px;width:46px;height:46px;border-radius:14px;background:#eaf4e8;color:#2a8745}
+.feelingIcon svg{width:23px;height:23px}
+.feelingCopy{display:grid;gap:4px;min-width:0;flex:1}
+.feelingCopy strong{font-size:16px;font-weight:600;line-height:1.35}
+.feelingCopy small{color:#68796d;font-size:12px;line-height:1.5}
+.feelingCard>svg{flex:0 0 18px;width:18px;height:18px;color:#48875a}
+.insightsSection{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.82fr);gap:clamp(40px,6vw,100px);align-items:center;margin-block:92px;padding:clamp(44px,5.5vw,84px);border-radius:36px;background:radial-gradient(circle at 87% 12%,#2c7951 0%,transparent 43%),linear-gradient(120deg,#123e30,#19543b);color:#f8fff8;overflow:hidden}
+.insightsSection::before{content:"";position:absolute;z-index:-1;right:-120px;bottom:-240px;width:620px;height:620px;border:1px solid #ffffff16;border-radius:50%;box-shadow:0 0 0 75px #ffffff08,0 0 0 150px #ffffff05;pointer-events:none}
+.insightsCopy{position:relative;z-index:1}
+.insightsCopy .kicker{color:#b9ddbb}
+.page .insightsCopy h2{max-width:690px;color:#fff;font-size:clamp(36px,3.3vw,55px);font-weight:400;line-height:1.18;letter-spacing:-.045em}
+.page .insightsCopy h2 span{color:#b6e9a9}
+.insightsCopy p{max-width:540px;margin:26px 0 32px;color:#d8eade;font-size:16px;line-height:1.75}
+.insightsLink{display:inline-flex;align-items:center;justify-content:space-between;gap:24px;min-height:52px;padding:13px 20px;border-radius:999px;background:#e8f5e6;color:#174a31;font-size:14px;font-weight:600;text-decoration:none;transition:background .2s,transform .2s}
+.insightsLink:hover{background:#fff;transform:translateY(-2px)}
+.insightsLink:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.insightsLink svg{width:18px;height:18px}
+.insightsVisual{position:relative;display:grid;gap:0;min-width:0;padding:22px;border:1px solid #d9f0da33;border-radius:30px;background:#ffffff0d;box-shadow:0 24px 60px #072c211f}
+.insightSources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.insightTile{display:flex;flex-direction:column;align-items:flex-start;min-width:0;min-height:170px;padding:22px;border:1px solid #e6f7e74d;border-radius:21px;background:#ffffff18;color:#fff}
+.insightIcon{display:grid;place-items:center;width:44px;height:44px;margin-bottom:auto;border-radius:14px;background:#b1e5b426;color:#c0f0b5}
+.insightIcon svg{width:24px;height:24px}
+.insightTile strong,.insightConsult strong{display:block;font-size:15px;font-weight:600;line-height:1.4}
+.insightTile small,.insightConsult small{display:block;margin-top:4px;color:#cce2d0;font-size:12px;line-height:1.4}
+.insightBridge{position:relative;display:flex;align-items:center;justify-content:center;height:70px;color:#dcf1db}
+.insightBridge::before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:1px dashed #b6dfb58c}
+.insightBridge span{position:relative;padding:7px 13px;border:1px solid #b6dfb57a;border-radius:999px;background:#245e42;color:#eaffdf;font-size:11px;font-weight:600;letter-spacing:.02em;white-space:nowrap}
+.insightConsult{display:flex;align-items:center;gap:16px;min-height:92px;padding:18px 20px;border-radius:21px;background:#f2f8ef;color:#164c34;box-shadow:0 14px 24px #072c211c}
+.insightConsult .insightIcon{flex:0 0 46px;width:46px;height:46px;margin:0;background:#e0f0de;color:#298e46}
+.insightConsult>span:nth-child(2){flex:1;min-width:0}
+.insightConsult small{color:#64786b}
+.insightConsult>svg{flex:0 0 18px;width:18px;height:18px;color:#389556}
+@media(max-width:980px){.feelingGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.insightsSection{grid-template-columns:1fr;gap:36px}.insightsVisual{width:min(100%,650px)}}
+@media(max-width:600px){.feelingSection{padding:62px 0}.feelingSection .sectionHead{display:block}.feelingSection .sectionHead>p{margin-top:15px}.feelingGrid{grid-template-columns:1fr;gap:10px}.feelingCard{min-height:88px;padding:16px}.insightsSection{margin-block:64px;padding:34px 22px;border-radius:26px}.page .insightsCopy h2{font-size:clamp(32px,8vw,42px)}.insightsCopy p{font-size:14px;line-height:1.7}.insightsVisual{padding:12px;border-radius:23px}.insightSources{gap:8px}.insightTile{min-height:138px;padding:14px;border-radius:16px}.insightIcon{width:38px;height:38px;border-radius:12px}.insightIcon svg{width:21px;height:21px}.insightTile strong,.insightConsult strong{font-size:13px}.insightTile small,.insightConsult small{font-size:11px}.insightConsult{gap:10px;min-height:76px;padding:13px;border-radius:16px}.insightConsult .insightIcon{flex-basis:40px;width:40px;height:40px}}
+@media(prefers-reduced-motion:reduce){.feelingCard,.insightsLink{transition:none}.feelingCard:hover,.insightsLink:hover{transform:none}}

@@ -5,6 +5,7 @@ import { useRegion } from "@/context/region.context";
 import { Wrap, Label, Dot } from "./Shared";
 import { Check } from "./ui";
 import { getPrice, markerCount, type ShopTest } from "@/lib/shop-data";
+import { doctorListingHref } from "@/lib/care-links";
 
 /* Generic product page for catalog tests (the CBC keeps its bespoke long-form page). Type on the site
    system since 2026-09-17: t-h1 title, t-lead description, t-price, chips, the green primary for the one
@@ -64,6 +65,7 @@ export function TestPage({ test }: { test: ShopTest }) {
               >
                 Browse all tests
               </a>
+              {country === "India" && <a href={doctorListingHref()} className="btn-secondary px-7 py-4 text-[16px]">Discuss this test with a doctor</a>}
             </div>
             <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 t-caption text-ink-2">
               {(sourced ? [test.sample, test.reportsIn ? `Reports in ${test.reportsIn}` : undefined].filter(Boolean) : imaging

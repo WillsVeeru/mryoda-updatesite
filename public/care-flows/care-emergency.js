@@ -6,6 +6,9 @@
   if (!root || page > 8) return;
   const searchPage = page === 0 || page === 1;
   const bookingPage = page >= 2 && page <= 6;
+  // Existing appointment and confirmation screens are read-only records.
+  // The emergency notice and booking block belong only to search and new booking.
+  if (!searchPage && !bookingPage) return;
   const notesEmergencyKey = 'mryoda:care-notes-emergency';
   if (page === 5 || page === 6) {
     try { if (sessionStorage.getItem(notesEmergencyKey) === '1') { location.replace('appointment-booking.html'); return; } } catch { /* The appointment page still checks notes before continuing. */ }
@@ -53,7 +56,7 @@
       hint = document.createElement('p');
       hint.id = 'careNotesRequired';
       hint.className = 'care-notes-required';
-      hint.textContent = 'Enter your symptoms or concern to continue.';
+      hint.textContent = 'Enter your symptoms, concern, or what you want reviewed in your report to continue.';
       field.closest('label').after(hint);
       field.setAttribute('aria-describedby', hint.id);
     }
@@ -92,7 +95,7 @@
       if (hero && hero.nextElementSibling !== notice) hero.after(notice);
     }
     notice.setAttribute('role', active ? 'alert' : 'note');
-    notice.innerHTML = `<strong>${active ? 'Seek emergency care now' : 'Chest pain, breathlessness or stroke signs?'}</strong><p>${active ? api.emergencyMessage : 'Face drooping, arm weakness or slurred speech may be stroke signs. Call 108 or go to the nearest emergency department. Do not wait for an online appointment.'}</p><a class="btn" href="tel:108">Call 108</a>${active ? '<a href="find-doctors.html#home-search" data-care-different-concern>Browse specialties for a different concern</a>' + (searchPage ? '<p>Or edit your search and select Find doctors.</p>' : '') : ''}`;
+    notice.innerHTML = `<strong>${active ? 'Seek emergency care now' : 'Chest pain, breathlessness or stroke signs?'}</strong><p>${active ? api.emergencyMessage : 'Face drooping, arm weakness or slurred speech may be stroke signs. Call 108 or go to the nearest emergency department. Do not wait for an online appointment.'}</p><a class="btn" href="tel:108">Call 108</a>${active ? '<a href="/find-doctors/#specialties-heading" data-care-different-concern>Browse specialties for a different concern</a>' + (searchPage ? '<p>Or edit your search and select Find doctors.</p>' : '') : ''}`;
     if (bookingPage) {
       if (active || cleared) {
         if (screen.open) screen.close();

@@ -127,8 +127,10 @@ type NavItem = { href: string; label: string; icon: React.ReactNode; iconOn: Rea
 const NAV: NavItem[] = [
   { href: MY_HEALTH_HREF, label: "My Health", icon: <IconHealthOn />, iconOn: <IconHealthOn />, exact: true },
   { href: "/account", label: "Profile", icon: <IconProfile />, iconOn: <IconProfileOn />, exact: true },
-  { href: "/account/orders", label: "Orders", icon: <IconOrders />, iconOn: <IconOrdersOn /> },
+  { href: "/account/orders", label: "Orders", icon: <IconOrders />, iconOn: <IconOrdersOn />, exact: true },
   { href: "/account/appointments", label: "Appointments", icon: <IconAppointments />, iconOn: <IconAppointments />, india: true },
+  { href: "/account/prescriptions", label: "Prescriptions", icon: <IconReports />, iconOn: <IconReportsOn />, india: true },
+  { href: "/account/orders/medicines", label: "Medicine orders", icon: <IconOrders />, iconOn: <IconOrdersOn />, india: true },
   { href: "/account/longevity", label: "Longevity", icon: <IconLongevity />, iconOn: <IconLongevityOn />, india: true },
   { href: "/account/reports", label: "Reports", icon: <IconReports />, iconOn: <IconReportsOn /> },
   { href: "/account/transactions", label: "Payments", icon: <IconPayments />, iconOn: <IconPaymentsOn /> },
@@ -139,6 +141,7 @@ const NAV: NavItem[] = [
 /* per-route chat assistant copy */
 const CHAT: Record<string, { summary: string; question: string; answer: string }> = {
   "/account/appointments": { summary: "Manage your consultations and your family’s appointments.", question: "How do I book an appointment?", answer: "Find your specialist, choose a convenient slot and attend your consultation." },
+  "/account/prescriptions": { summary: "Prescription documents from completed consultations appear here.", question: "When can I view a prescription?", answer: "Open a completed consultation to view its clinician-issued prescription when available. The current prototype displays sample records only." },
   "/account/orders/medicines": { summary: "Track deliveries, view invoices and reorder your medicines.", question: "Where are my medicine orders?", answer: "Your medicines will show up here once you place an order. Open an order to view its delivery updates and invoice." },
   "/account/myhealth": { summary: "This is your My Health overview — your membership, your included testing visits and where your results are.", question: "How do I book my included visit?", answer: "Tap Book visit. Choose who it is for, home collection or a centre, and a slot. There is nothing to pay: the visit is part of your Premium Membership. It then shows under Orders, and your results land in Reports." },
   "/account/myhealth/visit-2": { summary: "This is your visit 2 plan: a test for each result visit 1 found outside the range. Keep, remove or add tests before you book.", question: "Do I have to book every test?", answer: "No. Untick any parameter or remove a whole test, add it back any time, and add other tests if you like. Your ₹1,000 membership benefit applies to the recheck tests; the summary shows how far your selection is from it. How amounts above ₹1,000 are charged is still being confirmed, and you see it again before you pay." },

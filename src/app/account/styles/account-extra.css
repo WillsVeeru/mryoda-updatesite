@@ -32,6 +32,7 @@
 .mh[data-theme="light"].mh-appointments { background: #f4f7f3; }
 .mh[data-theme="light"].mh-test-orders { background: #f4f7f3; }
 .mh[data-theme="light"].mh-medicine-orders { background: #f4f7f3; }
+.mh .prescription-view-link { color: #103e2a; }
 
 /* left sidebar nav */
 .mh .acc-nav { position: sticky; top: calc(var(--site-nav-h, 76px) + 16px); display: flex; flex-direction: column; gap: 3px; padding: 10px; background: var(--card); border: 1px solid var(--hair); border-radius: var(--r-lg); box-shadow: var(--elev-1); transition: top .32s cubic-bezier(.22, .7, .3, 1); }

@@ -106,7 +106,6 @@ try {
     // Recovery must require an explicit non-empty search, not clearing the field.
     await page.goto(base + '/find-doctors/', { waitUntil: 'domcontentloaded' });
     const search = 'input[aria-label="Search symptoms, conditions, doctors, tests or medicines"]';
-    await page.waitForFunction(() => document.querySelector('iframe')?.contentDocument?.querySelector('.hero-home')?.style.display === 'none');
     await page.waitForSelector(search);
     await page.$eval(search, el => el.focus());
     await page.keyboard.press('Enter');
@@ -114,13 +113,13 @@ try {
     await page.type(search, 'fever'); await page.keyboard.press('Enter');
     await page.waitForFunction(() => sessionStorage.getItem('mryoda:care-emergency') === null);
     assert.equal(await page.evaluate(() => sessionStorage.getItem('mryoda:care-screened')), null);
-    // Verify parent and embedded document see the same cleared state.
-    await page.waitForFunction(() => document.querySelector('iframe')?.contentDocument?.querySelector('#careEmergencyNotice')?.getAttribute('role') === 'note');
+    // Verify the embedded booking document sees the same cleared state.
     await page.goto(`${base}/find-doctors/flow/?step=appointment-booking.html`, { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => document.querySelector('iframe')?.contentWindow?.location.pathname.endsWith('/appointment-booking.html'));
     const pendingFrame = page.frames().find(frame => frame.url().endsWith('/appointment-booking.html'));
     assert.ok(pendingFrame);
     await pendingFrame.waitForSelector('[data-care-screen="no"]');
+    assert.equal(await pendingFrame.$eval('#careEmergencyNotice', notice => notice.getAttribute('role')), 'note');
     assert.equal(await pendingFrame.$eval('main', el => el.hidden && el.inert), true);
     await pendingFrame.click('[data-care-screen="no"]');
     await page.waitForFunction(() => !!document.querySelector('iframe')?.contentDocument?.querySelector('main textarea'));
@@ -152,7 +151,6 @@ try {
     }
     await page.evaluate(() => sessionStorage.setItem('mryoda:care-screened', '1'));
     await page.goto(base + '/find-doctors/', { waitUntil: 'domcontentloaded' });
-    await page.waitForFunction(() => document.querySelector('iframe')?.contentDocument?.querySelector('.hero-home')?.style.display === 'none');
     await page.waitForFunction(() => !!document.querySelector('a[href*="Cardiology"]'));
     const heroHref = await page.evaluate(() => [...document.querySelectorAll('a[href*="Cardiology"]')].find(link => link.textContent.includes('Cardiology'))?.href);
     assert.ok(heroHref?.includes('screen%3D1'), heroHref);
@@ -163,13 +161,13 @@ try {
     await page.evaluate(() => window.MryodaCareSearch?.setEmergencyActive?.(true) || sessionStorage.setItem('mryoda:care-emergency', '1'));
     await page.goto(base + '/find-doctors/', { waitUntil: 'domcontentloaded' });
     await page.reload({ waitUntil: 'domcontentloaded' });
-    await page.waitForSelector('[data-care-emergency-notice] a[href*="#home-search"]');
-    await page.waitForFunction(() => document.querySelector('iframe#home-search')?.contentDocument?.querySelector('.hero-home')?.style.display === 'none');
-    assert.equal(await page.$eval('[data-care-emergency-notice] a[href*="#home-search"]', el => el.textContent.includes('Browse specialties')), true, 'Emergency state must offer a clear different-concern route after refresh');
-    await page.$eval('[data-care-emergency-notice] a[href*="#home-search"]', link => link.click());
-    await page.waitForFunction(() => location.pathname === '/find-doctors/' && location.hash === '#home-search' && sessionStorage.getItem('mryoda:care-emergency') === null && !!document.querySelector('iframe#home-search')?.contentDocument?.querySelector('#home-search [data-spec="Cardiology"]'));
-    assert.equal(await page.$eval('iframe#home-search', el => getComputedStyle(el).display !== 'none'), true, 'Version 1 specialty choices must become visible for a different concern');
-    await page.$eval('iframe#home-search', el => el.contentDocument.querySelector('#home-search [data-spec="Cardiology"]').click());
+    await page.waitForSelector('[data-care-emergency-notice] a[href*="#specialties-heading"]');
+    assert.equal(await page.$eval('[data-care-emergency-notice] a[href*="#specialties-heading"]', el => el.textContent.includes('Browse specialties')), true, 'Emergency state must offer a clear different-concern route after refresh');
+    await page.$eval('[data-care-emergency-notice] a[href*="#specialties-heading"]', link => link.click());
+    await page.waitForFunction(() => location.pathname === '/find-doctors/' && location.hash === '#specialties-heading' && sessionStorage.getItem('mryoda:care-emergency') === null && !!document.querySelector('#specialties-heading'));
+    assert.equal(await page.$eval('#specialties-heading', el => !el.closest('[hidden]')), true, 'V2 specialty choices must become visible for a different concern');
+    const recoveredCard = await page.evaluate(() => [...document.querySelectorAll('a[href*="Cardiology"]')].find(link => link.textContent.includes('Cardiology'))?.href);
+    await page.goto(recoveredCard, { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => document.querySelector('iframe')?.contentDocument?.querySelector('.care-emergency-screen')?.open);
     assert.equal(await page.$eval('iframe', frame => frame.contentDocument.querySelector('main').hidden), true, 'New specialty entry must ask the safety question again');
     await page.goto(base + '/care-flows/doctor-listing.html?specialty=Cardiology', { waitUntil: 'domcontentloaded' });
@@ -177,8 +175,9 @@ try {
     await page.reload({ waitUntil: 'domcontentloaded' });
     await page.waitForSelector('[data-care-different-concern]');
     await page.click('[data-care-different-concern]');
-    await page.waitForFunction(() => location.pathname.endsWith('/find-doctors.html') && sessionStorage.getItem('mryoda:care-emergency') === null);
-    assert.equal(await page.$eval('#home-search', el => !el.hidden), true, 'Standalone recovery must show specialty choices');
+    await page.waitForFunction(() => location.pathname === '/find-doctors/' && sessionStorage.getItem('mryoda:care-emergency') === null);
+    await page.waitForSelector('#specialties-heading');
+    assert.equal(await page.$eval('#specialties-heading', el => !el.closest('[hidden]')), true, 'Standalone recovery must show specialty choices');
     await page.evaluate(() => sessionStorage.setItem('mryoda:care-screened', '1'));
     await page.goto(base + '/care-flows/appointment-booking.html', { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('main textarea');

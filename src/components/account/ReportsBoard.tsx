@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRegion } from "@/context/region.context";
 import { AcIcon } from "./AcIcon";
+import { doctorListingHref } from "@/lib/care-links";
 
 /* ---------------- tabs / data ---------------- */
 const TABS = [
@@ -14,7 +15,7 @@ const TABS = [
 type TabKey = (typeof TABS)[number]["key"];
 
 const FAMILY = [
-  { id: "you", name: "You", initials: "SH", tone: "blue", formal: "Ms. SHALINI HEGDE", ageGender: "31 Y 4 M 12 D / FEMALE", avatar: "/images/profile2.png" },
+  { id: "you", name: "You", initials: "AK", tone: "blue", formal: "Mr. ARJUN KUMAR", ageGender: "34 Y / MALE", avatar: "/images/profile2.png" },
   { id: "priya", name: "Ananya Rao", initials: "AR", tone: "pink", formal: "Ms. ANANYA RAO", ageGender: "28 Y 2 M 0 D / FEMALE", avatar: "" },
   { id: "venkata", name: "Mahesh Rao", initials: "MR", tone: "green", formal: "Mr. MAHESH RAO", ageGender: "58 Y 6 M 9 D / MALE", avatar: "" },
   { id: "lakshmi", name: "Kamala Rao", initials: "KR", tone: "amber", formal: "Mrs. KAMALA RAO", ageGender: "54 Y 1 M 21 D / FEMALE", avatar: "" },
@@ -26,6 +27,40 @@ const MEMBER: Record<string, Member> = Object.fromEntries(FAMILY.map((f) => [f.i
 
 type Status = "optimal" | "low" | "borderline" | "high" | "highrisk";
 type Metric = { label: string; value: string; unit: string; status: Status; range: string };
+
+// Prototype routing for the sample reports only. Clinical routing needs Praveen's approved map.
+function demoSpecialtyForMetric(label: string): string {
+  if (/cholesterol|triglycerides|cardio risk|lp\(a\)/i.test(label)) return "Cardiology";
+  if (/hba1c|thyroid|tsh|free t4/i.test(label)) return "Endocrinology";
+  if (/\balt\b|\bast\b|bilirubin/i.test(label)) return "Hepatology";
+  if (/bone density/i.test(label)) return "Orthopaedics";
+  return "General Physician";
+}
+function demoSpecialtyForReport(report: Report): string {
+  if (/cardio|lipid|cholesterol/i.test(report.title)) return "Cardiology";
+  if (/thyroid|hba1c/i.test(report.title)) return "Endocrinology";
+  if (/liver/i.test(report.title)) return "Hepatology";
+  if (/kidney|renal/i.test(report.title)) return "Nephrology";
+  if (/iron|blood count/i.test(report.title)) return "Haematology";
+  return "General Physician";
+}
+
+function rememberCareReportReferral(report: Report) {
+  const owner = MEMBER[report.owner];
+  if (!owner) return;
+  const visitReports = Object.values(DATA).flat().filter((item) => item.owner === report.owner && item.date === report.date);
+  sessionStorage.setItem("mryoda:care-report-referral", JSON.stringify({
+    createdAt: Date.now(),
+    patientId: report.owner === "you" ? "self" : `report-${report.owner}`,
+    name: report.owner === "you" ? "Arjun Kumar" : owner.name,
+    age: Number.parseInt(owner.ageGender, 10),
+    relation: report.owner === "you" ? "Self" : "Family member",
+    mrn: report.mrn,
+    date: report.date,
+    selectedReportId: report.id,
+    reports: visitReports.map((item) => ({ id: item.id, name: item.title, specialty: demoSpecialtyForReport(item) })),
+  }));
+}
 
 // full A4 report document
 type Finding = { label?: string; text: string };
@@ -970,6 +1005,7 @@ export default function ReportsBoard() {
                         </span>
                       </button>
                       <button type="button" className="rp-test-dl" aria-label={`Download ${r.title}`} title="Download this report" onClick={() => downloadOne(r)}><DlIc /></button>
+                      {country === "India" && <a href={doctorListingHref(demoSpecialtyForReport(r))} onClick={() => rememberCareReportReferral(r)} className="rp-specialty-link" aria-label={`Browse ${demoSpecialtyForReport(r)} doctors for ${r.title}`}>{demoSpecialtyForReport(r)}</a>}
                     </li>
                   ))}
                 </ul>
@@ -1026,6 +1062,14 @@ export default function ReportsBoard() {
                 <button type="button" className="rv-close" ref={closeRef} onClick={() => setOpen(null)} aria-label="Close report"><XIc /></button>
               </div>
             </div>
+            {country === "India" && <div className="flex flex-wrap items-center gap-2 border-b border-[#dce8dd] bg-[#f4faf3] px-5 py-3 text-xs text-[#173d2c]" role="note">
+              <strong className="mr-1">Related specialty</strong>
+              <a href={doctorListingHref(demoSpecialtyForReport(open))} onClick={() => rememberCareReportReferral(open)} className="rounded-full border border-[#b9d8bf] bg-white px-3 py-1.5 font-semibold text-[#176b36] hover:bg-[#e9f5e9]">{demoSpecialtyForReport(open)}</a>
+              {open.metrics.filter((metric) => metric.status !== "optimal").map((metric, index) => {
+                const specialty = demoSpecialtyForMetric(metric.label);
+                return <a key={`${metric.label}-${index}`} href={doctorListingHref(specialty)} onClick={() => rememberCareReportReferral(open)} className="rounded-full border border-[#b9d8bf] bg-white px-3 py-1.5 font-semibold text-[#176b36] hover:bg-[#e9f5e9]">{metric.label} → {specialty}</a>;
+              })}
+            </div>}
             <div className="rv-scroll">
               <A4Report r={open} owner={openOwner} />
             </div>

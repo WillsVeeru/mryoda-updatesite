@@ -32,6 +32,6 @@ export function CareEmergencyNotice({ active, canSearch = false }: { active: boo
     <p className="font-semibold">{active ? "Seek emergency care now" : "Chest pain, breathlessness or stroke signs?"}</p>
     <p className="mt-1 text-sm">{active ? careSearch.emergencyMessage : "Face drooping, arm weakness or slurred speech may be stroke signs. Call 108 or go to the nearest emergency department. Do not wait for an online appointment."}</p>
     <a className="mt-3 inline-block rounded-full bg-red-800 px-5 py-2 font-semibold text-white" href="tel:108">Call 108</a>
-    {active && <div className="mt-3 flex flex-wrap items-center gap-4 text-sm"><a href="/find-doctors/#home-search" onClick={startDifferentConcern} className="font-semibold underline">Browse specialties for a different concern</a>{canSearch && <span>Or edit your search above and select Find care.</span>}</div>}
+    {active && <div className="mt-3 flex flex-wrap items-center gap-4 text-sm"><a href="/find-doctors/#specialties-heading" onClick={startDifferentConcern} className="font-semibold underline">Browse specialties for a different concern</a>{canSearch && <span>Or edit your search above and select Find care.</span>}</div>}
   </aside></Wrap>;
 }

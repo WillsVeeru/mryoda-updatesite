@@ -6,6 +6,7 @@ import { ArrowRight, Check } from "./ui";
 import { useRegion } from "@/context/region.context";
 import { TESTS, getPrice } from "@/lib/shop-data";
 import type { SeoTestData } from "@/lib/seo-tests";
+import { doctorListingHref } from "@/lib/care-links";
 
 /* ============================================================
    SEO test landing page (/tests/vitamin-d-test etc.): a stat-led
@@ -25,6 +26,7 @@ const STEPS: readonly [string, string][] = [
 
 /* ---------- Hero: deep emerald band, the stat line as the headline ---------- */
 function Hero({ data, bookHref }: { data: SeoTestData; bookHref: string }) {
+  const { country } = useRegion();
   return (
     <section className="relative overflow-hidden bg-[linear-gradient(160deg,#123527_0%,#0A1F16_100%)] py-[128px] text-white max-[900px]:py-[96px] max-[600px]:py-[72px]">
       {/* soft brand glow, top-right */}
@@ -58,6 +60,7 @@ function Hero({ data, bookHref }: { data: SeoTestData; bookHref: string }) {
               Explore all tests
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
             </a>
+            {country === "India" && <a href={doctorListingHref()} className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3.5 font-15 font-semibold text-white transition-colors hover:border-white/50">Discuss with a doctor <ArrowRight className="h-4 w-4" /></a>}
           </div>
           <div className="mt-10 flex flex-wrap gap-x-7 gap-y-3">
             {TRUST.map((t) => (

@@ -37,9 +37,11 @@ const NAV: readonly [string, string][] = [
   ["/yodaara", "Yodaara"],
   ["/longevity", "Longevity"], // India only (hiddenInRegion)
   ["/myhealth", "My Health"],
-  ["/find-doctors", "Doctor on Call"],
-  ["/epharmacy", "Pharmacy"],
+  ["/find-doctors", "Consult a doctor"],
+  ["/epharmacy", "Medicines"],
 ];
+const TEST_NAV = NAV.filter(([href]) => !["/myhealth", "/find-doctors", "/epharmacy"].includes(href));
+const CARE_NAV = NAV.filter(([href]) => href === "/find-doctors" || href === "/epharmacy");
 const SUBNAV: readonly [string, string][] = [
   ["#overview", "Overview"],
   ["#tested", "What's measured"],
@@ -57,7 +59,32 @@ function isNavActive(norm: string, href: string): boolean {
   if (href === "/yodaara") return norm === "/yodaara" || norm.startsWith("/yodaara/");
   if (href === "/longevity") return norm === "/longevity" || norm.startsWith("/longevity/");
   if (href === "/what-we-test") return norm === "/what-we-test" || norm.startsWith("/what-we-test/");
+  if (href === "/find-doctors") return norm === "/find-doctors" || norm.startsWith("/find-doctors/");
+  if (href === "/epharmacy") return norm === "/epharmacy" || norm.startsWith("/epharmacy/");
+  if (href === "/myhealth") return norm === "/myhealth" || norm.startsWith("/account/myhealth");
   return norm === href;
+}
+
+function HeaderNavGroup({ title, items, norm, clear }: { title: string; items: readonly [string, string][]; norm: string; clear: boolean }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const active = items.some(([href]) => isNavActive(norm, href));
+  useEffect(() => {
+    if (!open) return;
+    const closeOutside = (event: PointerEvent) => { if (!ref.current?.contains(event.target as Node)) setOpen(false); };
+    const closeEscape = (event: KeyboardEvent) => { if (event.key === "Escape") { setOpen(false); ref.current?.querySelector("button")?.focus(); } };
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("keydown", closeEscape);
+    return () => { document.removeEventListener("pointerdown", closeOutside); document.removeEventListener("keydown", closeEscape); };
+  }, [open]);
+  return <div ref={ref} className="relative">
+    <button type="button" aria-expanded={open} aria-haspopup="true" onClick={() => setOpen(value => !value)} className={`relative flex items-center gap-1 whitespace-nowrap px-2.5 py-2 text-[14px] font-medium transition-colors max-[1340px]:px-2 max-[1340px]:text-[13.5px] after:absolute after:bottom-[3px] after:left-1/2 after:h-[2px] after:w-[calc(100%-20px)] after:-translate-x-1/2 after:rounded-full after:bg-brand after:content-[''] ${active || open ? "after:opacity-100" : "after:opacity-0 hover:after:opacity-100"} ${clear ? "text-white/90 hover:text-white" : "text-[#586159] hover:text-[#0a1712]"}`}>
+      {title}<Chevron className={`h-3.5 w-3.5 transition-transform ${open ? "rotate-180" : ""}`} />
+    </button>
+    {open && <div className="absolute left-0 top-[calc(100%+10px)] z-[90] min-w-[240px] rounded-[18px] border border-[#dfebe2] bg-white p-2 shadow-[0_18px_50px_#0a171226]" aria-label={`${title} links`}>
+      {items.map(([href, label]) => <a key={href} href={href} onClick={() => setOpen(false)} aria-current={isNavActive(norm, href) ? "page" : undefined} className={`block rounded-xl px-4 py-3 text-sm font-medium transition-colors hover:bg-[#edf7ef] ${isNavActive(norm, href) ? "bg-[#edf7ef] text-[#187a39]" : "text-[#173d2c]"}`}>{label}</a>)}
+    </div>}
+  </div>;
 }
 
 /* true once the viewport's bottom edge is within `px` of the page's end: the FAQ block and the
@@ -383,25 +410,18 @@ function MenuDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
         </div>
 
         <div className="min-h-0 flex-1 overflow-y-auto px-7 pb-7 max-[600px]:px-5">
-          {/* explore — the full page list, large */}
-          <p className="pt-3 text-[15px] text-white/60">Explore</p>
-          <nav className="mt-1.5">
-            {NAV.filter(([h]) => !hiddenInRegion(h, country)).map(([h, t]) => {
-              const isActive = isNavActive(norm, h);
-              return (
-                <a
-                  key={t}
-                  href={h}
-                  onClick={onClose}
-                  aria-current={isActive ? "page" : undefined}
-                  className={`flex w-max items-center gap-2.5 py-[7px] text-[30px] font-semibold leading-[1.15] tracking-[-.02em] transition-opacity hover:opacity-70 max-[600px]:text-[26px] ${
-                    isActive ? "text-brand-bright" : "text-white"
-                  }`}
-                >
-                  {t}
-                </a>
-              );
+          <nav aria-label="Main menu" className="space-y-6 pt-3">
+            {([{ title: "Tests", items: TEST_NAV }, { title: "Care", items: CARE_NAV }] as const).map(group => {
+              const links = group.items.filter(([href]) => !hiddenInRegion(href, country));
+              if (!links.length) return null;
+              return <div key={group.title}>
+                <h2 className="mb-2 text-[15px] font-medium text-white/60">{group.title}</h2>
+                <div className="grid gap-1">
+                  {links.map(([href, label]) => <a key={href} href={href} onClick={onClose} aria-current={isNavActive(norm, href) ? "page" : undefined} className={`w-fit rounded-lg py-1.5 text-[25px] font-semibold leading-[1.2] tracking-[-.02em] transition-opacity hover:opacity-70 max-[600px]:text-[22px] ${isNavActive(norm, href) ? "text-brand-bright" : "text-white"}`}>{label}</a>)}
+                </div>
+              </div>;
             })}
+            <a href="/myhealth" onClick={onClose} aria-current={isNavActive(norm, "/myhealth") ? "page" : undefined} className={`block w-fit rounded-lg py-1.5 text-[25px] font-semibold leading-[1.2] tracking-[-.02em] transition-opacity hover:opacity-70 max-[600px]:text-[22px] ${isNavActive(norm, "/myhealth") ? "text-brand-bright" : "text-white"}`}>My Health</a>
           </nav>
 
           {/* location — region, then the active region's cities */}
@@ -746,21 +766,9 @@ export function Header() {
                   centred under the label (user, 2026-09-17: "clean rounded green underline ... instead
                   of rounded pill"); the pills went */}
               <nav className="site-header-links flex shrink-0 gap-0.5 ml-1.5 items-center">
-                {NAV.filter(([h]) => !hiddenInRegion(h, country)).map(([h, t]) => {
-                  const active = isNavActive(norm, h);
-                  return (
-                    <a
-                      key={t}
-                      href={h}
-                      aria-current={active ? "page" : undefined}
-                      className={`whitespace-nowrap px-2.5 py-2 text-[14px] font-medium transition-colors max-[1340px]:px-2 max-[1340px]:text-[13.5px] relative after:absolute after:bottom-[3px] after:left-1/2 after:h-[2px] after:w-[calc(100%-20px)] after:-translate-x-1/2 after:rounded-full after:bg-brand after:transition-[opacity,transform] after:duration-200 after:content-[''] max-[1340px]:after:w-[calc(100%-16px)] ${
-                        active ? "after:opacity-100 after:scale-x-100" : "after:opacity-0 after:scale-x-50 hover:after:opacity-100 hover:after:scale-x-100"
-                      } ${clear ? (active ? "text-white" : "text-white/85 hover:text-white") : active ? "text-[#0a1712]" : "text-[#586159] hover:text-[#0a1712]"}`}
-                    >
-                      {t}
-                    </a>
-                  );
-                })}
+                <HeaderNavGroup title="Tests" items={TEST_NAV.filter(([href]) => !hiddenInRegion(href, country))} norm={norm} clear={clear} />
+                {CARE_NAV.some(([href]) => !hiddenInRegion(href, country)) && <HeaderNavGroup title="Care" items={CARE_NAV.filter(([href]) => !hiddenInRegion(href, country))} norm={norm} clear={clear} />}
+                <a href="/myhealth" aria-current={isNavActive(norm, "/myhealth") ? "page" : undefined} className={`relative whitespace-nowrap px-2.5 py-2 text-[14px] font-medium transition-colors max-[1340px]:px-2 max-[1340px]:text-[13.5px] after:absolute after:bottom-[3px] after:left-1/2 after:h-[2px] after:w-[calc(100%-20px)] after:-translate-x-1/2 after:rounded-full after:bg-brand after:content-[''] ${isNavActive(norm, "/myhealth") ? "after:opacity-100" : "after:opacity-0 hover:after:opacity-100"} ${clear ? "text-white/90 hover:text-white" : "text-[#586159] hover:text-[#0a1712]"}`}>My Health</a>
               </nav>
               <div className="flex-1" />
               <div className="site-header-actions flex shrink-0 items-center gap-2 max-[380px]:gap-0.5">

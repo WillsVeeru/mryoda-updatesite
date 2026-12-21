@@ -7,6 +7,7 @@ import { Check, ArrowRight } from "./ui";
 import Reveal from "./Reveal";
 import { medmatchPrice, type PgxTest, PGX_CATALOG_TESTS } from "@/lib/medmatch-data";
 import { geneticSample, sampleNoteFor } from "@/lib/region-features";
+import { doctorListingHref } from "@/lib/care-links";
 
 /* Detail page for a single MedMatch PGx panel, in the light pastel-medical
    MedMatch style. Reached from the /medmatch test menu "View details" button. */
@@ -67,6 +68,7 @@ export function MedTestPage({ test }: { test: PgxTest }) {
                 >
                   See all panels
                 </a>
+                {country === "India" && <a href={doctorListingHref()} className="rounded-full border border-[#123527]/20 bg-white/60 px-7 py-4 font-16 font-semibold text-[#123527] transition-colors hover:bg-white/90">Discuss with a doctor</a>}
               </div>
               <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 font-13 font-semibold text-[#123527]/70">
                 {["Physician authorized and reviewed", "Encrypted, private results", country === "India" ? "Prepaid home kit" : "HSA / FSA eligible"].map((t) => (

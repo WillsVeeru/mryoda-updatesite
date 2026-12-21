@@ -2,9 +2,10 @@
 window.addEventListener('load',()=>setTimeout(()=>{
  const params=new URLSearchParams(location.search),id=params.get('id');
  const card=[...document.querySelectorAll('#list article[data-appointment-id]')].find(item=>item.dataset.appointmentId===id);
- const back='my-appointments.html'+(params.get('site-account')==='1'?'?site-account=1':'');
+ const prescriptionView=params.get('prescription')==='1';
+ const back=prescriptionView?'/account/prescriptions/':'my-appointments.html'+(params.get('site-account')==='1'?'?site-account=1':'');
  const layout=document.createElement('div');layout.className='wrap section appointment-details-page mh';
- layout.innerHTML='<div class="medicine-track-heading appointment-details-heading"><a class="medicine-track-back" href="'+back+'" aria-label="Back to appointments" title="Back to appointments"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="appointment-details-heading-copy"><h1 class="pg-title">Appointment details</h1><p>View your consultation status, booking details, and appointment actions.</p></div></div>';
+ layout.innerHTML='<div class="medicine-track-heading appointment-details-heading"><a class="medicine-track-back" href="'+back+'" '+(prescriptionView?'target="_top"':'')+' aria-label="Back to '+(prescriptionView?'prescriptions':'appointments')+'" title="Back to '+(prescriptionView?'prescriptions':'appointments')+'"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="appointment-details-heading-copy"><h1 class="pg-title">Appointment details</h1><p>View your consultation status, booking details, and appointment actions.</p></div></div>';
  if(!card){layout.insertAdjacentHTML('beforeend','<section class="card appointment-not-found"><h2>Appointment not found</h2><p>Return to your appointments to select a booking.</p></section>');root.replaceChildren(layout);return}
  const booking=[...records,...appointmentHistory()].find(item=>item.id===id),provider=doctors.find(item=>item.id===Number(booking.doctorId));
  const el=(className,html='')=>{const node=document.createElement('section');node.className=className;node.innerHTML=html;return node};
@@ -61,4 +62,5 @@ window.addEventListener('load',()=>setTimeout(()=>{
   });recentSection.append(recentList);content.append(recentSection);
  }
  root.replaceChildren(layout);
+ if(params.get('prescription')==='1' && canViewPrescription(booking)) setTimeout(()=>showDemoPrescription(id),0);
 },0));

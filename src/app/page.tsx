@@ -1,6 +1,7 @@
 import { MembershipPage } from "@/components/marketing/usa/MembershipPage";
 import { ExploreTesting } from "@/components/marketing/Home";
 import { PathwaysGate } from "@/components/marketing/usa/gates";
+import { HomeCareSearch, HomeCareSection } from "@/components/marketing/HomeCareEntry";
 /* loaded with the page, not after it (16 Oct: the deferred chunk left the section missing in a browser) */
 import { HowItWorksHome as HowItWorksPinned } from "@/components/marketing/usa/Home";
 
@@ -19,6 +20,8 @@ export default function HomePage() {
   return (
     <main data-canvas="white">
       <MembershipPage
+        afterHero={<HomeCareSearch />}
+        afterMemberships={<HomeCareSection />}
         pathways={
           <PathwaysGate>
             <ExploreTesting />

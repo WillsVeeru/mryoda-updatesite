@@ -98,7 +98,7 @@ export default function OrdersBoard() {
     return (
       <div className="empty">
         <span className="empty-ic"><Sym n="receipt_long" /></span>
-        <p className="empty-t">No orders yet</p>
+        <p className="empty-t">No test orders yet</p>
         <p className="empty-s">When you book a test it&apos;ll show up here, with live status from booking to report-ready.</p>
         <a className="btn-primary" href="/shop-tests"><Sym n="shopping_bag" />Browse tests</a>
       </div>
@@ -109,7 +109,7 @@ export default function OrdersBoard() {
     <>
       <div className="pg-head">
         <div>
-          <h1 className="pg-title">Your orders</h1>
+          <h1 className="pg-title">Test orders</h1>
           <p className="pg-sub">Every test you&apos;ve booked, with live collection and report status.</p>
         </div>
       </div>
