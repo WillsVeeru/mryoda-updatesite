@@ -239,3 +239,8 @@
 .page .insightsCopy .kicker,.page .closing .kicker{color:#b9eec2}
 .page .specialtyCard,.page .dayCard,.page .resultCard{background:#f3f6f3}
 .page .specialtyCard:hover,.page .feelingCard:hover,.page .dayCard:hover,.page .resultCard:hover{background:#eaf2ec}
+.specialtyCard{transition:background .2s ease,box-shadow .2s ease,transform .2s ease}
+.specialtyCard:hover,.specialtyCard:focus-visible{box-shadow:0 16px 32px rgba(23,61,44,.14)}
+.specialtyCard .cardTop>svg{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.specialtyCard:hover .cardTop>svg,.specialtyCard:focus-visible .cardTop>svg{transform:scale(1.1) rotate(4deg)}
+@media(prefers-reduced-motion:reduce){.specialtyCard .cardTop>svg{transition:none}.specialtyCard:hover .cardTop>svg,.specialtyCard:focus-visible .cardTop>svg{transform:none}}

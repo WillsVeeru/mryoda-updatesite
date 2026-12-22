@@ -82,7 +82,7 @@ function HeaderNavGroup({ title, items, norm, clear }: { title: string; items: r
       {title}<Chevron className={`h-3.5 w-3.5 transition-transform ${open ? "rotate-180" : ""}`} />
     </button>
     {open && <div className="absolute left-0 top-[calc(100%+10px)] z-[90] min-w-[240px] rounded-[18px] border border-[#dfebe2] bg-white p-2 shadow-[0_18px_50px_#0a171226]" aria-label={`${title} links`}>
-      {items.map(([href, label]) => <a key={href} href={href} onClick={() => setOpen(false)} aria-current={isNavActive(norm, href) ? "page" : undefined} className={`block rounded-xl px-4 py-3 text-sm font-medium transition-colors hover:bg-[#edf7ef] ${isNavActive(norm, href) ? "bg-[#edf7ef] text-[#187a39]" : "text-[#173d2c]"}`}>{label}</a>)}
+      {items.map(([href, label]) => <a key={href} href={href} onClick={() => setOpen(false)} aria-current={isNavActive(norm, href) ? "page" : undefined} className={`block rounded-xl px-4 py-3 text-sm font-medium transition-[background-color,padding-left,color] duration-200 hover:bg-[#edf7ef] hover:!pl-4 ${isNavActive(norm, href) ? "bg-[#edf7ef] text-[#187a39] !pl-4" : "text-[#173d2c]"}`}>{label}</a>)}
     </div>}
   </div>;
 }
@@ -465,7 +465,7 @@ function MenuDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
             <div>
               <p className="text-[15px] text-white/60">Account</p>
               <div className="mt-2 grid gap-1">
-                {[["/account", "My account"], ["/account/appointments", "Appointments"], ["/account/orders", "Orders"], ["/account/prescriptions", "Prescriptions"], ["/account/reports", "Reports"], ["/account/addresses", "Addresses"]].map(([h, t]) => (
+                {[["/account", "My account"], ["/account/appointments", "Appointments"], ["/account/prescriptions", "Prescriptions"], ["/account/orders", "Orders"], ["/account/reports", "Reports"], ["/account/addresses", "Addresses"]].map(([h, t]) => (
                   <a key={h} href={h} onClick={onClose} className="w-max py-1 text-[16px] font-medium text-white transition-opacity hover:opacity-70">{t}</a>
                 ))}
               </div>
@@ -473,7 +473,7 @@ function MenuDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
             <div>
               <p className="text-[15px] text-white/60">Orders</p>
               <div className="mt-2 grid gap-1">
-                {[["/cart", "Your cart"], ["/account/orders/medicines", "Medicine orders"], ["/track-order", "Track an order"], ["/checkout", "Checkout"]].map(([h, t]) => (
+                {[["/account/orders/medicines", "Medicine orders"], ["/cart", "Your cart"], ["/track-order", "Track an order"], ["/checkout", "Checkout"]].map(([h, t]) => (
                   <a key={h} href={h} onClick={onClose} className="w-max py-1 text-[16px] font-medium text-white transition-opacity hover:opacity-70">{t}</a>
                 ))}
               </div>
