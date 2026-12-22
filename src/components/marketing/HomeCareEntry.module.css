@@ -44,10 +44,10 @@
   max-width: 15ch;
   margin: 0;
   color: #173d2c;
-  font-size: clamp(28px, 3vw, 43px);
-  font-weight: 600;
-  line-height: 1.12;
-  letter-spacing: -.045em;
+  font-size: clamp(28px, 3.2vw, 44px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -.04em;
 }
 
 .description {

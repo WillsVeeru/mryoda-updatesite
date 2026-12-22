@@ -465,7 +465,7 @@ function MenuDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
             <div>
               <p className="text-[15px] text-white/60">Account</p>
               <div className="mt-2 grid gap-1">
-                {[["/account", "My account"], ["/account/appointments", "Appointments"], ["/account/orders", "Orders"], ["/account/reports", "Reports"], ["/account/addresses", "Addresses"]].map(([h, t]) => (
+                {[["/account", "My account"], ["/account/appointments", "Appointments"], ["/account/orders", "Orders"], ["/account/prescriptions", "Prescriptions"], ["/account/reports", "Reports"], ["/account/addresses", "Addresses"]].map(([h, t]) => (
                   <a key={h} href={h} onClick={onClose} className="w-max py-1 text-[16px] font-medium text-white transition-opacity hover:opacity-70">{t}</a>
                 ))}
               </div>
@@ -473,7 +473,7 @@ function MenuDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
             <div>
               <p className="text-[15px] text-white/60">Orders</p>
               <div className="mt-2 grid gap-1">
-                {[["/cart", "Your cart"], ["/track-order", "Track an order"], ["/checkout", "Checkout"]].map(([h, t]) => (
+                {[["/cart", "Your cart"], ["/account/orders/medicines", "Medicine orders"], ["/track-order", "Track an order"], ["/checkout", "Checkout"]].map(([h, t]) => (
                   <a key={h} href={h} onClick={onClose} className="w-max py-1 text-[16px] font-medium text-white transition-opacity hover:opacity-70">{t}</a>
                 ))}
               </div>

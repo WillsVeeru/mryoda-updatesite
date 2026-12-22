@@ -403,6 +403,14 @@ body[data-page="4"] .split>div:first-child>.card:first-child>.btn{flex-shrink:0;
 .checkout-panel-intro{margin-bottom:24px}
 /* Consistent heading hierarchy across the booking flow. */
 /* All specialties shares the homepage card and typography treatment. */
+body[data-page="0"] .specialty-card,body[data-page="1"] .specialty-card{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;min-height:290px;padding:30px!important;border-radius:26px!important;background:#f1f5f1!important;border:1px solid #d8e2d9;box-shadow:none}
+body[data-page="0"] .specialty-card .specialty-icon,body[data-page="1"] .specialty-card .specialty-icon{width:48px;height:48px;margin:0 0 28px;border:0;background:transparent;color:#19783b;box-shadow:none}
+body[data-page="0"] .specialty-card .specialty-card-copy,body[data-page="1"] .specialty-card .specialty-card-copy{display:block;width:100%;flex:1}
+body[data-page="0"] .specialty-card h3,body[data-page="1"] .specialty-card h3{margin:0 0 8px;font-size:21px;line-height:1.3;font-weight:500;color:#2e3531}
+body[data-page="0"] .specialty-card small,body[data-page="1"] .specialty-card small{font-size:16px;line-height:1.5;font-weight:400;color:#59685d}
+body[data-page="0"] .specialty-card .specialty-card-footer,body[data-page="1"] .specialty-card .specialty-card-footer{display:flex;align-items:center;justify-content:space-between;margin-top:26px;padding-top:20px;border-top:1px solid #d7ded7;color:#56665a;font-size:16px}
+body[data-page="0"] .specialty-card .specialty-card-footer span,body[data-page="1"] .specialty-card .specialty-card-footer span{font-size:28px;line-height:1;font-weight:300}
+@media(max-width:600px){body[data-page="0"] .specialty-card,body[data-page="1"] .specialty-card{min-height:260px;padding:24px!important}}
 body[data-page="1"] main>.section{padding-top:48px!important;padding-bottom:64px!important}
 body[data-page="1"] .all-specialty-filters{padding:24px;margin-bottom:12px}
 @media(max-width:600px){body[data-page="1"] main>.section{padding-top:28px!important;padding-bottom:40px!important}body[data-page="1"] .all-specialty-filters{padding:20px;margin-bottom:8px}}
@@ -423,6 +431,14 @@ body[data-page="1"] main>.section:before{content:"";position:absolute;z-index:-1
 .all-specialty-filters>label{display:grid;gap:8px;margin:0;color:#526159;font-size:12px;font-weight:600}.all-specialty-filters .custom-select{min-width:0}.all-specialty-filters>#count{padding-bottom:12px;min-width:120px;font-size:13px;color:#718078;text-align:right}
 body[data-page="1"] #specs{gap:20px}
 body[data-page="1"] .specialty-card{min-height:168px;border:1px solid #d8e2d9;background:linear-gradient(145deg,#fff 0%,#f8faf7 48%,#F4F7F4 100%)!important;transition:transform .25s,border-color .25s,box-shadow .25s}
+body[data-page="1"] .specialty-card{border-radius:18px!important}
+body[data-page="1"] .specialty-card{display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;min-height:210px;padding:32px!important;border-radius:26px!important;background:#f1f8f2!important;border-color:#d7e7dc!important;box-shadow:none}
+body[data-page="1"] .specialty-card:hover{border-color:#8fc99e!important;box-shadow:0 16px 35px #173d2c12!important;background:#f1f8f2!important}
+body[data-page="1"] .specialty-card .specialty-icon{width:48px;height:48px;flex:0 0 48px;margin:0 0 22px;border:0;border-radius:16px;background:#fff;color:#248f45;box-shadow:0 2px 8px #173d2c12}
+body[data-page="1"] .specialty-card .specialty-card-copy{width:100%;display:flex;align-items:stretch}
+body[data-page="1"] .specialty-card .pill{display:none}
+body[data-page="1"] .specialty-card h3{font-size:24px;font-weight:600;letter-spacing:-.03em}
+body[data-page="1"] .specialty-card small{font-size:14px;font-weight:400;color:#617368}
 body[data-page="1"] .specialty-card h3{font-size:17px;line-height:1.4;letter-spacing:0}
 body[data-page="1"] .specialty-card:hover{transform:translateY(-4px);border-color:#bfcfc2;box-shadow:0 14px 34px #0d382b14}
 body[data-page="1"] .specialty-card:hover .specialty-icon{border-color:#208a37;background:#208a37;color:#fff;box-shadow:0 13px 26px #208a3730}
@@ -1035,6 +1051,20 @@ body dialog[open]:has(.prescription-preview) .prescription-actions{margin-top:-8
 body dialog:has(.prescription-preview) .prescription-actions #downloadDoctorPrescription{justify-self:auto}
 body dialog:has(.prescription-preview) .prescription-medicine-picker{grid-column:1/-1;min-width:0;margin-top:14px;padding:16px;border:1px solid #dce7df;border-radius:14px;background:#fff}
 body dialog:has(.prescription-preview) .prescription-medicine-picker h3{margin:0 0 4px}
+body dialog:has(.prescription-preview) .prescription-verification-note{display:none!important}
+body dialog:has(.prescription-preview) .prescription-record-meta{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:20px!important}
+body dialog:has(.prescription-preview) .prescription-record-meta p{padding:10px 0!important;border-bottom:1px solid #dfe8e1!important}
+body dialog:has(.prescription-preview) .prescription-record-meta p{border-bottom:0!important}
+body dialog:has(.prescription-preview) .prescription-record-meta p+p{border-left:1px solid #dfe8e1!important;padding-left:20px!important}
+body dialog:has(.prescription-preview) .prescription-record-meta p+p{border-left:0!important;padding-left:0!important}
+@media(max-width:600px){body dialog:has(.prescription-preview) .prescription-record-meta p+p{border-left:0!important;padding-left:0!important;border-top:1px solid #dfe8e1!important;padding-top:14px!important}}
+body dialog:has(.prescription-preview) .prescription-preview>hr{grid-column:1/-1!important;width:100%!important;margin:18px 0!important;border:0!important;border-top:1px solid #dfe8e1!important}
+body dialog:has(.prescription-preview) .prescription-preview>hr{display:none!important}
+body dialog:has(.prescription-preview) .prescription-preview>h3+ p + h3{grid-column:1/-1!important;margin-top:18px!important;padding-top:18px!important;border-top:1px solid #dfe8e1!important}
+body dialog:has(.prescription-preview) .prescription-preview>.prescription-medicines{grid-column:1/-1!important;margin-top:18px!important;padding-top:18px!important;border-top:1px solid #dfe8e1!important}
+body dialog:has(.prescription-preview) .prescription-preview>[data-prescription-new-list]{grid-column:1/-1!important;margin-top:18px!important;padding-top:18px!important;border-top:1px solid #dfe8e1!important}
+body dialog:has(.prescription-preview) .prescription-preview>p:nth-of-type(1){padding-bottom:18px!important;border-bottom:1px solid #dfe8e1!important}
+@media(max-width:600px){body dialog:has(.prescription-preview) .prescription-record-meta{grid-template-columns:1fr!important;gap:10px!important}}
 body dialog:has(.prescription-preview) .prescription-medicine-picker p{margin:0 0 10px;color:#708078;font-size:12px}
 body dialog:has(.prescription-preview) .prescription-medicine-picker label{display:block;margin:10px 0 5px;color:#52645a;font-size:12px;font-weight:600}
 body dialog:has(.prescription-preview) #prescriptionMedicineSearch,body dialog:has(.prescription-preview) #prescriptionMedicineInstructions{width:100%;min-height:42px;padding:9px 12px;border:1px solid #d6e1d9;border-radius:10px;background:#fff;color:#263c30;font:inherit;font-size:13px}
@@ -1049,6 +1079,13 @@ body dialog:has(.prescription-preview) #prescriptionMedicineResults button>span{
 body dialog:has(.prescription-preview) #prescriptionMedicineResults small{color:#78877e;font-size:12px;line-height:1.4}
 body dialog:has(.prescription-preview) #addPrescriptionMedicine{width:auto;min-height:38px;margin-top:10px;padding:8px 14px;border:1px solid #cddbd1;border-radius:999px;background:#fff;color:#355342;font-size:12px}
 body dialog:has(.prescription-preview) .prescription-medicine-side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0}
+body dialog:has(.prescription-preview) .prescription-medicines li{justify-content:flex-start!important;gap:24px!important}
+body dialog:has(.prescription-preview) .prescription-medicines li>div:not(.prescription-medicine-side){flex:1;min-width:0}
+body dialog:has(.prescription-preview) .prescription-medicines li>.prescription-medicine-side{margin-left:auto}
+body dialog:has(#demoRx){width:min(820px,calc(100vw - 40px))!important;max-width:calc(100vw - 40px)!important;max-height:calc(100vh - 40px)!important;margin:auto!important;padding:24px!important;border:1px solid #dce5de!important;border-radius:24px!important;background:#fff!important;box-shadow:0 24px 80px #153b2a33!important}
+body dialog:has(#demoRx)::backdrop{background:#15352b66!important;backdrop-filter:blur(4px)}
+body dialog:has(#demoRx) #demoRx{display:block;width:100%;min-height:48px;margin-top:20px;border-radius:999px}
+@media(max-width:600px){body dialog:has(#demoRx){width:calc(100vw - 24px)!important;max-width:calc(100vw - 24px)!important;padding:18px!important;border-radius:20px!important}}
 body dialog:has(.prescription-preview) .prescription-remove-medicine{width:auto;min-height:0;padding:3px 7px;border:1px solid #dce7df;border-radius:999px;background:#fff;color:#68796e;font-size:12px}
 @media(max-width:520px){body dialog:has(.prescription-preview) .prescription-actions{gap:7px}body dialog:has(.prescription-preview) .prescription-actions button{min-height:40px;padding:8px 10px;font-size:12px}}
 
@@ -1728,3 +1765,71 @@ body[data-page="0"] .hero-home .hero-copy>p{font-size:16px;line-height:1.6;max-w
 body[data-page="6"] .payment-panel h2,body[data-page="6"] .gateway-status strong,body[data-page="6"] .payment-open{font-weight:400}
 body[data-page="6"] .payment-open{transition:background-color .15s ease,border-color .15s ease}
 body[data-page="6"] .payment-open:hover,body[data-page="6"] .payment-open:focus-visible{background:#e4e8e6;border-color:#9fb0a5}
+
+/* Reference specialty card treatment — placed last so page-specific rules cannot override it. */
+body[data-page="0"] .specialty-card,body[data-page="1"] .specialty-card{min-height:291px!important;padding:30px!important;border-radius:26px!important;background:#f1f5f1!important;border:1px solid #dedfd9!important;box-shadow:none!important}
+body[data-page="0"] .specialty-card .specialty-icon,body[data-page="1"] .specialty-card .specialty-icon{width:48px!important;height:48px!important;margin:0 0 28px!important;background:transparent!important;color:#19783b!important;box-shadow:none!important}
+body[data-page="0"] .specialty-card .specialty-card-copy,body[data-page="1"] .specialty-card .specialty-card-copy{display:block!important;width:100%!important;flex:1!important}
+body[data-page="0"] .specialty-card h3,body[data-page="1"] .specialty-card h3{margin:0 0 8px!important;font-size:21px!important;line-height:1.3!important;font-weight:500!important;letter-spacing:-.03em!important;color:#2f3531!important}
+body[data-page="0"] .specialty-card small,body[data-page="1"] .specialty-card small{font-size:16px!important;line-height:1.5!important;font-weight:400!important;color:#59685d!important}
+body[data-page="0"] .specialty-card .specialty-card-footer,body[data-page="1"] .specialty-card .specialty-card-footer{display:flex!important;align-items:center!important;justify-content:space-between!important;margin-top:26px!important;padding-top:20px!important;border-top:1px solid #d9ddd7!important;color:#59685d!important;font-size:20px!important}
+body[data-page="0"] .specialty-card .specialty-card-footer span,body[data-page="1"] .specialty-card .specialty-card-footer span{font-size:28px!important;line-height:1!important;font-weight:300!important}
+@media(max-width:600px){body[data-page="0"] .specialty-card,body[data-page="1"] .specialty-card{min-height:291px!important;padding:30px!important}}
+
+/* Specialty card interaction and compact grid spacing. */
+body[data-page="0"] #home-search .grid,body[data-page="1"] #specs{gap:12px!important}
+body[data-page="0"] .specialty-card,body[data-page="1"] .specialty-card{min-height:0!important;height:auto!important;transition:background-color .2s ease,border-color .2s ease,box-shadow .2s ease!important}
+body[data-page="0"] .specialty-card:hover,body[data-page="1"] .specialty-card:hover{transform:none!important;background:#eaf4ec!important;border-color:#8ed19b!important;box-shadow:0 8px 20px rgba(25,120,59,.08)!important}
+body[data-page="0"] .specialty-card:hover .specialty-icon,body[data-page="1"] .specialty-card:hover .specialty-icon{transform:none!important;background:transparent!important;color:#19783b!important;box-shadow:none!important}
+@media(max-width:600px){body[data-page="0"] #home-search .grid,body[data-page="1"] #specs{gap:10px!important}}
+
+/* Compact spacing inside each specialty card. */
+body[data-page="0"] .specialty-card .specialty-icon,body[data-page="1"] .specialty-card .specialty-icon{margin-bottom:16px!important}
+body[data-page="0"] .specialty-card .specialty-card-copy,body[data-page="1"] .specialty-card .specialty-card-copy{flex:none!important}
+body[data-page="0"] .specialty-card h3,body[data-page="1"] .specialty-card h3{margin-bottom:4px!important}
+body[data-page="0"] .specialty-card .specialty-card-footer,body[data-page="1"] .specialty-card .specialty-card-footer{margin-top:16px!important;padding-top:14px!important}
+body[data-page="0"] .specialty-card h3,body[data-page="1"] .specialty-card h3{font-size:18px!important;font-weight:500!important}
+body[data-page="0"] .specialty-card .specialty-card-footer,body[data-page="1"] .specialty-card .specialty-card-footer{font-size:16px!important;font-weight:400!important}
+body[data-page="0"] .specialty-card .specialty-card-footer span,body[data-page="1"] .specialty-card .specialty-card-footer span{font-size:24px!important;font-weight:400!important;line-height:1!important}
+body[data-page="0"] .specialty-card .specialty-card-footer span,body[data-page="1"] .specialty-card .specialty-card-footer span{display:inline-flex!important;width:24px!important;height:24px!important;align-items:center!important;justify-content:center!important;transform:scale(1.22)!important;transform-origin:right center!important}
+
+/* All Specialties search result: reference "Your next step" treatment. */
+body[data-page="1"] #careSearchResults.specialty-next-step{margin-top:20px;padding:28px!important;border:1px solid #e5e8e2!important;border-radius:28px!important;background:#fff!important;box-shadow:0 14px 40px rgba(24,60,44,.08)!important}
+body[data-page="1"] #careSearchResults.specialty-next-step>p{margin:0 0 22px!important;padding:0 0 20px!important;border-bottom:1px solid #e2e7e1!important;color:#173d2c!important;font-size:19px!important;font-weight:500!important;line-height:1.45!important}
+body[data-page="1"] #careSearchResults.specialty-next-step>p:before{content:attr(data-next-step);display:block;margin-bottom:10px;color:#14752f;font-size:12px;font-weight:700;letter-spacing:1.8px}
+body[data-page="1"] #careSearchResults.specialty-next-step>p{width:100%!important;max-width:none!important}
+body[data-page="1"] #careSearchResults.specialty-next-step{position:relative!important}
+body[data-page="1"] #careSearchResults.specialty-next-step>p{padding-right:150px!important;color:#173d2c!important;font-size:19px!important;font-weight:500!important;line-height:1.45!important}
+body[data-page="1"] #careSearchResults.specialty-next-step>p:before{font-size:12px!important;font-weight:700!important;letter-spacing:1.8px!important}
+body[data-page="1"] #careSearchResults .specialty-match-count{position:absolute;top:28px;right:28px;display:inline-flex;align-items:center;min-height:38px;padding:0 15px;border-radius:999px;background:#eaf4ec;color:#3f7a50;font-size:14px;font-weight:500;line-height:1}
+body[data-page="1"] #careSearchResults .specialty-next-step-row{display:block!important}
+body[data-page="1"] #careSearchResults .specialty-next-step-card{display:flex!important;align-items:center!important;width:min(516px,100%)!important;min-height:94px!important;margin:0!important;padding:18px 20px!important;border:1px solid #dce7dc!important;border-radius:20px!important;background:#f1f6f1!important;color:#173d2c!important;text-decoration:none!important;box-shadow:none!important}
+body[data-page="1"] #careSearchResults .specialty-next-step-card:hover{border-color:#9ed5a8!important;background:#eaf4ec!important;transform:none!important}
+body[data-page="1"] #careSearchResults .specialty-next-step-icon{display:grid!important;place-items:center!important;width:48px!important;height:48px!important;margin-right:16px!important;border:1px solid #d5e8d4!important;border-radius:15px!important;background:#e8f3e5!important;color:#278248!important;font-size:28px!important;font-weight:300!important;line-height:1!important}
+body[data-page="1"] #careSearchResults .specialty-next-step-copy{display:grid!important;gap:3px!important;min-width:0!important;flex:1!important}
+body[data-page="1"] #careSearchResults .specialty-next-step-copy strong{font-size:18px!important;font-weight:500!important;line-height:1.3!important}
+body[data-page="1"] #careSearchResults .specialty-next-step-copy small{font-size:14px!important;color:#69786e!important;line-height:1.4!important}
+body[data-page="1"] #careSearchResults .specialty-next-step-arrow{display:grid!important;place-items:center!important;width:32px!important;height:32px!important;margin-left:12px!important;border-radius:50%!important;background:#e7f2e5!important;color:#3d8050!important;font-size:22px!important;line-height:1!important}
+@media(max-width:600px){body[data-page="1"] #careSearchResults.specialty-next-step{padding:20px!important;border-radius:22px!important}body[data-page="1"] #careSearchResults .specialty-next-step-card{width:100%!important;padding:16px!important}}
+body[data-page="1"] #careSearchResults .specialty-next-step-row{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(360px,516px));gap:12px!important;align-items:start!important}
+@media(max-width:600px){body[data-page="1"] #careSearchResults .specialty-next-step-row{grid-template-columns:1fr!important}}
+body[data-page="1"] #careSearchResults .specialty-next-step-card{min-height:114px!important;padding:20px!important;border-radius:18px!important;background:#f1f6f1!important}
+body[data-page="1"] #careSearchResults .specialty-next-step-icon{width:48px!important;height:48px!important;border-radius:15px!important;font-size:27px!important}
+body[data-page="1"] #careSearchResults .specialty-next-step-copy{gap:3px!important}
+body[data-page="1"] #careSearchResults .specialty-next-step-kind{display:block!important;margin:0!important;color:#14752f!important;font-size:12px!important;font-weight:700!important;letter-spacing:1.5px!important;line-height:1.2!important}
+body[data-page="1"] #careSearchResults .specialty-next-step-copy strong{font-size:18px!important;font-weight:500!important;line-height:1.3!important}
+body[data-page="1"] #careSearchResults .specialty-next-step-copy small:not(.specialty-next-step-kind){font-size:14px!important;color:#69786e!important}
+body[data-page="1"] #careSearchResults .specialty-next-step-arrow{width:32px!important;height:32px!important;font-size:21px!important}
+body[data-page="1"] #careSearchResults .specialty-next-step-card{width:100%!important;min-height:114px!important;padding:20px!important;border:1px solid #dce7dc!important;border-radius:18px!important;background:#f1f6f1!important}
+body[data-page="1"] #careSearchResults .specialty-next-step-icon{flex:0 0 48px!important;margin-right:16px!important;border:1px solid #d5e8d4!important;border-radius:15px!important;background:#e8f3e5!important;color:#278248!important}
+body[data-page="1"] #careSearchResults .specialty-next-step-copy{align-self:center!important}
+body[data-page="1"] #careSearchResults .specialty-next-step-kind{margin-bottom:3px!important;font-size:12px!important;letter-spacing:1.3px!important}
+body[data-page="1"] #careSearchResults .specialty-next-step-copy strong{font-size:18px!important;line-height:1.25!important}
+body[data-page="1"] #careSearchResults .specialty-next-step-copy small:not(.specialty-next-step-kind){font-size:14px!important;line-height:1.35!important}
+body[data-page="1"] #careSearchResults .specialty-next-step-arrow{flex:0 0 32px!important;margin-left:14px!important;background:#e7f2e5!important;color:#3d8050!important}
+body[data-page="1"] #careSearchResults .specialty-next-step-kind{color:#14752f!important;font-weight:700!important}
+body[data-page="1"] #careSearchResults .specialty-next-step-copy small:not(.specialty-next-step-kind){font-weight:400!important;color:#69786e!important}
+body[data-page="1"] #careSearchResults .specialty-next-step-copy>.specialty-next-step-kind{display:block!important;color:#14752f!important;font-size:12px!important;font-weight:600!important;letter-spacing:1.3px!important;line-height:1.2!important}
+body[data-page="1"] #careSearchResults .specialty-next-step-row{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media(max-width:1050px){body[data-page="1"] #careSearchResults .specialty-next-step-row{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:600px){body[data-page="1"] #careSearchResults .specialty-next-step-row{grid-template-columns:1fr!important}}
