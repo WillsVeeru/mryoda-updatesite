@@ -980,6 +980,13 @@ const EXPLORE_TESTING: readonly {
     imagePosition: "object-center",
   },
   {
+    title: "Consult a doctor",
+    copy: "Find a specialist, choose a consultation, and bring your health questions into the conversation.",
+    href: "/find-doctors/",
+    image: "/care-flows/assets/find-doctors-woman-hero-v1.webp",
+    imagePosition: "object-center",
+  },
+  {
     title: "DNA Decoder",
     copy: "Family history hints at your risk. DNA Decoder reads the genes behind it from a single sample.",
     href: "/dna-decoder",

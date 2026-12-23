@@ -719,10 +719,12 @@ const faqsFor = (f: SheetFacts): readonly HomeFaqItem[] =>
   f.country === "USA"
     ? HOME_FAQS_US // the SEO sheet's eight homepage questions (2026-09-23)
     : [
-        { q: "What does the health membership include?", a: "MyHealth access, 10% off tests for the whole family, and a genetic counsellor consultation for specialized packages." },
+        { q: "What does the health membership include?", a: "My Health access, 10% off tests for the whole family, and a genetic counsellor consultation for specialized packages." },
         { q: "How much does it cost?", a: "Initial Membership is ₹999. Premium is ₹4,999. DNA Decoder, MedMatch and Nutrigenomics are ₹49,999, ₹24,999 and ₹16,999, each with a year of membership included." },
         { q: "How do the two testing visits work?", a: "Premium members get two visits a year, both for the same person. Visit 1 is a comprehensive health check of 100+ biomarkers. Visit 2 covers the risk biomarkers My Health predicts, up to ₹1,000, or the Yoda Suraksha Package if no risk is found." },
-        { q: "Will I get my reports on WhatsApp?", a: "Yes. Reports arrive on WhatsApp and in your account, and MyHealth is where they become something you can actually explore." },
+        { q: "Will I get my reports on WhatsApp?", a: "Yes. Reports arrive on WhatsApp and in your account, and My Health is where they become something you can actually explore." },
+        { q: "Can I consult a doctor?", a: "Yes. Choose Consult a doctor to search by specialty or concern and book a consultation. You can choose relevant My Health reports to share during booking." },
+        { q: "Can I order medicines?", a: "Open Medicines to browse the catalogue or start with a prescription. Medicines that require a prescription need one before checkout." },
         { q: "How do I join?", a: "Choose a plan and join in a few minutes. No lab visit required to get started." },
       ];
 

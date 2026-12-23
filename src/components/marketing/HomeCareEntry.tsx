@@ -49,7 +49,7 @@ export function HomeCareSearch() {
         <form onSubmit={submit} role="search" aria-label="Find doctors or medicines" className={styles.card}>
           <div className={styles.cardTop}>
             <div className={styles.tabs} role="group" aria-label="Search category">
-              {(["doctors", "medicines"] as const).map(option => <button key={option} type="button" aria-pressed={kind === option} onClick={() => setKind(option)} className={`${styles.tab} ${kind === option ? styles.tabActive : ""}`}><span className={styles.tabIcon}>{option === "doctors" ? <DoctorIcon /> : <MedicineIcon />}</span>{option === "doctors" ? "Doctors" : "Medicines"}</button>)}
+              {(["doctors", "medicines"] as const).map(option => <button key={option} type="button" aria-pressed={kind === option} onClick={() => setKind(option)} className={`${styles.tab} ${kind === option ? styles.tabActive : ""}`}><span className={styles.tabIcon}>{option === "doctors" ? <DoctorIcon /> : <MedicineIcon />}</span>{option === "doctors" ? "Consult a doctor" : "Medicines"}</button>)}
             </div>
           </div>
           <div className={styles.searchRow}>
@@ -82,7 +82,7 @@ export function HomeCareSection() {
         </a>
         <a href="/epharmacy/" className="group flex min-h-[210px] flex-col justify-between rounded-[26px] border border-[#eadfcb] bg-[#fbf7ef] p-6 transition-all hover:border-[#d8bd8a] hover:shadow-[0_16px_35px_#173d2c12] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2baa52] sm:p-8">
           <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#8d6e3a] shadow-sm"><svg aria-hidden="true" viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4.6 19.4a5.5 5.5 0 0 1 0-7.8l7-7a5.5 5.5 0 0 1 7.8 7.8l-7 7a5.5 5.5 0 0 1-7.8 0Z" /><path d="m8 8 8 8" /></svg></span>
-          <span className="flex items-end justify-between gap-4"><span><strong className="block text-2xl font-semibold tracking-[-.03em] text-[#173d2c]">Explore medicines</strong><span className="mt-1 block text-sm leading-6 text-[#617368]">Browse medicines and manage prescriptions.</span></span><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#efe4d0] text-[#7b6337] transition-transform group-hover:translate-x-1"><span className="h-4 w-4"><ArrowIcon /></span></span></span>
+          <span className="flex items-end justify-between gap-4"><span><strong className="block text-2xl font-semibold tracking-[-.03em] text-[#173d2c]">Medicines</strong><span className="mt-1 block text-sm leading-6 text-[#617368]">Browse medicines and manage prescriptions.</span></span><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#efe4d0] text-[#7b6337] transition-transform group-hover:translate-x-1"><span className="h-4 w-4"><ArrowIcon /></span></span></span>
         </a>
       </div>
     </Wrap>

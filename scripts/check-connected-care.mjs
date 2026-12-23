@@ -27,7 +27,14 @@ try {
   await frame.waitForFunction(() => typeof goToMed === 'function');
   await frame.evaluate(() => { const med = MEDICINES.find(item => item.rx); goToMed(med.id); });
   await frame.waitForSelector('#pdpContent .consult-link');
-  assert.equal(await frame.$('.gene-check'), null, 'Nonmember must not see gene check');
+  await frame.waitForSelector('#pdpContent .gene-check');
+  assert.match(await frame.$eval('#pdpContent .gene-check', el => el.textContent), /Explore MedMatch/);
+  assert.doesNotMatch(await frame.$eval('#pdpContent .gene-check', el => el.textContent), /not connected here yet/);
+  await frame.evaluate(() => { const med = MEDICINES.find(item => item.rx); addToCart(med.id, false); goToCart(); });
+  await frame.waitForSelector('#cartItems .gene-check');
+  assert.match(await frame.$eval('#cartItems .gene-check', el => el.textContent), /Explore MedMatch/);
+  await frame.evaluate(() => goToMed(MEDICINES.find(item => item.form === 'Test Strips').id));
+  assert.equal(await frame.$('#pdpContent .gene-check'), null, 'Test strips must not show a medicine-response MedMatch line');
   await page.evaluate(() => localStorage.setItem('mryoda_account_v1', JSON.stringify({ user: { name: 'Demo Member', email: 'member@example.test', membershipPlan: 'medmatch', membershipRenewsAt: Date.now() + 86400000 }, members: [] })));
   await page.reload({ waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => document.querySelector('iframe')?.contentDocument?.querySelector('#pdpContent'));

@@ -5909,8 +5909,9 @@
     } catch { return false; }
   }
   function geneCheckCard(m) {
-    if (!medMatchMember()) return "";
-    return `<div class="gene-check" role="note"><strong>Gene check · ${escHtml(m.name)}</strong><span>Your individual MedMatch result is not connected here yet. Review your report with your doctor before changing this medicine.</span><a href="/medmatch/" target="_top">About MedMatch</a></div>`;
+    if (!["Tablet", "Capsule", "Syrup"].includes(m.form)) return "";
+    if (medMatchMember()) return `<div class="gene-check" role="note"><strong>Gene check · ${escHtml(m.name)}</strong><span>Your individual MedMatch result is not connected here yet. Review your report with your doctor before changing this medicine.</span><a href="/medmatch/" target="_top">About MedMatch</a></div>`;
+    return `<div class="gene-check" role="note"><strong>MedMatch</strong><span>Learn how your genes may affect your response to certain medicines. Discuss any treatment changes with your doctor.</span><a href="/medmatch/" target="_top">Explore MedMatch</a></div>`;
   }
   const normalizeMedicine = value => String(value || "").toLowerCase().replace(/[^a-z0-9]/g, "");
   function prescriptionCatalogMedicine(line) {

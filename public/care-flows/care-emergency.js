@@ -89,7 +89,7 @@
     // search pages place their own notice immediately after the hero.
     let hostedNotice = false;
     try { hostedNotice = window.parent !== window && window.parent.location.pathname.startsWith('/find-doctors'); } catch { /* Keep the standalone notice for unrelated hosts. */ }
-    notice.hidden = hostedNotice || (bookingPage && !active);
+    notice.hidden = hostedNotice || !active;
     if (searchPage) {
       const hero = root.querySelector('.hero');
       if (hero && hero.nextElementSibling !== notice) hero.after(notice);

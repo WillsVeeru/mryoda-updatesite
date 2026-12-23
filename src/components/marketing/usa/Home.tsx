@@ -1698,9 +1698,8 @@ export function HowItWorksHome() {
                   <span aria-hidden className={`absolute top-1/2 h-3 w-3 -translate-y-1/2 rounded-full border-2 border-white shadow-[0_2px_8px_rgba(10,23,18,.35)] ${india ? "left-[24%] bg-[#D7A24A]" : "left-[50%] bg-[#35B34A]"}`} />
                 </div>
                 <p className="mt-3 text-[13px] leading-[1.55] text-white/85">{india ? <>That&rsquo;s low. Here&rsquo;s what it means for your bones, mood, and immunity.</> : "Back in range since visit 1. Two markers still worth a closer look."}</p>
-                <p className="mt-2.5 inline-flex items-center gap-1.5 text-[13px] font-medium text-brand-bright">
-                  {india ? "Share with your doctor" : "Add a retest"} <ArrowRight className="h-3 w-3" />
-                </p>
+                {india ? <a href="/find-doctors/" className="mt-3 inline-flex items-center gap-2 text-[13px] font-semibold transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" style={{ minHeight: 44, padding: "8px 16px", borderRadius: 999, backgroundColor: "#43d168", color: "#0d382b" }}>Share with your doctor <ArrowRight className="h-3 w-3" /></a>
+                  : <p className="mt-2.5 inline-flex items-center gap-1.5 text-[13px] font-medium text-brand-bright">Add a retest <ArrowRight className="h-3 w-3" /></p>}
               </div>
             </div>
             <h3 className="mt-6 t-title">{india ? "Read reports that read like plain language." : "Visit 2, see what changed."}</h3>

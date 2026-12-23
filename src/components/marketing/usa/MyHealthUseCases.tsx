@@ -96,7 +96,7 @@ const ScreenHead = ({ title }: { title: string }) => (
 );
 
 /* ---------- the four screens ---------- */
-function ChronicScreen() {
+function ChronicScreen({ india }: { india: boolean }) {
   return (
     <>
       <ScreenHead title="Your results" />
@@ -124,6 +124,7 @@ function ChronicScreen() {
         </svg>
       </Card>
       <p className="text-[15px] leading-[1.5]" style={{ color: C.ink2 }}>Up 20 since March 2025, three reports in a row. Caught while it is still early.</p>
+      {india && <a href="/find-doctors/flow/?step=doctor-listing.html%3Fspecialty%3DCardiology%26city%3DHyderabad%26screen%3D1" className="inline-flex min-h-10 items-center justify-center rounded-full px-4 text-[13px] font-medium no-underline" style={{ background: C.ink, color: C.paper }}>Talk to a cardiologist</a>}
       <RouteTile title="Heart genes" note="Higher than average risk · DNA Decoder" d={DNA} />
       <div className="flex items-center justify-between gap-3 rounded-[20px] px-4 py-3.5" style={{ border: "1px solid #e4dccd", background: "#eee8de" }}>
         <span>
@@ -255,11 +256,11 @@ export function MyHealthUseCases({ cases, joinPrice, onJoin, india }: { cases: r
   const inView = useInView(root, { amount: 0.45 });
 
   useEffect(() => {
-    if (held || paused || !inView) return;
+    if (india || held || paused || !inView) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t = window.setTimeout(() => setActive((a) => (a + 1) % cases.length), ADVANCE_MS);
     return () => window.clearTimeout(t);
-  }, [active, held, paused, inView, cases.length]);
+  }, [active, held, paused, inView, cases.length, india]);
 
   const pick = (i: number) => { setHeld(true); setActive(i); };
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -271,13 +272,14 @@ export function MyHealthUseCases({ cases, joinPrice, onJoin, india }: { cases: r
     tabs.current[next]?.focus();
   };
   const c = cases[active];
-  const screenFor = (kind: UseCaseKind) => (kind === "chronic" ? <ChronicScreen /> : kind === "athletic" ? <AthleticScreen /> : kind === "fertility" ? <FertilityScreen /> : <NutritionScreen india={india} />);
+  const screenFor = (kind: UseCaseKind) => (kind === "chronic" ? <ChronicScreen india={india} /> : kind === "athletic" ? <AthleticScreen /> : kind === "fertility" ? <FertilityScreen /> : <NutritionScreen india={india} />);
 
   return (
     <section
+      id="my-health-cases"
       ref={root}
       aria-labelledby="mh-cases-title"
-      className="[font-family:var(--font-poppins),sans-serif] py-[var(--section-y)]"
+      className="scroll-mt-[96px] [font-family:var(--font-poppins),sans-serif] py-[var(--section-y)]"
       style={{ color: C.ink }}
       onPointerEnter={() => setPaused(true)}
       onPointerLeave={() => setPaused(false)}
